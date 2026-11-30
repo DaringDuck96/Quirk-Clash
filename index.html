@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1124-2130';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1130-1409';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -19673,6 +19673,47 @@ try{
     G[2]='Second Wind. A rising strike. With 15 Pool he spends it to rise higher, heal 3%, and push nearby rivals away with a ring of energy.';
     G[3]='Triage. Hold B to turn the Vital Pool into healing: every point heals half a percent, for him or for a teammate beside him. He cannot move while he does it.';}
 }catch(e){E(e);}
+})();
+
+/* framecommit.js — Ultimate-style commitment, plus two Ultimate techniques.
+   1  Frame data moved toward Smash Ultimate's ranges, scaled per fighter so each keeps their speed relative to the cast:
+      smash attacks recover ~40% slower (forward smash median 44 -> ~55 frames in total), aerial landing lag is longer
+      (neutral/up air x1.33, forward x1.12, back x1.15, down air x1.38), and tilts start a frame or two later and recover a little slower.
+   2  Wavebounce: in the first 7 frames of a neutral or side special in the air, flick the stick against your drift to reverse
+      your momentum without turning round (B-reverse, which also turns you, still works as before).
+   3  Edge-cancelling: sliding off a ledge during landing lag cancels it; you drop into the air, free to act, momentum kept. */
+(function(){
+const FC={err:null,n:{}};window.FRAMECOMMIT=FC;const E=e=>{FC.err=FC.err||String(e&&e.stack||e).slice(0,300);};const cnt=k=>{FC.n[k]=(FC.n[k]||0)+1;};
+const SM={fsmash:1.42,usmash:1.41,dsmash:1.43};
+const TL={ftilt:[.25,1.13],utilt:[.2,1.36],dtilt:[.2,1.27]};   /* startup grows by s*x (rounded), endlag multiplied */
+const LL={nair:1.33,fair:1.12,bair:1.15,uair:1.33,dair:1.38};
+const shift=(d,ds)=>{if(!ds)return;if(Array.isArray(d.spawn))d.spawn=d.spawn.map(e=>Array.isArray(e)&&typeof e[0]==='number'?[e[0]+ds].concat(e.slice(1)):e);};
+function adj(d,k){if(!d||typeof d!=='object'||d._fc||typeof d.s!=='number')return;d._fc=1;
+  if(SM[k]&&typeof d.r==='number'){d.r=Math.max(d.r+5,Math.round(d.r*SM[k]));cnt('smash');}
+  else if(TL[k]){const[x,m]=TL[k];const ds=d.s>=3?Math.round(d.s*x):0;d.s+=ds;shift(d,ds);if(typeof d.r==='number')d.r=Math.round(d.r*m);cnt('tilt');}
+  else if(LL[k]&&d.ll){d.ll=Math.max(d.ll+1,Math.round(d.ll*LL[k]));cnt('aerial');}}
+const tables=C=>{const t=[];if(C.mv)t.push(C.mv);if(C.hmv)t.push(C.hmv);if(C.fmv)for(const k in C.fmv)if(C.fmv[k])t.push(C.fmv[k]);return t;};
+try{for(const C of CH){for(const T of tables(C))for(const k in T){if(SM[k]||TL[k]||LL[k])adj(T[k],k);}}}catch(e){E(e);}
+
+/* wavebounce and edge-cancel */
+if(typeof update==='function'){const up=update;update=function(f,I){
+  const st0=f&&f.st,g0=f&&f.ground,fc0=f&&f.face;const r=up.apply(this,arguments);
+  try{if(!f||f.dead)return r;
+    /* edge-cancel: was in landing lag on the ground, is now off it */
+    if(st0==='land'&&f.st==='land'&&g0&&!f.ground){f.st='air';f.stT=0;f.landLen=0;cnt('edgeCancel');}
+    /* wavebounce */
+    const m=f.mv;
+    if(m&&(m.k==='nB'||m.k==='sB')&&f.face===fc0&&!f.ground&&I&&!m.v._wb&&!m.v._br&&m.t>=1&&m.t<=7&&I.flX&&Math.abs(f.vx)>.3&&(I.x||0)*f.vx<-.3&&!(m.d&&m.d.cgrab)){
+      const brFrame=m.t<=3&&(I.x||0)*f.face<0;   /* a flick behind you in frames 1-3 is a B-reverse, not a wavebounce */
+      if(!brFrame){m.v._wb=1;f.vx=-f.vx;cnt('wavebounce');try{FXL.push({k:'ring',x:f.x,y:f.y-30,t:0,col:'#9fe8ff',r0:6,life:10});}catch(e){}}}
+  }catch(e){E(e);}
+  return r;};}
+
+/* How to Play: add the two techniques under Movement */
+try{const dts=[...document.querySelectorAll('dt')];const wj=dts.find(d=>/^Wall jump/.test(d.textContent));if(wj&&!dts.some(d=>/Wavebounce/.test(d.textContent))){const dl=wj.parentNode;
+  const add=(t,x)=>{const a=document.createElement('dt');a.textContent=t;const b=document.createElement('dd');b.textContent=x;dl.appendChild(a);dl.appendChild(b);};
+  add('Wavebounce','In the air, start a neutral or side special, then flick against your drift within a few frames: your momentum reverses but you keep facing the same way');
+  add('Edge-cancel','Slide off a ledge while landing and the landing lag is cancelled');}}catch(e){E(e);}
 })();
 
 </script>
