@@ -4950,8 +4950,8 @@ function overlay2D(){const back=new Set(['geyser','vines','storm','smokeplat','h
   fsBackdrop();drawStageMech();
   /* pixel drop shadows */
   for(const f of F){if(f.dead||f.gone||f.invis)continue;const ip=interpPos(f),g=f.ground?f.ground.y:(groundBelow(ip.x,ip.y-1)||{}).y;if(g===undefined)continue;
-    const hgt=Math.max(0,g-ip.y),k=clamp(1-hgt/140,.25,1),w=(lookOf(f).body==='dino'?26:14)*k;X.globalAlpha=.4*k;X.fillStyle='#08041a';
-    X.fillRect(Math.round(ip.x-w),g-1,Math.round(w*2),2);X.fillRect(Math.round(ip.x-w*.7),g-2,Math.round(w*1.4),4);X.globalAlpha=1;}
+    const hgt=Math.max(0,g-ip.y),k=clamp(1-hgt/160,.2,1),sz=(lookOf(f).size||1)*(f.big>0?1.6:1)*(f.mini>0?.4:1),w=(lookOf(f).body==='dino'?26:16)*k*sz;X.fillStyle='#08041a';
+    X.globalAlpha=.36*k;X.beginPath();X.ellipse(ip.x,g-1,w*1.35,4*k+1.2,0,0,Math.PI*2);X.fill();X.globalAlpha=.55*k;X.beginPath();X.ellipse(ip.x,g-1,w*.85,2.6*k+.8,0,0,Math.PI*2);X.fill();X.globalAlpha=1;}
   for(const f of F)drawTrails(f);
   const order=F.slice().sort((a,b)=>(a.mv?1:0)-(b.mv?1:0));
   for(const f of order){if(f.dead||f.gone)continue;const ip=interpPos(f),ox=f.x,oy=f.y;f.x=ip.x;f.y=ip.y;if(f.pt)drawPartner(f);drawFighter(f);extrasFX(f);foodFX(f);quirkFX(f);ninjaFX(f);f.x=ox;f.y=oy;}
@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1752';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1759';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -21326,6 +21326,36 @@ const fx2=(k,x,y,o)=>{const e=Object.assign({k:'flairHit',kind:k,spec:{},owner:n
     if(dd>=9||kb>6.5){const n=kb>9?16:12;fx2('lines',t.x,t.y-32,{life:kb>9?20:15,n,L:kb>9?44:30,a0:Math.random()*TAU,a1:Math.atan2(t.ly||0,t.lx||1),c,c2});FL.n.lines=(FL.n.lines||0)+1;}
     if(a.mv&&/^(dsmash|dair|dB)$/.test(a.mv.k)&&a.ground&&dd>=8){const br=[];for(let i=0;i<5;i++){const dir=i%2?1:-1,seg=[];let ang=(i-2)*.25;for(let j=0;j<4;j++){seg.push([dir*(6+Math.random()*7),(Math.random()-.6)*3]);}br.push(seg);}fx2('crack',a.x,a.y+1,{life:40,br,c});FL.n.crack=(FL.n.crack||0)+1;}}}catch(e){E(e);}
   return r;};}
+})();
+
+/* lightfix.js — lighting and shadows check-up.
+   1. The ten newer stages now light their fighters too (colour wash + rim light on the side facing the stage's main light).
+   2. Night and dark stages dim their fighters a little (kept light enough to read in a fight), under the wash and rim.
+   3. Drop shadows are soft ovals you can actually see, shrinking and fading as a fighter rises (see apply.py). */
+(function(){
+if(typeof LITS==='undefined'||typeof stageLit!=='function')return;
+const LF={err:null,n:0};window.LIGHTFIX=LF;
+Object.assign(LITS,{
+ beach:['#ffd8a0',.07,'#fff6d8',1],
+ carnival:['#7a3ac8',.15,'#6aff8a',1],
+ bamboo:['#5ab060',.1,'#d8ffb0',-1],
+ tunnels:['#2a3a58',.12,'#ffcc30',1],
+ helipad:['#ff9a60',.1,'#ffd8a8',-1],
+ penthouse:['#6a3ac8',.15,'#c08aff',1],
+ asylum:['#3aa050',.15,'#b8ff7a',-1],
+ graveyard:['#3a5aa8',.15,'#a8d8ff',1],
+ survival:['#3a4a98',.14,'#ffb070',-1],
+ training:['#ffffff',0,'#ffffff',-1]});
+/* how much each stage dims its fighters */
+const DIM={graveyard:['#0a1430',.24],penthouse:['#120a28',.2],asylum:['#08180c',.2],tunnels:['#0a0c14',.22],carnival:['#140a24',.18],survival:['#0a0e22',.22],
+ shibuya:['#0c0a22',.12],tower:['#100c28',.1],orbit:['#0a0818',.1],prom:['#140a24',.12],sewers:['#081408',.14],ramen:['#1a0c08',.06],inari:['#1a0c10',.06],miyajima:['#1a0c14',.06]};
+LF.DIM=DIM;
+const sl=stageLit;stageLit=function(f,B,alpha){
+  try{if(typeof STAGELIT!=='undefined'&&STAGELIT&&B&&B.cv&&typeof STGD!=='undefined'&&STGD&&DIM[STGD.id]&&!f.invis&&alpha>=.3){const D=DIM[STGD.id],w=B.cv.width,h=B.cv.height;
+      let O=B._dm;if(!O||O.width!==w||O.height!==h){O=B._dm=document.createElement('canvas');O.width=w;O.height=h;B._dk=null;}
+      const key=(B._lv||0)+'|'+STGD.id;if(B._dk!==key){B._dk=key;const o=O.getContext('2d');o.globalCompositeOperation='copy';o.globalAlpha=1;o.drawImage(B.cv,0,0);o.globalCompositeOperation='source-in';o.fillStyle=D[0];o.fillRect(0,0,w,h);}
+      X.globalAlpha=alpha*D[1];X.drawImage(O,-B.ox,-B.oy);X.globalAlpha=alpha;LF.n++;}}catch(e){LF.err=String(e);}
+  return sl.apply(this,arguments);};
 })();
 
 </script>
