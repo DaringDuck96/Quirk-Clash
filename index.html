@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1828';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1840';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -21101,43 +21101,46 @@ const ONCE=(k,how,hint)=>({how,test:a=>!!a[k],prog:a=>a[k]?'done':(hint?hint(a):
 /* gentler versions of two old ones, so the whole set fits in a few hours */
 R.trunks={how:'Play 20 standard matches. Forfeits count; Campaign and Survival do not.',test:a=>(a.vm||0)>=20,prog:a=>cap(a.vm,20,'matches')};
 const wonN=()=>{const all=SKINS2.all;let n=0;for(const id in all)if(id!=='_acct'&&id!=='meisei'&&all[id]&&all[id].vw>0)n++;return n;};
+R.jack={how:'Reach 200% damage in a single match.',test:a=>(a.dmax||0)>=200||!!a.d200,prog:a=>(a.dmax||0)>=200?'done':'highest so far '+Math.floor(a.dmax||0)+'%'};
+{const all=()=>{let n=0;for(const id in SKINS2.all)if(id!=='_acct'&&SKINS2.all[id])n+=SKINS2.all[id].d||0;return n;};R.bryson={how:'Get knocked out 35 times. Every mode counts except Training.',test:()=>all()>=35,prog:()=>cap(all(),35,'KOs taken')};}
 R.meisei={how:'Win a standard match as 15 different fighters.',test:()=>wonN()>=15,prog:()=>cap(wonN(),15,'fighters')};
 Object.assign(R,{
  uchuu:N('jp',400,'Jump 400 times.','jumps'),
  kora:N('lg',40,'Grab the ledge 40 times.','ledge grabs'),
- akemi:N('aer',75,'Land 75 aerial attacks.','aerials'),
+ akemi:N('aer',90,'Land 90 aerial attacks.','aerials'),
  hippo:N('tn',15,'Taunt 15 times. Yes, really.','taunts'),
- kurai:N('dg',60,'Roll or sidestep 60 times.','dodges'),
+ kurai:N('dg',75,'Roll or sidestep 75 times.','dodges'),
  goiru:N('th',25,'Throw rivals 25 times.','throws'),
- okane:N('dd',3000,'Deal 3,000% damage in total.','%'),
- maya:N('dt',2500,'Take 2,500% damage in total.','%'),
- shi:ONCE('eko','KO a rival who has less than 70% damage.'),
+ okane:N('dd',7000,'Deal 7,000% damage in total.','%'),
+ maya:N('dt',5000,'Take 5,000% damage in total.','%'),
+ shi:ONCE('eko','KO a rival who has less than 90% damage.'),
  tatsuya:ONCE('mir','Play a mirror match: the same fighter on two sides.'),
  yurei:N('sd',3,'Fall off the stage on your own (nobody hit you in the last 5 seconds) 3 times.','self-KOs'),
  bentou:N('pr',10,'Parry 10 attacks (shield right as the hit lands).','parries'),
  daku:N('fcs',10,'Land 10 fully charged smash attacks.','full smashes'),
  makiko:N('m3',5,'Play 5 matches with 3 or more fighters.','matches'),
- chiyoki:ONCE('c150','Hit a rival who is already at 150% or more.',a=>'highest so far '+Math.floor(a.cmax||0)+'%'),
+ chiyoki:N('c150n',30,'Land 30 hits on rivals who are already at 150% or more.','hits'),
  aria:N('rnd',5,'Go into a match as RANDOM 5 times.','times'),
  ivan:N('blk',100,'Block 100 attacks with your shield.','blocks'),
  kongu:N('w',10,'Win 10 matches.','wins'),
- homura:{how:'Finish a standard match on 8 different stages.',test:a=>Object.keys(a.stg||{}).length>=8,prog:a=>cap(Object.keys(a.stg||{}).length,8,'stages')},
+ homura:{how:'Finish a standard match on 10 different stages.',test:a=>Object.keys(a.stg||{}).length>=10,prog:a=>cap(Object.keys(a.stg||{}).length,10,'stages')},
  sata:ONCE('l9','Win a match against a level 9 CPU.'),
- uzi:N('ph',50,'Get hit by 50 projectiles.','hits'),
+ uzi:N('ph',230,'Get hit by 230 projectiles.','hits'),
  chuckles:N('tko',3,'Taunt within 2 seconds of scoring a KO, 3 times.','times'),
- twine:N('pj',60,'Land 60 hits with projectiles.','hits'),
- hazmat:N('ef',15,'Get poisoned or burned 15 times.','times'),
- ayame:{how:'Spend 8 minutes in the air in total.',test:a=>(a.air||0)>=8*3600,prog:a=>Math.min(Math.floor((a.air||0)/3600),8)+' / 8 minutes'},
- moya:N('ad',50,'Air dodge 50 times.','air dodges'),
- kal:N('tc',10,'Tech 10 times (Shield just as you hit the floor while launched).','techs')});
+ twine:N('pj',250,'Land 250 hits with projectiles.','hits'),
+ hazmat:N('ef',40,'Get poisoned or burned 40 times.','times'),
+ ayame:{how:'Spend 12 minutes in the air in total.',test:a=>(a.air||0)>=12*3600,prog:a=>Math.min(Math.floor((a.air||0)/3600),12)+' / 12 minutes'},
+ moya:N('ad',80,'Air dodge 80 times.','air dodges'),
+ kal:N('tc',18,'Tech 18 times (Shield just as you hit the floor while launched).','techs')});
 /* ---------- counting: every local player on the account ---------- */
 const local=f=>!!(f&&f.ctrl==='human'&&!(typeof PADMAP!=='undefined'&&PADMAP[f.id]>=100));
 const counts=()=>typeof MODE!=='undefined'&&MODE!=='training'&&typeof F!=='undefined'&&F.some(local);
 const inc=(k,n)=>{const a=acct();a[k]=(a[k]||0)+(n===undefined?1:n);};
 const AER=/^(nair|fair|bair|uair|dair|zair)$/,THR=/throw$/;
 {const ah=applyHit;applyHit=function(t,h,dirX,a,o){const d0=t?t.dmg:0;const r=ah.apply(this,arguments);
+  try{if(t&&a&&a!==t&&r!=='miss'){t._lb=a;t._lbT=FR;}}catch(e){}
   try{if(t&&counts()&&GS==='play'){const dd=t.dmg-d0;if(dd>0){o=o||{};
-    if(a&&a!==t&&local(a)){inc('dd',dd);if(o.proj)inc('pj');else if(a.mv&&AER.test(a.mv.k))inc('aer');const q=acct();if(d0>=150)q.c150=1;if(t.dmg>(q.cmax||0))q.cmax=t.dmg;}
+    if(a&&a!==t&&local(a)){inc('dd',dd);if(o.proj)inc('pj');else if(a.mv&&AER.test(a.mv.k))inc('aer');const q=acct();if(d0>=150){q.c150=1;q.c150n=(q.c150n||0)+1;}if(t.dmg>(q.cmax||0))q.cmax=t.dmg;}
     if(local(t)){inc('dt',dd);if(o.proj)inc('ph');if(h&&(h.eff==='poison'||h.eff==='burn'))inc('ef');}}}}catch(e){E(e);}
   return r;};}
 let prevGS='';
@@ -21154,9 +21157,9 @@ let prevGS='';
           const m=f.mv;if(m&&m!==u.mv){if(/^taunt/.test(m.k)){inc('tn');if(FR-(f._koT||-999)<=120)inc('tko');}if(THR.test(m.k))inc('th');}
           if(m&&m.charged&&m.chargeT>=58&&/smash/.test(m.k)&&!m._fc60&&m.t>=m.d.s&&m.t<=m.d.s+m.d.a&&Object.keys(m.hit||{}).length){m._fc60=1;inc('fcs');}
           if(!f.ground&&f.st!=='ledge'&&f.st!=='respawn')inc('air');}
-        const fl=f.falls||0;if(fl>u.fl){const by=f.lastBy,fresh=FR-(f.lastHurt||-99999)<=300;
+        const fl=f.falls||0;if(fl>u.fl){const by=f._lb,fresh=FR-(f._lbT||-99999)<=300;
           if(local(f)&&(!fresh||!by||by===f))inc('sd');
-          if(fresh&&by&&by!==f&&local(by)){by._koT=FR;if((u.pd||0)<70)acct().eko=1;}}
+          if(fresh&&by&&by!==f&&local(by)){by._koT=FR;if((u.pd||0)<90)acct().eko=1;}}
         u.st=f.st;u.j=f.jumps;u.fl=fl;u.pr=f.parries||0;u.mv=f.mv;u.g=!!f.ground;u.pd=f.dmg;}}
     if(GS==='over'&&prevGS!=='over'&&typeof MODE!=='undefined'&&MODE==='versus'&&F.some(local)){const a=acct();
       if(U._mir)a.mir=1;if(U._rnd)a.rnd=(a.rnd||0)+U._rnd;if(F.length>=3)a.m3=(a.m3||0)+1;
