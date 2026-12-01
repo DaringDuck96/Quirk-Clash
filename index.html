@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1632';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1645';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -12155,6 +12155,177 @@ try{if(typeof FSD!=='undefined'&&FSD.kongu)FSD.trunks=Object.assign(clone(FSD.ko
 try{if(typeof FSCALL!=='undefined')FSCALL.trunks='STAMPEDE!';}catch(e){}
 try{if(typeof RANGE!=='undefined')RANGE.trunks=[3,1.1];}catch(e){}
 try{if(typeof PROPS!=='undefined')PROPS.T.trunks=['whip',GREY,'#6a7080'];}catch(e){}
+}catch(e){E(e);}
+})();
+
+/* mushi.js — MUSHI KIMURA. Ability: Panda. A humanoid panda: average height, lean and muscular, streetwear, a pedal BMX.
+   Plays like a heavy-hitting air brawler (Wario-style kit) with no biting and no gas:
+   Neutral-B PANDA PUNCH: a meaty straight punch that also smashes projectiles out of the air in front of him.
+   Side-B PANDA BIKE: rides a BMX. B = wheelie, Jump = bunny hop (in the air: jump off and the bike falls on whoever is below),
+     back = brake and turn, down or Shield = get off (the bike stays parked; Side-B next to it gets back on).
+   Up-B PANDA SPIN: a rising corkscrew of punches.
+   Down-B PANDA STOMP: leaps and crashes down. BAMBOO POWER builds up over time (full in 110 seconds) and makes it bigger,
+     up to a MEGA STOMP that launches anything near him. Using it empties the meter.
+   Shield+B BAMBOO SNACK: heals 5% and adds 10 seconds of bamboo power. */
+(function(){
+if(typeof CH==='undefined'||typeof M!=='function'||typeof hit!=='function'||CH.find(c=>c.id==='mushi'))return;
+const MS={err:null,use:{}};window.MUSHI=MS;const E=e=>{MS.err=MS.err||String(e&&e.stack||e).slice(0,400);};const use=k=>{MS.use[k]=(MS.use[k]||0)+1;};
+try{
+const SRC=CH.find(c=>c.id==='tomi');if(!SRC)return;
+const clone=v=>{if(Array.isArray(v))return v.map(clone);if(v&&typeof v==='object'){const o={};for(const k in v){if(k==='R'||k==='_r')continue;o[k]=clone(v[k]);}return o;}return v;};
+const C=clone(SRC),RED='#d8282e',BLK='#1c1c22',WHT='#f4f4f0',fx=['#ff5a4a','#ffffff'],cl=(v,a,b)=>v<a?a:v>b?b:v;
+const foes=f=>F.filter(o=>o!==f&&!o.dead&&!o.gone&&o.st!=='respawn'&&!(f.team!==undefined&&f.team!==null&&o.team===f.team&&typeof SEL!=='undefined'&&SEL.teams));
+const inR=(o,x,y,r)=>{const R=hurtR(o),cx=cl(x,R[0],R[0]+R[2]),cy=cl(y,R[1],R[1]+R[3]);return Math.hypot(x-cx,y-cy)<=r;};
+const say=(f,s,col,life)=>FXL.push({k:'txt',s,x:f.x,y:f.y-92,t:0,life:life||36,col:col||'#ffffff'});
+/* ---------- who he is ---------- */
+Object.assign(C,{id:'mushi',n:'MUSHI KIMURA',sn:'MUSHI',card:'MUSHI',q:'Panda',ty:'Mutation',col:RED,
+ d:'A humanoid panda with all of a panda\'s strength. Rides his BMX everywhere, hits like a truck and never says no to a snack.',
+ na:'Normals: heavy paw punches, shoulder barges and spinning body blows. Slow on foot but quick and strong in the air.',
+ role:'Air brawler',tip:'Ride in on the bike, bully them in the air, and save the Bamboo Power for a Mega Stomp.',weak:'Slow on the ground. The bike leaves him exposed if they see it coming, and the stomp is weak until it has charged.',
+ trait:'BAMBOO POWER: builds over time (full in 110 seconds) and powers up Panda Stomp. PANDA BIKE: a BMX he can ride, park and get back on. Shield + B: BAMBOO SNACK.',
+ rng:2,pwr:1.08,atkM:1.08,kbM:1.04,defKb:.95,hurt:[18,64],grabR:30,shMax:56,wjMax:1,landM:1,style:'heavy',pas:null,impact:null,sig:null,sigT:null,heroLook:1,_nocd:false,disjoint:0,
+ tauntT:'TIME FOR A SNACK.',taunt2T:'RIDE OR DIE.',taunt3T:'BLACK, WHITE AND HITTING YOU.',persona:'bold'});
+delete C.hmv;delete C.fmv;delete C.heroNote;delete C.heroDisjoint;delete C.cargo;delete C.iron;delete C.ironMv;delete C.armorSmash;delete C.gim;
+C.qa=['BAMBOO SNACK','heal',{amt:5},12,'Munches a bamboo stalk: heals 5% and adds bamboo power.'];
+C.st=Object.assign({},SRC.st,{w:1.12,walk:1.8,run:3.5,air:3.35,jump:-9.4,sj:-5.9,dj:-8.8,g:.42,fall:5.5,ff:8.6,aj:1,acc:.24,trac:.7,dash:.66,jsq:3,aacc:.26});
+C.kit={st:'heavy',fx,el:'impact',pow:1.08,reach:1.05};
+C.sp=['Panda Punch (a heavy punch that smashes projectiles)','Panda Bike (ride, wheelie, hop, park and get back on)','Panda Spin (a rising corkscrew of punches)','Panda Stomp (bigger the longer Bamboo Power has built up)'];
+/* ---------- looks: lean and muscular, average height, black panda arms and legs ---------- */
+const BODY={head:'panda',skin:BLK,eye:'#16161c',bw:1.2,ww:1.08,lw:1.08,pw:1.06,size:1.02,_b:undefined,hw:undefined,nk:undefined,hs:undefined,lg:undefined,fem:undefined,hairS:undefined,hair:BLK,stance:'guard',glove:BLK};
+const mk=(L,o)=>{const N=clone(L);Object.assign(N,BODY,o||{});delete N.fem;delete N.hairS;for(const q of['_b','hw','nk','hs','lg'])delete N[q];N.hx=(N.hx||[]).filter(x=>!/horns|flower|glasses|ribbon|antenna|twigs|beard|headphones|cap|goggles|visor|band|mask|hood|ears|hat|helm|crown/.test(x));return N;};
+C.looks=SRC.looks.map(L=>L?mk(L):L);
+const S0=SRC.looks[0];
+const fit=(o)=>mk(S0,Object.assign({ex:[],cname:undefined,stripe:undefined,pantStripe:undefined,boots:undefined,bracelet:undefined,armband:undefined},o));
+C.looks[0]=fit({outfit:'blazer',sl:'long',top:'#2a2e3a',top2:'#232633',sleeve:'#2a2e3a',trim:RED,tieC:RED,cuff:true,pants:'#1e2230',shoe:'#3a2418',cname:'UNIFORM'});
+C.looks[1]=fit({outfit:'coat',sl:'long',top:'#e8e8ec',sleeve:'#e8e8ec',acc:'#9a9aa8',pants:'#1e2a4a',pantStripe:1,shoe:'#2a2a30',sole:'#e8e8ec',pcap:null,phood:'#e8e8ec'});
+C.looks[2]=fit({outfit:'jacketS',sl:'long',top:'#16161c',sleeve:'#16161c',acc:'#3ae8d8',trim:'#3ae8d8',pants:'#16161c',pantStripe:1,shoe:'#2a2a30',sole:'#3ae8d8',pcap:'#16161c',pcapT:'#3ae8d8'});
+C.looks[3]=fit({outfit:'hoodsuit',sl:'long',top:'#7a1e2a',sleeve:'#7a1e2a',acc:'#e8e8ec',pants:'#2a2a30',shoe:'#e8e8ec',sole:'#7a1e2a',phood:'#7a1e2a'});
+C.looks[4]=fit({outfit:'trackz',sl:'long',top:'#f0c030',sleeve:'#f0c030',acc:BLK,acc2:BLK,pantStripe:1,pants:'#f0c030',shoe:BLK,sole:'#f0c030',pcap:'#f0c030',pcapT:BLK});
+C.looks[5]=fit({outfit:'jacketO',sl:'long',top:'#4a6a3a',sleeve:'#4a6a3a',acc:'#2e4424',pants:'#3a3a2a',shoe:'#5a4a2a',sole:'#2a2a20',pcap:'#2e4424'});
+C.looks[6]=fit({outfit:'jacketO',sl:'long',top:RED,sleeve:RED,acc:'#f4f4f0',trim:'#f4f4f0',pants:'#2a2a30',pantStripe:1,shoe:RED,sole:'#f4f4f0',pcap:BLK,pcapT:RED,phood:'#f4f4f0',cname:'HERO'});
+for(const L of C.looks){if(L){delete L.req;delete L.alt;delete L.hide;delete L.heroKit;}}
+C.look=C.looks[6];
+/* ---------- the head: a panda's ---------- */
+{const dh=drawHead;drawHead=function(L,J,S){if(L.head!=='panda')return dh.apply(this,arguments);
+  try{const H0=J.Hd,h=L.h*.98,H={x:H0.x+.4*L.h,y:H0.y-1*L.h},t=S.t||0,W=ramp(L.pfur||WHT),K=ramp(L.pblk||BLK),EYE=ramp('#16161c'),PK=ramp('#e8a0a8'),atk=S.face==='atk',win=S.face==='win',hurt=S.face==='hurt'||S.face==='dizzy';
+   /* hood behind the head */
+   if(L.phood){const Hd=ramp(L.phood);polyH(H,h,[-9,6,-10.4,-2,-8.4,-8.8,-3,-11.6,3,-11.4,6.6,-8.6,4.6,-4,-1,-3.4,-4,2,-5,7],Hd,'g');}
+   /* ears */
+   ell(H.x-4.4*h,H.y-7.4*h,2.7*h,2.6*h,0,K);ell(H.x+3.4*h,H.y-7.9*h,2.6*h,2.5*h,0,K);
+   /* skull and muzzle */
+   polyH(H,h,[-7,4.8,-7.8,-.6,-6.2,-6.4,-2,-8.6,2.6,-8.6,6.4,-6.2,8,-1.6,9.6,1.8,9,4.6,6,6.6,1,7.2,-3.6,6.8],W,{cx:H.x-1,cy:H.y-2,r:9*h});
+   ell(H.x+6.2*h,H.y+2.8*h,3.6*h,2.8*h,0,W);
+   /* eye patches, eyes, nose, mouth */
+   ell(H.x+3.6*h,H.y-.8*h,2.5*h,3*h,-.5,K);ell(H.x-1.8*h,H.y-.6*h,2*h,2.7*h,.4,K);
+   if(hurt){lineH(H,h,2.6,-1.6,4.6,0,W[4]);lineH(H,h,2.6,0,4.6,-1.6,W[4]);}else{sp(H.x+4*h,H.y-1.2*h,W[5]);sp(H.x+3.6*h,H.y-1.4*h,EYE[1]);}
+   ell(H.x+8.6*h,H.y+1.6*h,1.4*h,1*h,0,K,0);
+   if(atk||win){polyH(H,h,[6,4.4,9.2,4.2,8.6,6,6.6,6.2],ramp('#5a1a24'),'g',0);}else lineH(H,h,6.4,4.6,8.6,4.4,K[2]);
+   if(win)ell(H.x+7.6*h,H.y+5.6*h,.8*h,.6*h,0,PK,0);
+   /* cap */
+   if(L.pcap){const Cp=ramp(L.pcap);polyH(H,h,[-6.4,-4.6,-5.6,-8.4,-2,-10.2,2.6,-10.2,6.2,-8,6.8,-4.8],Cp,'g');polyH(H,h,[5.2,-5.6,11.6,-5,11.8,-3.8,5.6,-4.2],Cp,'g');
+     if(L.pcapT)lineH(H,h,-6,-5,6.4,-5,ramp(L.pcapT)[3]);}
+   S.mouth={x:H.x+8*h,y:H.y+4.4*h};
+  }catch(e){E(e);}
+  return;};}
+{const ss=spriteState;spriteState=function(f){const S=ss.apply(this,arguments);try{if(f&&f.mv&&!S.mk)S.mk=f.mv.k;}catch(e){}return S;};}
+/* ---------- normals: heavy paws ---------- */
+const N={
+ jab1:M('jabP1',3,2,9,hit([[22,-42,10],[12,-42,8]],3,2,.01,70),{lim:'none',fx}),
+ jab2:M('jabP2',3,3,18,hit([[26,-42,11],[14,-42,8]],5,4,.05,40),{lim:'none',fx}),
+ ftilt:M('shoulder',8,4,20,hit([[28,-36,13],[14,-36,10]],10,4.4,.07,38),{lim:'none',fx}),
+ utilt:M('uppercut',6,5,18,hit([[8,-74,13],[14,-52,10]],8,4.2,.065,88),{lim:'none',fx}),
+ dtilt:M('kickLow',5,3,12,hit([[26,-6,9]],5,3,.03,30),{lim:'none',fx}),
+ dash:M('shoulder',6,14,22,hit([[20,-34,14]],2.4,1.4,0,45,{ri:4}),{lim:'none',fx,finisher:hit([[22,-34,15]],6,5,.065,42),imp:[[4,5,0]]}),
+ fsmash:M('smashH',18,4,36,hit([[34,-38,17],[16,-38,12]],16,4.6,.1,38),{charge:1,lim:'none',fx,face:'atk',imp:[[15,4.4,0]]}),
+ usmash:M('usHead',12,5,32,hit([[4,-80,16],[6,-60,12]],16,4.6,.095,88),{charge:1,lim:'none',fx,face:'atk'}),
+ dsmash:M('spin',8,14,30,[hit([[22,-8,13]],2.6,1,0,40,{ri:4}),hit([[-22,-8,13]],2.6,1,0,140,{ri:4})],{charge:1,lim:'none',fx,face:'atk',finisher:hit([[0,-10,26]],7,5.2,.085,32)}),
+ nair:M('spin',4,18,14,hit([[0,-34,24]],2,1.2,0,60,{ri:5}),{lim:'none',fx,ll:9,finisher:hit([[0,-34,26]],5,4.6,.06,45)}),
+ fair:M('fairP',8,10,16,hit([[26,-36,12]],3,1.4,0,50,{ri:5}),{lim:'none',fx,ll:10,finisher:hit([[28,-36,14]],6,4.8,.065,42)}),
+ bair:M('bairK',7,4,18,hit([[-26,-30,13],[-12,-30,10]],12,4.6,.075,140),{lim:'none',fx,ll:10}),
+ uair:M('uairP',5,4,14,hit([[4,-74,14]],9,4,.065,86),{lim:'none',fx,ll:8}),
+ dair:M('dairSt',10,16,20,hit([[0,-4,15]],2,1,0,280,{ri:4}),{lim:'none',fx,ll:16,finisher:hit([[0,-2,17]],5,4.6,.06,60)})};
+for(const k in N)C.mv[k]=N[k];if(C.mv.jab3)delete C.mv.jab3;if(C.mv.jab)delete C.mv.jab;
+for(const k in C.mv){const d=C.mv[k];if(d&&d.fx)d.fx=fx;if(d){delete d.nx;delete d._nx;if(N[k]){d.qn=undefined;d.nm=undefined;}}}
+const TN={fthrow:'BEAR TOSS',bthrow:'PANDA ROLL',uthrow:'HEADBUTT POP',dthrow:'BELLY FLOP'};for(const k in TN)if(C.mv[k])C.mv[k]=Object.assign({},C.mv[k],{nm:TN[k]});
+/* ---------- Neutral-B: PANDA PUNCH ---------- */
+BEH.mpunch={tick(f,m){const d=m.d;if(m.t<d.s-4||m.t>d.s+d.a)return;
+  for(const e of ENT){if(!e.alive||!e.proj||e.owner===f||!(e.dmg>0))continue;if(Math.abs(e.x-(f.x+f.face*28))<26&&Math.abs(e.y-(f.y-40))<26){e.alive=false;burst(e.x,e.y,10,fx,2.4,14);FXL.push({k:'txt',s:'SMASH!',x:e.x,y:e.y-14,t:0,life:28,col:'#ffffff'});use('punchSmash');}}}};
+C.mv.nB=M('punch',13,4,24,hit([[30,-42,15],[14,-42,11]],11,4.6,.08,40),{beh:'mpunch',lim:'none',fx,face:'atk',imp:[[11,3.6,0]],nm:'PANDA PUNCH'});
+/* ---------- Side-B: PANDA BIKE ---------- */
+const BIKEC=f=>{const L=lookOf(f)||{};return[L.top||RED,L.shoe||'#f4f4f0'];};
+function drawBike(x,y,face,ph,cols,tilt){const c1=cols[0],c2=cols[1];X.save();X.translate(x,y);if(tilt)X.rotate(-face*tilt);
+  const wr2=8.5,rx=-15*face,fx2=15*face;
+  for(const wx of[rx,fx2]){wring(wx,-wr2,wr2,'#16161c',3);wring(wx,-wr2,wr2-2.2,'#5a5a66',1);for(let i=0;i<4;i++){const a=ph+i*Math.PI/4;wl('#9a9aa8',wx-Math.cos(a)*(wr2-2),-wr2-Math.sin(a)*(wr2-2),wx+Math.cos(a)*(wr2-2),-wr2+Math.sin(a)*(wr2-2),.7);}}
+  const bb=[0,-9];wl(c1,rx,-wr2,bb[0],bb[1],3);wl(c1,bb[0],bb[1],4*face,-22,3);wl(c1,4*face,-22,fx2-2*face,-24,3);wl(c1,fx2-2*face,-24,fx2,-wr2,2.6);wl(c1,rx,-wr2,4*face,-22,2.4);
+  wl('#16161c',fx2-2*face,-24,fx2-3*face,-30,2);wl('#16161c',fx2-7*face,-31,fx2+1*face,-30,2.4);wl('#16161c',4*face,-22,2*face,-25,2);wl('#16161c',-1*face,-26,6*face,-26,3);
+  const pa=ph*1.6;wl(c2,bb[0],bb[1],bb[0]+Math.cos(pa)*5,bb[1]+Math.sin(pa)*5,2);wl(c2,bb[0],bb[1],bb[0]-Math.cos(pa)*5,bb[1]-Math.sin(pa)*5,2);X.restore();}
+EK.mbike={init(e,f,s){e.cols=BIKEC(f);e.vx=s.vx2||0;e.vy=s.vy2||0;e.g=.42;e.dmg=s.dmg||0;e.multi=0;e.ph=0;e.parked=!e.dmg;const g=f.ground;e.y=f.y;e.x=f.x;},
+  upd(e){e.ph+=e.vx*.12;const gy=surfY(e.x,e.y-10);if(gy!==null&&e.y>=gy&&e.vy>=0){e.y=gy;e.vy=0;e.vx*=.86;if(Math.abs(e.vx)<.3){e.vx=0;if(!e.parked){e.parked=1;e.dmg=0;}}}},
+  hitY:e=>e.y-14,draw(e){drawBike(e.x,e.y,e.face||1,e.ph,e.cols,0);}};
+PROJ.add('mbike');
+const bikeOf=f=>ENT.find(e=>e.k==='mbike'&&e.owner===f&&e.alive);
+BEH.mride={tick(f,m,I){const d=m.d,v=m.v;I=I||{};
+  if(m.t<d.s){f.vx*=.6;if(m.t===1){const old=bikeOf(f);if(old){v.re=Math.abs(old.x-f.x)<34&&Math.abs(old.y-f.y)<20;old.alive=false;}}return;}
+  if(v.over)return;m.t=d.s;v.rt=(v.rt||0)+1;f._riding=1;v.sp=v.sp||(v.re?2.4:1.6);
+  const end=(why)=>{f._riding=0;v.over=1;m.t=d.s+d.a;if(why==='park'){const e=spawnEnt(f,{k:'mbike',life:900,r:10,dist:0,dy:0});if(e){e.face=f.face;e.x=f.x;e.y=f.y;}f.vy=-3;f.ground=null;use('park');}};
+  if((I.y>.6&&v.rt>8)||I.sP){if(f.ground){end('park');return;}
+    const e=spawnEnt(f,{k:'mbike',life:600,r:12,dmg:9,bkb:4.6,kbg:.06,ang:-70,dist:0,dy:0});if(e){e.face=f.face;e.vx=f.vx*.4;e.vy=Math.max(2,f.vy);e.parked=0;}f._riding=0;v.over=1;m.t=d.s+d.a;use('dropBike');return;}
+  if(I.bP&&(I.y||0)<-.5){end('park');f.mv=null;f.st='air';startMove(f,'uB');return;}
+  if(I.jP){if(f.ground){f.vy=-8.2;f.ground=null;use('hop');try{sfx('jump');}catch(e){}}else{const e=spawnEnt(f,{k:'mbike',life:600,r:12,dmg:9,bkb:4.6,kbg:.06,ang:-70,dist:0,dy:0});if(e){e.face=f.face;e.vx2=0;e.vx=f.vx*.4;e.vy=Math.max(2,f.vy);e.parked=0;}f._riding=0;v.over=1;m.t=d.s+d.a;f.vy=-8.6;use('jumpOff');return;}}
+  if(I.bP&&!v.wh){v.wh=28;use('wheelie');try{sfx('swing');}catch(e){}}
+  if(v.wh>0)v.wh--;
+  if((I.x||0)*f.face<-.6){v.sp-=.5;if(v.sp<.6){f.face=-f.face;v.sp=1.2;use('turn');}}
+  else if(f.ground)v.sp=Math.min(6.4,v.sp+.16);
+  f.vx=f.face*v.sp;f._rideV=f.vx;if(f.ground&&v.rt%4===0&&v.sp>3)dust(f.x-f.face*14,f.y,2);
+  /* ram */
+  v.hc=v.hc||{};const big=v.wh>0;if(v.sp>2.4||big)for(const o of foes(f)){if(intangible(o)||o.holder)continue;if(FR-(v.hc[o.id]||-99)<30)continue;
+    if(inR(o,f.x+f.face*22,f.y-(big?30:16),big?20:16)){v.hc[o.id]=FR;applyHit(o,{dmg:big?9:3+v.sp*.7,bkb:big?5:4.4,kbg:big?.07:.055,ang:big?70:38,fx},f.face,f,{});if(!big)v.sp*=.6;use(big?'wheelieHit':'ram');}}
+  if(v.rt>900)end('park');}};
+C.mv.sB={an:'board',s:5,a:2000,r:10,hits:[],beh:'mride',fx,lim:'none',nm:'PANDA BIKE'};
+/* knocked off the bike: it rolls on without him */
+{const up=update;update=function(f,I){const was=f&&f._riding;const vx=f&&f.vx;const r=up.apply(this,arguments);
+  try{if(was&&f.C===C&&!(f.mv&&f.mv.k==='sB')){f._riding=0;if(f.st==='hit'||f.hitstun>0){const e=spawnEnt(f,{k:'mbike',life:600,r:12,dmg:7,bkb:4,kbg:.05,ang:40,dist:0,dy:0});if(e){e.face=f.face;e.vx=f._rideV||vx||0;e.parked=0;e.dmg=7;}use('knockedOff');}}
+    if(f.C===C){if(f.ground&&!f.dead)f._bamT=(f._bamT||0);f._bam=Math.min(6600,(f._bam||0)+1);if(f.dead||f.st==='respawn')f._bam=f._bam||0;
+      if(f.mv&&f.mv.k==='qa'&&f.mv.t===1){f._bam=Math.min(6600,(f._bam||0)+600);use('snack');}}}catch(e){E(e);}
+  return r;};}
+if(typeof drawFighter==='function'){const df=drawFighter;drawFighter=function(f){try{if(f&&f.C===C&&f._riding&&f.mv&&f.mv.k==='sB'&&typeof X!=='undefined'&&X){const v=f.mv.v;f._bph=(f._bph||0)+f.vx*.12;drawBike(f.x,f.y,f.face,f._bph,BIKEC(f),v.wh>0?.35:0);}}catch(e){E(e);}return df.apply(this,arguments);};}
+/* ---------- Up-B: PANDA SPIN ---------- */
+C.mv.uB=M('spin',6,22,16,hit([[0,-36,20]],2,1.6,0,80,{ri:4}),{beh:'leapUp',bp:{vy:-10.4,vx:2.4,sustain:10},helpless:1,lim:'none',fx,finisher:hit([[0,-44,22]],5,5,.06,80),nm:'PANDA SPIN'});
+/* ---------- Down-B: PANDA STOMP, powered by BAMBOO POWER ---------- */
+const TIER=b=>b>=6600?3:b>=3600?2:b>=900?1:0;
+const TV=[{vy:-5,dmg:5,r:34,bkb:3.6,kbg:.03,ang:60,name:'STOMP'},{vy:-7,dmg:9,r:48,bkb:4.4,kbg:.055,ang:55,name:'PANDA STOMP'},{vy:-9,dmg:15,r:62,bkb:5,kbg:.08,ang:60,name:'BIG PANDA STOMP'},{vy:-11.5,dmg:24,r:86,bkb:6.4,kbg:.11,ang:70,name:'MEGA PANDA STOMP'}];
+BEH.mstomp={tick(f,m){const d=m.d,v=m.v;
+  if(m.t===d.s&&v.tier===undefined){v.tier=TIER(f._bam||0);f._bam=0;const T=TV[v.tier];say(f,T.name+'!',v.tier===3?'#7aff7a':'#ffffff',44);if(f.ground){f.vy=T.vy;f.ground=null;}else f.vy=Math.min(f.vy,-2);v.up=1;use('stomp'+v.tier);try{sfx(v.tier>=2?'power':'swing');}catch(e){}}
+  if(v.tier===undefined)return;const T=TV[v.tier];
+  if(v.tier===3&&!v.done)f.qbrace=FR+2;
+  if(!v.done){m.t=Math.min(m.t,d.s+1);if(f.vy>0)f.vy=Math.max(f.vy,7+v.tier);if(f.ground&&f.vy>=0&&m.v.air){v.done=1;m.t=d.s+2;
+      if(typeof shakeA!=='undefined')shakeA=Math.max(shakeA,3+v.tier*3);FXL.push({k:'ring',x:f.x,y:f.y-4,t:0,col:v.tier===3?'#7aff7a':'#ffffff',r0:T.r*.4,life:20});for(let i=0;i<10+v.tier*6;i++)part(f.x+(rnd()-.5)*T.r*2,f.y,(rnd()-.5)*3,-1-rnd()*2,16,i%2?'#c8b890':'#7aff7a',2,.1);
+      for(const o of foes(f)){if(intangible(o))continue;if(Math.abs(o.x-f.x)<T.r&&Math.abs(o.y-f.y)<T.r*.6){applyHit(o,{dmg:T.dmg,bkb:T.bkb,kbg:T.kbg,ang:T.ang,fx:['#7aff7a','#ffffff']},Math.sign(o.x-f.x)||f.face,f,{force:1});use('stompHit');}}
+      try{sfx('boom');}catch(e){}}
+    if(!f.ground)m.v.air=1;}}};
+C.mv.dB={an:'castDown',s:8,a:3,r:22,hits:[],beh:'mstomp',fx,lim:'none',face:'atk',nm:'PANDA STOMP'};
+if(typeof hudMeterOf==='function'){const hm=hudMeterOf;hudMeterOf=function(f){try{if(f&&f.C===C){const b=f._bam||0,t=TIER(b);return{l:t===3?'MEGA STOMP':'BAMBOO',t:'bar',v:b/6600,col:t===3?'#7aff7a':t===2?'#a8e870':'#5ab84a',full:'#ffffff',lc:t===3?'#7aff7a':null,marks:[900/6600,3600/6600]};}}catch(e){}return hm.apply(this,arguments);};}
+{const rs=respawn;respawn=function(f){const r=rs.apply(this,arguments);try{if(f&&f.C===C){f._riding=0;const b=bikeOf(f);if(b)b.alive=false;}}catch(e){}return r;};}
+/* ---------- CPU ---------- */
+C._aik={nB:'close',sB:'far',dB:'mid'};
+if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};try{if(!f||f.C!==C||f.ctrl!=='cpu'||f.dead)return I;
+    const o=typeof opp==='function'?opp(f):null,g=STAGE.main;
+    if(f.mv&&f.mv.k==='sB'&&f._riding){const v=f.mv.v;Object.assign(I,{A:0,B:0,J:0,S:0,G:0,x:0,y:0});
+      const edge=f.face>0?(g.x+g.w-f.x):(f.x-g.x);if(f.ground&&edge<60)I.x=-f.face;
+      else if(o&&Math.sign(o.x-f.x)!==f.face&&Math.abs(o.x-f.x)>50)I.x=-f.face;
+      if(o&&Math.abs(o.x-f.x)<40&&rnd()<.2)I.B=1;
+      if((v.rt||0)>140||(!f.ground&&f.y>g.y))I.y=1;if(!f.ground&&f.y>g.y-10){I.B=1;I.y=-1;}return I;}
+    if(!f.mv&&f.ground&&o&&TIER(f._bam||0)>=2&&Math.abs(o.x-f.x)<70&&rnd()<.05){I.B=1;I.y=1;I.x=0;}
+  }catch(e){E(e);}return I;};}
+/* ---------- register ---------- */
+CH.push(C);
+/* after every module has added its themed costumes: only his streetwear keeps the cap and hood; slot 6 is HERO */
+setTimeout(()=>{try{C.looks.forEach((L,i)=>{if(!L||i<=6)return;if(!/GYM|VILLAIN|NINJA/.test(L.cname||'')){delete L.pcap;delete L.pcapT;}delete L.phood;});if(C.looks[6])C.looks[6].cname='HERO';}catch(e){E(e);}},0);
+if(typeof GTXT!=='undefined')GTXT.mushi=['A big wind-up and a straight punch with all of a panda\'s weight behind it. It also smashes any projectile in front of him out of the air.','Hops on his BMX and rides. B pops a wheelie that launches upward, Jump bunny-hops, holding back brakes and turns, down or Shield parks the bike. Jump in the air and he leaps off; the falling bike hits anyone below. Side-B next to a parked bike gets back on. If he is knocked off, the bike rolls on by itself.','Spins upward in a corkscrew of punches, hitting many times on the way.','Leaps and crashes down on both sides. BAMBOO POWER builds up over time and makes it bigger: a little stomp at first, a MEGA PANDA STOMP after 110 seconds that launches anything near him. Using it empties the meter.','Pandamonium: seizes one rival, carries them into the sky and slams them down.'];
+try{if(typeof FSD!=='undefined'&&FSD.kongu)FSD.mushi=Object.assign(clone(FSD.kongu),{name:'PANDAMONIUM',call:'PANDA POWER!',col:fx});}catch(e){}
+try{if(typeof FSCALL!=='undefined')FSCALL.mushi='PANDA POWER!';}catch(e){}
+try{if(typeof RANGE!=='undefined')RANGE.mushi=[2,1.08];}catch(e){}
+try{if(typeof TUNE!=='undefined')TUNE.mushi={role:C.role,tip:C.tip,sp:1.06,pw:1.04,kb:1.03};}catch(e){}
 }catch(e){E(e);}
 })();
 
