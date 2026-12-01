@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1619';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1632';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -20105,6 +20105,106 @@ try{
     G[2]='Himself: hawk flight in any direction. Chimpanzee: throws a vine and swings up and forward; it catches a ledge. Elephant: a small hop with a trumpet blast that shoves everyone away. Rooster: five steerable flaps upward.';
     G[3]='Changes his whole body, and with it every move. Chimpanzee: fast on all fours, climbs walls, backflip double jump. Elephant: enormous, one jump, quakes on landing, ignores hits under 6%. Rooster: tiny, launched easily, four jumps and a glide. Then back to himself.';}
 }catch(e){E(e);}
+})();
+
+/* webswing.js — Kuragari and Suzume swing like Spider-Man. Up-B shoots a web where you aim (no direction: up and forward);
+   it sticks to the first wall or platform in its way, or hangs in the air at the end of its reach. Then you swing on it.
+   - Swing as long as you like. Left / right pump the swing. Jump lets go and keeps your momentum.
+   - While swinging you cannot attack, shield or grab.
+   - Up-B again while swinging (or in the air after letting go) shoots a new web, but each web in a row reaches less far
+     (the reach comes back when you land or catch a ledge).
+   - B while swinging zips you fast to where the web is stuck. After a zip, Up-B is locked until you land or catch a ledge.
+   - Any attack or projectile that touches the web line cuts it: the spider falls, helpless, until they land or catch a ledge. */
+(function(){
+const IDS=['kuragari','suzume'];const CS=IDS.map(id=>CH.find(c=>c.id===id)).filter(Boolean);if(!CS.length)return;
+const WS={err:null,n:{}};window.WEBSWING=WS;const E=e=>{WS.err=WS.err||String(e&&e.stack||e).slice(0,300);};const cnt=k=>{WS.n[k]=(WS.n[k]||0)+1;};
+const isS=f=>f&&CS.includes(f.C)&&!(f.copyT>0)&&!f.form;
+const R0=175,DECAY=.76,RMIN=55,SHOOT=40,ZIP=10.5,PUMP=.2,VMAX=10.5,HANDY=46;
+const say=(f,s,col)=>FXL.push({k:'txt',s,x:f.x,y:f.y-84,t:0,life:34,col:col||'#ffffff'});
+const ally=(a,b)=>a.team!==undefined&&a.team!==null&&a.team===b.team&&typeof SEL!=='undefined'&&SEL.teams;
+/* is this point inside the stage or on a platform? */
+function solid(x,y){const g=STAGE.main;if(x>=g.x&&x<=g.x+g.w&&y>=g.y&&y<=g.y+(g.h||60))return true;
+  for(const p of(STAGE.plats||[])){const py=p.y,px=p.x;if(x>=px&&x<=px+p.w&&y>=py-2&&y<=py+6)return true;}return false;}
+function fire(f,I){const ch=f._wch||0,R=Math.max(RMIN,R0*Math.pow(DECAY,ch));let dx=(I&&I.x)||0,dy=(I&&I.y)||0;const m=Math.hypot(dx,dy);
+  if(m<.3){dx=f.face*.5;dy=-.866;}else{dx/=m;dy/=m;}if(Math.abs(dx)>.2)f.face=Math.sign(dx);
+  const hx=f.x,hy=f.y-HANDY;let ax=hx+dx*R,ay=hy+dy*R,stuck=false;
+  for(let d=8;d<=R;d+=4){const x=hx+dx*d,y=hy+dy*d;if(solid(x,y)){ax=x;ay=y;stuck=true;break;}}
+  f._web={ax,ay,dx,dy,L:0,ph:'shoot',t:0,len:Math.hypot(ax-hx,ay-hy),stuck,R};f._wch=ch+1;f.helpless=false;if(f.st==='helpless')f.st='air';
+  if(f.ground){f.ground=null;f.vy=Math.min(f.vy,-3.2);}f.st='air';try{sfx('zap');}catch(e){}cnt('fire');if(ch>0)cnt('chain');}
+function release(f,why){const w=f._web;if(!w)return;f._web=null;if(why==='jump'){f.vy=Math.min(f.vy,f.vy-1.6);cnt('release');}}
+function cut(f){const w=f._web;if(!w)return;f._web=null;f._wlock=true;f.mv=null;f.st='helpless';f.helpless=true;f.vy=Math.max(f.vy,1);
+  say(f,'SNAP!','#ffffff');try{sfx('hit');}catch(e){}const mx=(f.x+w.ax)/2,my=(f.y-HANDY+w.ay)/2;for(let i=0;i<10;i++)part(mx+rnd()*20-10,my+rnd()*20-10,rnd()*2-1,rnd()*2-1,16,'#f4f4fa',1,.1);cnt('cut');}
+const segD=(px,py,ax,ay,bx,by)=>{const vx=bx-ax,vy=by-ay,L2=vx*vx+vy*vy||1;let u=((px-ax)*vx+(py-ay)*vy)/L2;u=Math.max(0,Math.min(1,u));const x=ax+u*vx,y=ay+u*vy;return Math.hypot(px-x,py-y);};
+function threatened(f){const w=f._web,hx=f.x,hy=f.y-HANDY;
+  for(const a of F){if(a===f||a.dead||a.gone||ally(a,f))continue;const m=a.mv;if(!m||!m.d||!m.d.hits||!m.d.hits.length)continue;const d=m.d;if(m.t<d.s||m.t>=d.s+d.a)continue;
+    for(const h of d.hits)for(const b of(h.b||[])){const cx=a.x+a.face*b[0],cy=a.y+b[1];if(segD(cx,cy,hx,hy,w.ax,w.ay)<(b[2]||8))return true;}}
+  for(const e of ENT){if(!e.alive||!(e.dmg>0)||e.owner===f||(e.owner&&ally(e.owner,f)))continue;if(segD(e.x,e.y,hx,hy,w.ax,w.ay)<(e.r||6)+1)return true;}
+  return false;}
+
+/* Up-B: shoot the web (or refuse while locked) */
+for(const C of CS){C.mv.uB=M('float',3,1,4,[],{fx:C.kit&&C.kit.fx||['#f4f4fa','#888898'],lim:'none',webswing:1,nm:'WEB SWING'});}
+{const sm=startMove;startMove=function(f,key){if(key==='uB'&&isS(f)){if(f._wlock){if(FR-(f._wlt||-99)>20){f._wlt=FR;try{sfx('tick');}catch(e){}}return false;}const p=f.pi||{};f._waim={x:p.x||0,y:p.y||0};if(f.ctrl==='cpu'&&f._caim){f._waim=f._caim;}}return sm.apply(this,arguments);};}
+
+const Z={x:0,y:0,A:0,B:0,J:0,S:0,G:0,aP:0,bP:0,jP:0,sP:0,gP:0,tP:0,flX:0,flY:0,flD:0,flU:0,T:0};
+if(typeof update==='function'){const up=update;update=function(f,I){
+  if(!isS(f))return up.apply(this,arguments);
+  try{/* recovered: on the ground or a ledge */
+    if(f.ground||f.st==='ledge'||f.st==='climb'||f.dead||f.st==='respawn'){f._wch=0;f._wlock=false;if(f._web)f._web=null;}
+    if(f._web&&(f.st==='hit'||f.st==='held'||f.hitstun>0||f.holder)){f._web=null;cnt('knockedOff');}
+    if(!f._wlock)f.upUsed=false;}catch(e){E(e);}   /* the web is never 'used up' in the air: only the zip lock stops it */
+  const w=f._web;
+  if(!w){const r=up.apply(this,arguments);
+    try{const m=f.mv;if(m&&m.k==='uB'&&m.d&&m.d.webswing&&m.t>=m.d.s){f.mv=null;f.st='air';fire(f,f._waim||I);f._waim=null;}}catch(e){E(e);}
+    return r;}
+  /* swinging: decide, then hand the game a velocity that keeps the rope; the game's own physics moves him (and lands him) */
+  try{if(f.st!=='air'&&f.st!=='helpless'){f._web=null;return up.apply(this,arguments);}
+    f.st='air';f.mv=null;f.helpless=false;w.t++;for(const k of['A','B','J','S','G','T'])f['last'+k]=-99;   /* nothing buffered while swinging */
+    if(I&&I.jP){release(f,'jump');return up.call(this,f,Object.assign({},Z));}
+    if(I&&I.bP&&(I.y||0)<-.5){if(!f._wlock){f._web=null;fire(f,I);}}
+    else if(I&&I.bP&&w.ph==='swing'){w.ph='zip';f._wlock=true;say(f,'ZIP!','#e8e8f0');try{sfx('dash');}catch(e){}cnt('zip');}
+    if(f._web&&threatened(f)){cut(f);return up.call(this,f,Object.assign({},Z));}
+  }catch(e){E(e);}
+  const W=f._web;if(!W)return up.call(this,f,Object.assign({},Z));
+  const S=f.C.st,sg=(typeof STGD!=='undefined'&&STGD.grav)||1,G=S.g*sg,hx=f.x,hy=f.y-HANDY;let vx=f.vx,vy=f.vy;
+  try{if(W.ph==='shoot'){W.shot=Math.min(W.len,W.t*SHOOT);vy+=G*.6;vx*=.97;if(W.shot>=W.len){W.ph='swing';W.L=Math.max(28,Math.hypot(hx-W.ax,hy-W.ay));}}
+    else if(W.ph==='zip'){const dx=W.ax-hx,dy=W.ay-hy,d=Math.hypot(dx,dy)||1;if(d<18){f._web=null;vx=dx/d*3;vy=Math.min(dy/d*3,-2);cnt('zipDone');}else{const sp=Math.min(ZIP,d);vx=dx/d*sp;vy=dy/d*sp;}}
+    else{vy+=G;const px=I?(I.x||0):0,rx=hx-W.ax,ry=hy-W.ay,rd=Math.hypot(rx,ry)||1,tx=-ry/rd,ty=rx/rd;
+      if(Math.abs(px)>.3){const sd=Math.sign(px*tx)||1;vx+=tx*sd*PUMP*Math.abs(px);vy+=ty*sd*PUMP*Math.abs(px);}
+      const nx=hx+vx-W.ax,ny=hy+vy-W.ay,nd=Math.hypot(nx,ny);if(nd>W.L){vx=W.ax+nx/nd*W.L-hx;vy=W.ay+ny/nd*W.L-hy;}
+      const sp=Math.hypot(vx,vy);if(sp>VMAX){vx*=VMAX/sp;vy*=VMAX/sp;}if(W.t%30===1)cnt('swingFrames');}
+    if(Math.abs(vx)>.4)f.face=Math.sign(vx);}catch(e){E(e);}
+  /* the game adds gravity itself, caps fall speed and drags air speed toward the stick: switch those off for this frame */
+  f.vx=vx;f.vy=vy-G;f.ff=false;const keep={fall:S.fall,ff:S.ff,aacc:S.aacc};S.fall=99;S.ff=99;S.aacc=0;
+  const J=Object.assign({},Z,{x:(Math.sign(vx)||f.face)*.3});let r;
+  try{r=up.call(this,f,J);}catch(e){E(e);}finally{S.fall=keep.fall;S.ff=keep.ff;S.aacc=keep.aacc;}
+  return r;};}
+
+/* the web line */
+if(typeof drawFighter==='function'){const df=drawFighter;drawFighter=function(f){try{const w=f&&f._web;if(w&&typeof X!=='undefined'&&X){const hx=f.x+f.face*4,hy=f.y-HANDY;
+    let ex=w.ax,ey=w.ay;if(w.ph==='shoot'){const u=Math.min(1,(w.shot||0)/(w.len||1));ex=hx+(w.ax-hx)*u;ey=hy+(w.ay-hy)*u;}
+    wl('#3a3a48',hx,hy,ex,ey,2.4);wl('#f4f4fa',hx,hy,ex,ey,1.2);
+    if(w.ph!=='shoot'){for(let i=0;i<6;i++){const a=i/6*TAU;wl('#f4f4fa',ex,ey,ex+Math.cos(a)*5,ey+Math.sin(a)*5,1);}wring(ex,ey,3,'#f4f4fa',1);}}}catch(e){E(e);}return df.apply(this,arguments);};}
+
+/* CPU: aim at the nearest ledge when recovering, zip to it, and let go of swings on stage */
+if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};try{if(!isS(f)||f.ctrl!=='cpu'||f.dead)return I;
+    const g=STAGE.main,off=f.x<g.x||f.x>g.x+g.w||f.y>g.y;
+    if(f._web){const w=f._web;Object.assign(I,{A:0,B:0,J:0,S:0,G:0,x:0,y:0});
+      if(off&&w.ph==='swing'&&!f._wlock)I.B=1;
+      else if(!off&&w.t>26)I.J=1;
+      else I.x=f.vx>0?1:-1;return I;}
+    /* recovering: web the nearest ledge corner and zip to it */
+    if(off&&!f.ground&&!f._wlock&&f.hitstun<=0&&(f.st==='air'||f.st==='move'&&f.mv&&f.mv.k==='uB')&&typeof LEDGES!=='undefined'&&LEDGES.length){
+      let best=null,bd=1e9;for(const L of LEDGES){const d=Math.hypot(L.x-f.x,L.y-f.y);if(d<bd){bd=d;best=L;}}
+      const R=Math.max(RMIN,R0*Math.pow(DECAY,f._wch||0)),tx=best.x+best.side*2,ty=best.y+3,dx=tx-f.x,dy=ty-(f.y-HANDY),m=Math.hypot(dx,dy)||1;
+      const need=f.jumps===0||m>150||f.y>best.y+40;
+      if(f.st==='move'){Object.assign(I,{x:dx/m,y:dy/m});return I;}
+      if(need&&f.vy>-1.5&&m<R+30){Object.assign(I,{A:0,J:0,S:0,G:0,B:1,x:dx/m,y:Math.min(dy/m,-.55)});f._caim={x:dx/m,y:dy/m};return I;}}
+    if(I.B&&(I.y||0)<-.5&&off){I.x=f.x<STAGE.main.x?1:-1;}
+  }catch(e){E(e);}return I;};}
+
+/* words */
+try{for(const C of CS){if(C.sp&&C.sp[2]!==undefined)C.sp[2]='Web Swing (aim it; swing as long as you like; B zips to it; each web in a row reaches less far; attacks cut it)';
+  if(typeof GTXT!=='undefined'&&GTXT[C.id])GTXT[C.id][2]='Shoots a web where you aim and swings on it for as long as you like: left and right pump the swing, Jump lets go. Up-B again fires a new web, shorter each time until you land. B zips you to the web, but then Up-B is locked until you land or catch a ledge. No attacks while swinging, and any hit on the web line cuts it and drops you, helpless.';}}catch(e){E(e);}
 })();
 
 </script>
