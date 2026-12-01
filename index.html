@@ -1176,7 +1176,7 @@ function drawBack(L,J,S,p){const R=L.R,h=L.h,t=S.t,ex=L.ex||[];
   if(ex.includes('wings')){const fl2=p.wing||0,air=S.air;let base=air?-2.45+Math.sin(t*.28)*.5:-2.5+Math.sin(t*.06)*.06;if(fl2===-1)base=-2.6;if(fl2===2)base=-.4;if(fl2===3)base=-1.7;if(fl2===4)base=-.9;
     const nav=ramp(L.wingC||'#22337a'),navB=rampB(L.wingC||'#22337a'),gd=ramp(L.wingT||'#e8b040'),wt=ramp('#e6ecf6');
     /* two wings: the far one spreads forward behind her, the near one sweeps back */
-    [[-1,navB,.92,0],[1,nav,1,0]].forEach(([s2,Pp,sc,off])=>{const mir=s2<0,rx=mir?J.SF.x+1*h:J.SB.x-1*h,ry=(mir?J.SF.y:J.SB.y)+1*h,ang=mir?(-PI-base+.1):base+off,wx=rx+Math.cos(ang)*14*h*sc,wy=ry+Math.sin(ang)*14*h*sc;
+    [[-1,navB,.92,0],[1,nav,1,0]].forEach(([s2,Pp,sc,off])=>{const mir=false,rx=s2<0?J.SB.x+1.5*h:J.SB.x-1*h,ry=(s2<0?J.SB.y-1.5*h:J.SB.y+1*h),ang=s2<0?base-.38:base+off,wx=rx+Math.cos(ang)*14*h*sc,wy=ry+Math.sin(ang)*14*h*sc;
       for(let i=0;i<9;i++){const tt=i/8,px=lerp(rx,wx,tt),py=lerp(ry,wy,tt),fa=mir?ang+1.75-tt*.95:ang-1.75+tt*.95,len=(12+tt*16)*h*sc;feather(px,py,px+Math.cos(fa)*len,py+Math.sin(fa)*len,2.3,1,i%3===0&&s2>0?wt:Pp);}
       capsule(rx,ry,2.6,wx,wy,1.8,gd);});}
   if(ex.includes('beewings')){const f=Math.sin(t*(S.air?1.6:.25))*.35,rx=J.SB.x,ry=J.SB.y-1;[[-2.3+f,13,.5],[-1.6+f,10,.42]].forEach(([a,len,al])=>{const cx=rx+Math.cos(a)*len*.55,cy=ry+Math.sin(a)*len*.55;
@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1744';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1747';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+

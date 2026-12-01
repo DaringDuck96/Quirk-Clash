@@ -120,3 +120,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Daiichi Wanpaku (Pixie): chain brawling normals, Glitter Missiles, Comet Dash trail, Pixie Wings, Bedazzle detonating glitter layers
 - Tyko Haijikii (Finger Guns): gunner kit (Charge Blast with storing, Stealth Burst, Lunar Launch, Echo Reflector, shooting aerials), Blastaway gunslinger hero skin. Fighter #100
 - Unlock overhaul: 9 face fighters (Raion, Toguchi, Akio, Shuko, Minato, Sai, Hikari, Rei, Ryuko) lead the roster and start open; 40 of 100 fighters now start locked with account-wide, every-player-counts challenges; codes for all 40
+- Wings: both wings now sit behind the fighter on the same side
