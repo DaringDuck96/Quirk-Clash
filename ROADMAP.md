@@ -123,3 +123,5 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Wings: both wings now sit behind the fighter on the same side
 - Graphics sweep: no repeated poses within a fighter (483 attacks re-posed, 150 new pose variants); a signature effect on every attack (shape by motion, texture by element, style + spark per move); wind-up glints, summoning rings, speed lines and ground cracks
 - Lighting: the 10 newer stages light their fighters; night stages dim fighters slightly; drop shadows are visible soft ovals
+- Ability throws, entrances, walk styles and auras for Mushi, Takayoshi, Ai-Chan, Daiichi and Tyko
+- Roster balance pass from 18,000 CPU matches: spread cut from SD 7.7 to 5.3, 93 of 100 fighters within 40-60%

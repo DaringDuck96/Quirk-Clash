@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1759';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1828';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -21356,6 +21356,41 @@ const sl=stageLit;stageLit=function(f,B,alpha){
       const key=(B._lv||0)+'|'+STGD.id;if(B._dk!==key){B._dk=key;const o=O.getContext('2d');o.globalCompositeOperation='copy';o.globalAlpha=1;o.drawImage(B.cv,0,0);o.globalCompositeOperation='source-in';o.fillStyle=D[0];o.fillRect(0,0,w,h);}
       X.globalAlpha=alpha*D[1];X.drawImage(O,-B.ox,-B.oy);X.globalAlpha=alpha;LF.n++;}}catch(e){LF.err=String(e);}
   return sl.apply(this,arguments);};
+})();
+
+/* finish5.js — the five newest fighters get what everyone else already has: an ability throw (Down throw) and a walk style, entrance and aura. */
+(function(){
+if(typeof THROWS==='undefined'||!THROWS.T||typeof CH==='undefined')return;
+const F5={err:null,n:{}};window.FINISH5=F5;const E=e=>{F5.err=F5.err||String(e&&e.stack||e).slice(0,300);};
+const T=THROWS.T,W='#ffffff';
+const NEW={
+ mushi:['BAMBOO BACKBREAKER','slam',32,'stomp',[2,2],[9,70,5.2,.09],{},'Hoists the rival overhead like a stalk of bamboo and slams them into the floor.'],
+ takayoshi:['POINT-BLANK FLASH','hold',30,'sun',[1,2],[6,45,5.4,.07],{},'Holds a flash bang right in the rival\'s face. It goes off, and they fly away DAZZLED whichever way they were facing.'],
+ aichan:['DEVOUR','hug',34,'jaws3',[3,2],[6,60,5,.07],{heal:4},'A monstrous mouth chews on the rival three times and spits them out. She heals a little.'],
+ daiichi:['GLITTER BOMB','spin',34,'rainbow',[3,1.5],[5,55,5,.065],{n:1},'Whirls the rival through a cloud of glitter and flings them away with three layers of it on them. He hates every second.'],
+ tyko:['SIX-SHOOTER','hold',36,'target',[3,1.6],[6,40,5.4,.07],{},'Holds the rival at arm\'s length and fans finger-gun shots into them, then blows the smoke off his finger.']};
+const AN={slam:'smashO',spin:'spin',hold:'punch',hug:'punch'};
+for(const id in NEW){try{const C=CH.find(c=>c.id===id);if(!C||!C.mv)continue;const r=NEW[id];T[id]=r;const fx=(C.kit&&C.kit.fx)||[C.col,W];
+  const d={an:AN[r[1]]||'throwF',s:r[2],a:1,r:14,hits:[],beh:'sth',fx,lim:'none',th:r,_st:1,nm:r[0]};
+  C.mv.dthrow=d;if(C.fmv)for(const k in C.fmv)if(C.fmv[k]&&C.fmv[k].dthrow)C.fmv[k].dthrow=d;C.throwK='dthrow';C.throwT=r[0]+' (Down throw). '+r[7];F5.n[id]=1;}catch(e){E(e);}}
+/* the parts that need the fighter's own systems */
+{const ah=applyHit;applyHit=function(t,h,dirX,a,o){const r=ah.apply(this,arguments);
+  try{if(a&&t&&a!==t&&a.mv&&a.mv.k==='dthrow'&&r!=='miss'&&!a.mv._f5){
+    if(a.C.id==='takayoshi'&&window.TAKA&&TAKA.dazzle){a.mv._f5=1;TAKA.dazzle(t,a,a.x,1,190);}
+    else if(a.C.id==='daiichi'&&window.DAIICHI&&DAIICHI.glitter){a.mv._f5=1;DAIICHI.glitter(t,a,3);}}}catch(e){E(e);}
+  return r;};}
+/* walk style, entrance and aura (the same table every other fighter is in) */
+try{if(window.ANIM2&&ANIM2.R){const R=ANIM2.R;
+  R.mushi={w:'H',e:'dash',a:'dust'};R.takayoshi={w:'S',e:'light',a:'glint'};R.aichan={w:'N',e:'shadow',a:'ooze'};R.daiichi={w:'N',e:'fly',a:'glint'};R.tyko={w:'P',e:'dash',a:''};}}catch(e){E(e);}
+})();
+
+/* bal7.js — whole-roster balance pass (12,000 level-9 CPU matches, about 240 per fighter).
+   Only fighters more than 6 points from even are touched: their hits do a little more or less damage (atkM) and launch a little more or less (kbM).
+   Numbers: [damage multiplier, launch multiplier, win rate before]. A second, gentler round touched those still 9+ points off. */
+(function(){if(typeof CH==='undefined')return;
+const T={"akio": [1.049, 1.038, 39.1], "ali": [1.073, 1.057, 33.8], "aria": [0.964, 0.974, 62.0], "aya": [0.972, 0.979, 59.4], "ayame": [1.034, 1.026, 42.5], "bastard": [1.101, 1.077, 35.8], "bentou": [0.959, 0.968, 59.2], "bisu": [0.962, 0.97, 58.5], "bryson": [1.065, 1.05, 43.3], "chiyoki": [1.051, 1.04, 38.6], "chris": [0.935, 0.95, 64.4], "conor": [0.934, 0.949, 64.7], "daiichi": [0.959, 0.968, 59.2], "daku": [1.036, 1.028, 42.1], "emi": [0.957, 0.967, 59.5], "evona": [0.946, 0.958, 62.0], "goiru": [1.031, 1.024, 43.1], "hana": [0.944, 0.957, 62.4], "hari": [1.037, 1.029, 41.8], "hikari": [0.962, 0.97, 58.5], "hippo": [0.953, 0.963, 60.5], "homura": [1.06, 1.047, 36.7], "ichigo": [0.919, 0.939, 61.5], "keanu": [1.066, 1.052, 35.3], "kichi": [1.049, 1.038, 39.1], "kongu": [1.073, 1.055, 42.4], "kuragari": [1.035, 1.027, 42.2], "makiko": [1.041, 1.032, 40.9], "marina": [0.971, 0.979, 59.7], "maya": [0.935, 0.949, 64.5], "meisei": [0.962, 0.972, 62.7], "mia": [1.04, 1.031, 41.1], "moya": [1.033, 1.026, 42.7], "oliver": [0.954, 0.964, 60.2], "raion": [0.966, 0.974, 57.5], "riku": [0.9, 0.923, 65.7], "ryuko": [1.03, 1.022, 40.0], "sai": [1.046, 1.036, 39.7], "sata": [1.028, 1.022, 43.8], "soran": [0.937, 0.951, 64.1], "sota": [1.078, 1.059, 41.5], "suze": [0.958, 0.967, 59.3], "suzume": [0.972, 0.978, 56.2], "takayoshi": [1.067, 1.05, 42.2], "takeshi": [1.036, 1.028, 42.0], "tamashi": [0.958, 0.967, 59.3], "taru": [1.05, 1.039, 38.9], "toguchi": [0.903, 0.925, 71.6], "tsuki": [1.047, 1.037, 39.5], "uzi": [0.98, 0.983, 60.7]};
+window.BAL7={T,n:0};
+for(const id in T){const C=CH.find(c=>c.id===id);if(!C)continue;const[a,b]=T[id];C.atkM=Math.round((C.atkM||1)*a*1000)/1000;C.kbM=Math.round((C.kbM||1)*b*1000)/1000;BAL7.n++;}
 })();
 
 </script>
