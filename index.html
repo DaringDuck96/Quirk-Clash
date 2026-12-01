@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1721';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1739';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -12324,6 +12324,7 @@ setTimeout(()=>{try{C.looks.forEach((L,i)=>{if(!L||i<=6)return;if(!/GYM|VILLAIN|
 if(typeof GTXT!=='undefined')GTXT.mushi=['A big wind-up and a straight punch with all of a panda\'s weight behind it. It also smashes any projectile in front of him out of the air.','Hops on his BMX and rides. B pops a wheelie that launches upward, Jump bunny-hops, holding back brakes and turns, down or Shield parks the bike. Jump in the air and he leaps off; the falling bike hits anyone below. Side-B next to a parked bike gets back on. If he is knocked off, the bike rolls on by itself.','Spins upward in a corkscrew of punches, hitting many times on the way.','Leaps and crashes down on both sides. BAMBOO POWER builds up over time and makes it bigger: a little stomp at first, a MEGA PANDA STOMP after 110 seconds that launches anything near him. Using it empties the meter.','Pandamonium: seizes one rival, carries them into the sky and slams them down.'];
 try{if(typeof FSD!=='undefined'&&FSD.kongu)FSD.mushi=Object.assign(clone(FSD.kongu),{name:'PANDAMONIUM',call:'PANDA POWER!',col:fx});}catch(e){}
 try{if(typeof FSCALL!=='undefined')FSCALL.mushi='PANDA POWER!';}catch(e){}
+setTimeout(()=>{try{const src=FSD.trunks||FSD.kongu;if(src)FSD.mushi=Object.assign(clone(src),{name:'PANDAMONIUM',call:'PANDA POWER!',col:fx,d:'Grabs one rival, rides them into the sky on his BMX and slams them down.'});}catch(e){E(e);}},0);
 try{if(typeof RANGE!=='undefined')RANGE.mushi=[2,1.08];}catch(e){}
 try{if(typeof TUNE!=='undefined')TUNE.mushi={role:C.role,tip:C.tip,sp:1.06,pw:1.04,kb:1.03};}catch(e){}
 }catch(e){E(e);}
@@ -12881,6 +12882,153 @@ try{if(typeof FSD!=='undefined'&&FSD.kouji)FSD.daiichi=Object.assign(clone(FSD.k
 try{if(typeof FSCALL!=='undefined')FSCALL.daiichi='DON\'T. SAY. IT.';}catch(e){}
 try{if(typeof RANGE!=='undefined')RANGE.daiichi=[3,1];}catch(e){}
 try{if(typeof TUNE!=='undefined')TUNE.daiichi={role:C.role,tip:C.tip,sp:1,pw:1,kb:1};}catch(e){}
+}catch(e){E(e);}
+})();
+
+/* tyko.js — TYKO HAIJIKII. Ability: Finger Guns (Emitter). Concussive laser blasts from his fingertips, fired by making a gun with his hand.
+   Plays like a gunner: a chargeable shot he can store, a remote-detonated shot, a downward blast to fly upward, a reflector,
+   and aerials that shoot (forward air kicks him backward with recoil, back air throws him forward).
+   His hero uniform is his grandfather's: BLASTAWAY, Top Ten hero of the 70s and 80s. */
+(function(){
+if(typeof CH==='undefined'||typeof M!=='function'||typeof hit!=='function'||CH.find(c=>c.id==='tyko'))return;
+const TY={err:null,use:{}};window.TYKO=TY;const E=e=>{TY.err=TY.err||String(e&&e.stack||e).slice(0,400);};const use=k=>{TY.use[k]=(TY.use[k]||0)+1;};
+try{
+const SRC=CH.find(c=>c.id==='oliver');if(!SRC)return;
+const clone=v=>{if(Array.isArray(v))return v.map(clone);if(v&&typeof v==='object'){const o={};for(const k in v){if(k==='R'||k==='_r')continue;o[k]=clone(v[k]);}return o;}return v;};
+const C=clone(SRC),OR='#ff7a2a',fx=['#ff7a2a','#fff2c8'],cl=(v,a,b)=>v<a?a:v>b?b:v;
+const foes=f=>F.filter(o=>o!==f&&!o.dead&&!o.gone&&o.st!=='respawn'&&!(f.team!==undefined&&f.team!==null&&o.team===f.team&&typeof SEL!=='undefined'&&SEL.teams));
+const say=(x,y,s,col,life)=>FXL.push({k:'txt',s,x,y,t:0,life:life||30,col:col||'#ffffff'});
+Object.assign(C,{id:'tyko',n:'TYKO HAIJIKII',sn:'TYKO',card:'TYKO',q:'Finger Guns',ty:'Emitter',col:OR,
+ d:'Grandson of BLASTAWAY, a Top Ten hero of the 70s and 80s, and wearing his old uniform. Determined to restore the family name. Also a bit goofy and unmistakably clumsy.',
+ na:'Normals: scrappy kicks and point-blank finger-gun blasts. His aerials shoot, and the recoil moves him.',
+ role:'Gunner',tip:'Charge a blast and store it with Shield, wall them out with shots, and let Stealth Burst catch them where they land.',weak:'Up close, most of his tools are slow to come out, and a reflector sends his shots straight back at him.',
+ trait:'FINGER GUNS: Charge Blast can be stored (Shield while charging) and fired later. Forward air shoots and pushes him back; back air shoots behind him and pushes him forward. Shield + B: QUICK DRAW.',
+ rng:4,pwr:1,atkM:1.15,kbM:1.1,defKb:1,hurt:[16,60],grabR:28,shMax:52,wjMax:1,landM:1,style:'trick',pas:null,impact:null,sig:null,sigT:null,heroLook:1,_nocd:false,disjoint:0,
+ tauntT:'BANG.',taunt2T:'FOR GRANDPA!',taunt3T:'DRAW, PARTNER.',persona:'bold'});
+delete C.hmv;delete C.fmv;delete C.heroNote;delete C.heroDisjoint;delete C.gim;
+C.qa=['QUICK DRAW','heal',{amt:2},10,'Spins a finger gun and fires from the hip: a fast shot straight ahead, and heals 2%.'];
+C.st=Object.assign({},SRC.st,{w:1.1,walk:2.1,run:4.6,air:3.3,jump:-9.6,sj:-5.9,dj:-9,g:.45,fall:5.7,ff:8.9,aj:1,acc:.28,trac:.7,dash:.68,jsq:3,aacc:.28});
+C.kit={st:'brawler',fx,el:'impact',pow:1,reach:1};
+C.sp=['Charge Blast (store it with Shield)','Stealth Burst (hold to send it further)','Lunar Launch (blasts downward to fly)','Echo Reflector (reflects projectiles)'];
+/* ---------- looks ---------- */
+const S0=SRC.looks[0];
+const BODY={skin:'#f2d6bc',eye:'#c83a2a',hairS:'spiky',hair:'#e8d488',stance:'cool',smile:1};
+const fit=o=>{const N=clone(S0);Object.assign(N,BODY,{ex:[],hx:[],wpn:undefined,cname:undefined,stripe:undefined,pantStripe:undefined,boots:undefined,glove:undefined,acc2:undefined},o);delete N.req;delete N.alt;delete N.hide;delete N.heroKit;return N;};
+C.looks=SRC.looks.slice(0,7).map(L=>L?fit({}):L);
+C.looks[0]=fit({outfit:'blazer',sl:'long',top:'#a9adb8',top2:'#9ea2ad',sleeve:'#a9adb8',trim:'#2f6a62',tieC:'#c8282e',cuff:true,pants:'#2a3040',shoe:'#3a2418',cname:'UNIFORM'});
+C.looks[1]=fit({outfit:'coat',sl:'long',top:'#b08a5a',sleeve:'#b08a5a',acc:'#e8602a',pants:'#3a4a2a',shoe:'#2a2a30',hx:['hoodup'],hoodC:'#1c1c22'});
+C.looks[2]=fit({outfit:'coat',sl:'long',top:'#3a4a3a',sleeve:'#3a4a3a',acc:'#f0ece4',pants:'#1c1c22',shoe:'#f0ece4'});
+C.looks[3]=fit({outfit:'hoodsuit',sl:'long',top:'#1c1c22',sleeve:'#1c1c22',acc:'#3a3a44',pants:'#2a2a30',shoe:'#e8e8ee',hx:['hoodup'],hoodC:'#1c1c22'});
+C.looks[4]=fit({outfit:'tee',sl:'short',top:'#2a8a8a',sleeve:'#2a8a8a',acc:'#e84a3a',pants:'#1c1c22',shoe:'#e84a3a',hair:'#e8a080'});
+C.looks[5]=fit({outfit:'jacketS',sl:'long',top:'#1e2a4a',sleeve:'#1e2a4a',acc:'#ffd040',pants:'#2a2a30',shoe:'#ffd040'});
+C.looks[6]=fit({outfit:'coat',sl:'long',top:'#7a2a1e',sleeve:'#7a2a1e',acc:'#e8a040',acc2:'#f0e0c0',stripe:1,pants:'#3a2a20',pantStripe:1,shoe:'#5a3a20',boots:1,glove:'#5a3a20',hx:['cowhat'],hw9:1,hatC:'#4a2e1c',bandC:'#e8a040',cname:'HERO'});
+C.look=C.looks[6];
+/* ---------- finger-gun hands ---------- */
+const RF={skin:null,flash:ramp('#fff2c8')};
+const GUN=/^(nB|sB|uB|fsmash|usmash|dsmash|fair|bair|uair|dair|dtilt|qa)$/;
+{const ss=spriteState;spriteState=function(f){const S=ss.apply(this,arguments);try{if(f&&f.C===C&&f.mv&&GUN.test(f.mv.k))S.tygun=f.mv.k;}catch(e){}return S;};}
+if(typeof drawHumanBody==='function'){const dhb=drawHumanBody;drawHumanBody=function(L,J,S,p){const r=dhb.apply(this,arguments);
+  try{if(S&&S.tygun){const P=ramp(L.glove||L.skin||'#f2d6bc'),Sk=ramp(L.skin||'#f2d6bc');
+    for(const [E2,W] of [[J.EF,J.WF],[J.EB,J.WB]]){const dx=W.x-E2.x,dy=W.y-E2.y,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l;
+      capsule(W.x,W.y,1.1,W.x+ux*5,W.y+uy*5,.8,Sk);capsule(W.x,W.y,.9,W.x-uy*3,W.y+ux*3,.7,Sk);
+      if(S.face==='atk')sp(W.x+ux*6,W.y+uy*6,RF.flash[5]);}}}catch(e){E(e);}
+  return r;};}
+/* ---------- the shot ---------- */
+EK.tyshot={init(e,f,s){e.col=s.col||OR;e.len=s.len||10;e.fx=fx;if(s.aim){const a=s.aim;e.vx=Math.cos(a)*s.sp*f.face;e.vy=Math.sin(a)*s.sp;}},
+  draw(e){const v=Math.hypot(e.vx,e.vy)||1,ux=e.vx/v,uy=e.vy/v,L=e.len;wl(e.col,e.x-ux*L,e.y-uy*L,e.x,e.y,e.r*.9);wl('#fff2c8',e.x-ux*L*.6,e.y-uy*L*.6,e.x,e.y,Math.max(1,e.r*.45));
+    if(e.t%3===0)part(e.x-ux*L,e.y-uy*L,0,0,8,e.col,1.4,0);}};
+PROJ.add('tyshot');
+EK.tyball={init(e,f,s){e.c=s.c;e.fx=fx;},draw(e){const r=e.r,t=e.t;wdisc(e.x,e.y,r+1.5+Math.sin(t*.5),OR);wdisc(e.x,e.y,r,'#ffb060');wdisc(e.x,e.y,r*.55,'#fff2c8');if(t%2===0)part(e.x-Math.sign(e.vx)*r,e.y+(rnd()-.5)*r,-e.vx*.2,0,12,'#ff9a4a',1.8,0);}};
+PROJ.add('tyball');
+const shot=(fr,o)=>[fr,Object.assign({k:'tyshot',vx:7.6,life:40,r:3,dmg:4,bkb:2.6,kbg:.03,ang:40,dist:24,dy:-40},o||{})];
+/* ---------- normals ---------- */
+const N={
+ jab1:M('jab1',3,2,8,hit([[20,-42,9],[10,-42,7]],2.5,2,.01,70),{lim:'none',fx}),
+ jab2:M('kickF',4,3,18,hit([[26,-32,11],[12,-32,8]],5,4.2,.05,40),{lim:'none',fx}),
+ ftilt:M('kickF',7,3,18,hit([[28,-30,11],[14,-30,8]],9,4.3,.07,38),{lim:'none',fx}),
+ utilt:M('kickUp',6,4,18,hit([[10,-70,12],[16,-50,9]],8,4.2,.072,88),{lim:'none',fx}),
+ dtilt:M('kickLow',6,2,16,hit([[24,-6,9]],4,3,.03,30),{lim:'none',fx,spawn:[shot(6,{dy:-8,vx:8,life:26,dmg:5,ang:30})]}),
+ dash:M('shoulder',6,5,20,hit([[22,-32,12]],9,4.6,.07,45),{lim:'none',fx,imp:[[3,5,0]]}),
+ fsmash:M('punch',15,4,34,hit([[34,-40,15],[18,-40,11]],16,4.6,.1,38),{charge:1,lim:'none',fx,face:'atk',nm:'POINT BLANK',onStart(f){}}),
+ usmash:M('castUp',10,14,28,[hit([[4,-74,14]],2,1,0,90,{ri:4})],{charge:1,lim:'none',fx,face:'atk',finisher:hit([[4,-84,16]],8,4.8,.095,88)}),
+ dsmash:M('sweep',9,4,28,[hit([[30,-6,12]],12,4.5,.09,30),hit([[-30,-6,12]],12,4.5,.09,150)],{charge:1,lim:'none',fx,face:'atk'}),
+ nair:M('spin',4,6,14,hit([[0,-34,20]],8,3.8,.065,50),{lim:'none',fx,ll:7}),
+ fair:M('cast',7,2,18,hit([[22,-36,10]],5,3.8,.05,40),{lim:'none',fx,ll:9,imp:[[7,-2.6,0]],spawn:[shot(7,{vx:8.4,life:34,dmg:7,bkb:3.6,kbg:.05,ang:40,r:3.5})]}),
+ bair:M('bairK',9,2,22,hit([[-24,-34,14]],11,4.6,.084,140),{lim:'none',fx,ll:10,imp:[[9,3.4,0]]}),
+ uair:M('castUp',6,12,14,hit([[4,-62,11]],4,3.8,.05,88),{lim:'none',fx,ll:8,spawn:[shot(6,{vx:0,vy:-8,dist:4,dy:-60,life:24,dmg:2.5,ang:88}),shot(10,{vx:.3,vy:-8,dist:4,dy:-60,life:24,dmg:2.5,ang:88}),shot(14,{vx:-.3,vy:-8.4,dist:4,dy:-60,life:26,dmg:4.5,bkb:3.6,kbg:.06,ang:88})]}),
+ dair:M('castDown',10,2,22,hit([[0,-4,11]],6,3.6,.06,275),{lim:'none',fx,ll:14,spawn:[shot(10,{vx:0,vy:7.6,dist:2,dy:-10,life:22,dmg:8,bkb:3.4,kbg:.06,ang:275,r:4})]})};
+for(const k in N)C.mv[k]=N[k];if(C.mv.jab3)delete C.mv.jab3;
+for(const k in C.mv){const d=C.mv[k];if(d&&d.fx)d.fx=fx;if(d){delete d.nx;delete d._nx;if(N[k]&&k!=='fsmash'){d.qn=undefined;d.nm=undefined;}}}
+for(const k of['fthrow','bthrow','uthrow','dthrow'])if(C.mv[k])C.mv[k]=Object.assign({},C.mv[k],{fx});
+/* bair is a blast behind him */
+{const ah=applyHit;applyHit=function(t,h,dirX,a,o){const r=ah.apply(this,arguments);try{if(a&&a.C===C&&a.mv&&a.mv.k==='bair'&&r!=='miss'&&!(o&&o.proj)&&!a.mv.v.bf){a.mv.v.bf=1;FXL.push({k:'ring',x:a.x-a.face*24,y:a.y-34,t:0,col:OR,r0:8,life:12});}}catch(e){E(e);}return r;};}
+/* ---------- Neutral-B: CHARGE BLAST ---------- */
+const FULL=80;
+function fireBlast(f,c){c=cl(c,0,FULL);const k=c/FULL,full=c>=FULL;
+  const e=spawnEnt(f,{k:'tyball',vx:6.6+k*1.6,life:70,r:4+k*8,dmg:3+k*15,bkb:2.6+k*3.4,kbg:.02+k*.085,ang:full?38:40,dist:22,dy:-40,c});
+  if(full){say(f.x,f.y-96,'BANG!',OR,30);try{if(typeof shakeA!=='undefined')shakeA=Math.max(shakeA,3);}catch(e2){}}
+  FXL.push({k:'ring',x:f.x+f.face*24,y:f.y-40,t:0,col:'#fff2c8',r0:4+k*8,life:10});try{sfx(full?'boom':'zap');}catch(e2){try{sfx('swing');}catch(e3){}}
+  f._chg=0;use(full?'blastFull':'blast');}
+BEH.tycharge={tick(f,m,I){const d=m.d,v=m.v;I=I||{};if(m.t<d.s-1||v.done)return;
+  if(v.c===undefined){v.c=f._chg||0;if(v.c>=FULL){v.done=1;m.t=d.s;fireBlast(f,v.c);return;}}
+  v.c++;if(v.c%10===0)part(f.x+f.face*22,f.y-40,(rnd()-.5)*1.2,-1,10,OR,1.6,0);
+  if((I.S||I.sP||(f.ctrl==='cpu'&&v.c>=(f._cpuChg||40)&&f._cpuStore))&&v.c>4){f._chg=Math.min(FULL,v.c);v.done=1;f.mv=null;f.st=f.ground?'idle':'air';say(f.x,f.y-90,'STORED','#fff2c8',22);use('store');return;}
+  if(v.c>=FULL){f._chg=FULL;v.done=1;f.mv=null;f.st=f.ground?'idle':'air';say(f.x,f.y-90,'FULL','#fff2c8',24);use('autoStore');return;}
+  const held=I.B&&!(f.ctrl==='cpu'&&v.c>=(f._cpuChg||40));
+  if(held){m.t=d.s-1;return;}
+  v.done=1;m.t=d.s;fireBlast(f,v.c);}};
+C.mv.nB=M('cast',8,1,22,null,{beh:'tycharge',lim:'none',fx,face:'atk',nm:'CHARGE BLAST'});
+/* ---------- Side-B: STEALTH BURST ---------- */
+EK.tyburst={init(e,f){e.dmg=0;e.fx=fx;},
+  upd(e){const f=e.owner;const held=f&&f.mv&&f.mv.k==='sB'&&f.mv.v.e===e&&f.mv.v.hold;if(!e.boom&&(e.t>58||(!held&&e.t>8)))boom(e);if(e.boom){e.vx=0;e.vy=0;if(e.t-e.boom===6)burstHit(e,1);if(e.t-e.boom>14)e.alive=false;}},
+  draw(e){if(e.boom){const k=(e.t-e.boom)/14;X.save();X.globalAlpha=1-k;wdisc(e.x,e.y,10+k*26,OR);wdisc(e.x,e.y,6+k*18,'#fff2c8');X.restore();return;}
+    if(e.t%4<2){wdisc(e.x,e.y,2.2,'#fff2c8');}wring(e.x,e.y,4+(e.t%6),'#ff7a2a',1);}};
+function burstHit(e,fin){const f=e.owner;for(const o of foes(f)){if(intangible(o))continue;const R=hurtR(o),cx=cl(e.x,R[0],R[0]+R[2]),cy=cl(e.y,R[1],R[1]+R[3]);if(Math.hypot(e.x-cx,e.y-cy)>34)continue;
+  applyHit(o,fin?{dmg:9,bkb:4.8,kbg:.075,ang:45,fx}:{dmg:3,bkb:1.4,kbg:0,ang:60,fx},Math.sign(o.x-e.x)||f.face,f,{proj:1});use(fin?'burstHit':'burstTick');}}
+function boom(e){e.boom=e.t;e.life=Math.max(e.life,20);burstHit(e,0);try{sfx('boom');}catch(x){}FXL.push({k:'ring',x:e.x,y:e.y,t:0,col:OR,r0:14,life:16});}
+BEH.tystealth={tick(f,m,I){const d=m.d,v=m.v;I=I||{};if(m.t===d.s&&!v.e){v.e=spawnEnt(f,{k:'tyburst',vx:5.6,life:90,r:4,dist:24,dy:-40});v.hold=1;use('stealth');try{sfx('zap');}catch(x){}}
+  if(v.e){v.hold=I.B&&!(f.ctrl==='cpu'&&(m.t-d.s>30||(f._cpuBurst&&v.e.alive&&Math.abs(v.e.x-f._cpuBurst.x)<26)));if(v.hold&&v.e.alive&&!v.e.boom&&m.t<d.s+d.a-2)m.t=Math.min(m.t,d.s+1);}}};
+C.mv.sB=M('cast',10,60,16,null,{beh:'tystealth',lim:'none',fx,face:'atk',nm:'STEALTH BURST'});
+/* ---------- Up-B: LUNAR LAUNCH ---------- */
+EK.tylunar={init(e,f){e.dmg=0;e.life=10;e.x=f.x;e.y=f.y+4;e.vx=0;e.vy=0;e.g=0;
+  for(const o of foes(f)){if(intangible(o))continue;if(Math.abs(o.x-f.x)<30&&o.y>f.y-20&&o.y<f.y+70)applyHit(o,{dmg:7,bkb:4,kbg:.05,ang:280,fx},Math.sign(o.x-f.x)||f.face,f,{proj:1});}
+  for(let i=0;i<10;i++)part(f.x+(rnd()-.5)*10,f.y+4,(rnd()-.5)*2,2+rnd()*3,14,i%2?OR:'#fff2c8',2,0);use('lunar');},
+  draw(e){const k=e.t/10;X.save();X.globalAlpha=1-k;wl(OR,e.x-3,e.y,e.x-3,e.y+30*k+8,3);wl(OR,e.x+3,e.y,e.x+3,e.y+30*k+8,3);wl('#fff2c8',e.x,e.y,e.x,e.y+26*k+6,2);X.restore();}};
+C.mv.uB=M('castDown',6,10,20,null,{beh:'leapUp',bp:{vy:-11.6,vx:2.4,sustain:8},helpless:1,spawn:[[6,{k:'tylunar'}]],lim:'none',fx,nm:'LUNAR LAUNCH'});
+/* ---------- Down-B: ECHO REFLECTOR ---------- */
+C.mv.dB=M('counter',4,22,18,hit([[0,-30,24]],2,3.4,.02,60),{beh:'reflect',bp:{f0:4,f1:26},lim:'none',fx,nm:'ECHO REFLECTOR'});
+/* ---------- Shield + B: QUICK DRAW; drawing the reflector and the stored charge ---------- */
+{const up=update;update=function(f,I){const r=up.apply(this,arguments);
+  try{if(f&&f.C===C&&f.mv&&f.mv.k==='qa'&&f.mv.t===1){spawnEnt(f,{k:'tyshot',vx:10,life:36,r:3,dmg:6,bkb:3.4,kbg:.04,ang:40,dist:24,dy:-36});use('quickDraw');}}catch(e){E(e);}
+  return r;};}
+if(typeof drawFighter==='function'){const df=drawFighter;drawFighter=function(f){const r=df.apply(this,arguments);
+  try{if(f&&f.C===C&&!f.dead&&typeof X!=='undefined'&&X){
+      if(f.mv&&f.mv.k==='dB'&&f.mv.t>=4&&f.mv.t<=26){const cx=f.x,cy=f.y-30,rr=26,a0=f.mv.t*.25;const pts=[];for(let i=0;i<6;i++){const a=a0+i*Math.PI/3;pts.push(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*1.15);}
+        X.save();X.globalAlpha=.35;wpoly('#ffb060',pts);X.globalAlpha=.9;for(let i=0;i<6;i++)wl('#fff2c8',pts[i*2],pts[i*2+1],pts[(i*2+2)%12],pts[(i*2+3)%12],1.5);X.restore();}
+      if((f._chg||0)>0&&!(f.mv&&f.mv.k==='nB')){const k=f._chg/FULL,hx=f.x+f.face*12,hy=f.y-38;wdisc(hx,hy,1.5+k*2.5+Math.sin(FR*.3),k>=1?'#fff2c8':OR);}}
+  }catch(e){E(e);}return r;};}
+{const rs=respawn;respawn=function(f){const r=rs.apply(this,arguments);try{if(f&&f.C===C)f._chg=0;}catch(e){}return r;};}
+if(typeof hudMeterOf==='function'){const hm=hudMeterOf;hudMeterOf=function(f){try{if(f&&f.C===C){const c=f._chg||0;return{l:c>=FULL?'CHARGE: FULL':'CHARGE',t:'bar',v:c/FULL,col:c>=FULL?'#fff2c8':OR,full:'#ffffff',lc:c>=FULL?'#fff2c8':null};}}catch(e){}return hm.apply(this,arguments);};}
+/* ---------- CPU ---------- */
+C._aik={nB:'far'};
+if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};try{if(!f||f.C!==C||f.ctrl!=='cpu'||f.dead)return I;
+    const o=typeof opp==='function'?opp(f):null;
+    if(f.mv&&f.mv.k==='nB'){if(f.mv.t<=1){const far=o&&Math.abs(o.x-f.x)>160;f._cpuChg=(far&&rnd()<.4)?60+fl(rnd()*21):6+fl(rnd()*14);f._cpuStore=far&&rnd()<.5;}I.B=1;return I;}
+    if(f.mv&&f.mv.k==='sB'){if(o)f._cpuBurst={x:o.x,y:o.y-30};I.B=1;return I;}
+    if(!f.mv&&o&&f.ground){const dx=Math.abs(o.x-f.x);
+      if((f._chg||0)>=FULL&&dx>70&&Math.abs(o.y-f.y)<60&&rnd()<.08){f.face=Math.sign(o.x-f.x)||f.face;Object.assign(I,{B:1,bP:1,x:0,y:0,A:0});return I;}
+      if(dx>90&&dx<260&&Math.abs(o.y-f.y)<50&&rnd()<.008){f.face=Math.sign(o.x-f.x)||f.face;f.cds={};startMove(f,'sB');return I;}
+      if(dx>140&&rnd()<.015){f.face=Math.sign(o.x-f.x)||f.face;Object.assign(I,{B:1,bP:1,x:0,y:0,A:0});}}
+  }catch(e){E(e);}return I;};}
+/* ---------- register ---------- */
+CH.push(C);
+setTimeout(()=>{try{if(C.looks[6])C.looks[6].cname='HERO';}catch(e){E(e);}},0);
+if(typeof GTXT!=='undefined')GTXT.tyko=['Hold B to charge a blast from his fingertip, and let go to fire. Press Shield while charging to STORE the charge and fire it later; a full charge stores itself. A full blast is a big, hard-hitting ball.','A near-invisible shot that keeps flying while B is held. Let go and it explodes where it is.','Points both finger guns at the floor and fires, blasting himself upward. The blast hits anyone below him.','Echo Reflector: a spinning hexagon that turns any projectile back the way it came, faster and harder.','Blastaway: both hands, every finger, one enormous laser down the lane. His grandfather\'s finishing move.'];
+try{if(typeof FSD!=='undefined')FSD.tyko={name:'BLASTAWAY',type:'beam',len:442,h:110,dur:117,tick:2.3,ri:6,fin:[18,11.1,.128,35],col:[OR,'#fff2c8'],vis:'gen',call:'BLASTAWAY!',d:'Both hands, every finger, one enormous laser down the lane.'};}catch(e){}
+try{if(typeof FSCALL!=='undefined')FSCALL.tyko='BLASTAWAY!';}catch(e){}
+setTimeout(()=>{try{if(FSD.chuckles)FSD.tyko=Object.assign(clone(FSD.chuckles),{name:'BLASTAWAY',call:'BLASTAWAY!',col:[OR,'#fff2c8'],d:'Both hands, every finger, one enormous laser down the lane.'});}catch(e){E(e);}},0);
+try{if(typeof RANGE!=='undefined')RANGE.tyko=[4,1];}catch(e){}
+try{if(typeof TUNE!=='undefined')TUNE.tyko={role:C.role,tip:C.tip,sp:1,pw:1,kb:1};}catch(e){}
 }catch(e){E(e);}
 })();
 
