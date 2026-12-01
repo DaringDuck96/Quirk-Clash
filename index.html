@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1712';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1721';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -12715,6 +12715,172 @@ try{if(typeof FSD!=='undefined')FSD.aichan={name:'MAN-EATER',call:'ALL OF ME!',v
 try{if(typeof FSCALL!=='undefined')FSCALL.aichan='ALL OF ME!';}catch(e){}
 try{if(typeof RANGE!=='undefined')RANGE.aichan=[2,1];}catch(e){}
 try{if(typeof TUNE!=='undefined')TUNE.aichan={role:C.role,tip:C.tip,sp:1,pw:1,kb:1};}catch(e){}
+}catch(e){E(e);}
+})();
+
+/* daiichi.js — DAIICHI WANPAKU. Ability: Pixie (Mutation). Glittering, vibrant energy... which he hates.
+   His normals are moody street brawling with the chains of his hero outfit. His specials are embarrassingly sparkly.
+   GLITTER: his specials coat rivals in glitter (up to 5 layers, shown sparkling on them; it wears off if he leaves them alone).
+   Neutral-B GLITTER MISSILES: hold to charge up to three; they wiggle toward the nearest rival.
+   Side-B COMET DASH: a purple comet dash that leaves a glittering trail behind; rivals who touch the trail are glittered.
+   Up-B PIXIE WINGS: butterfly wings. Press B or Jump to flap, up to four times.
+   Down-B BEDAZZLE: sets off every speck of glitter on every rival at once. More layers, bigger bang. */
+(function(){
+if(typeof CH==='undefined'||typeof M!=='function'||typeof hit!=='function'||CH.find(c=>c.id==='daiichi'))return;
+const DK={err:null,use:{}};window.DAIICHI=DK;const E=e=>{DK.err=DK.err||String(e&&e.stack||e).slice(0,400);};const use=k=>{DK.use[k]=(DK.use[k]||0)+1;};
+try{
+const SRC=CH.find(c=>c.id==='oliver');if(!SRC)return;
+const clone=v=>{if(Array.isArray(v))return v.map(clone);if(v&&typeof v==='object'){const o={};for(const k in v){if(k==='R'||k==='_r')continue;o[k]=clone(v[k]);}return o;}return v;};
+const C=clone(SRC),PK='#ff5ad8',PU='#a24aff',fx=['#3a3a44','#9a9aa8'],gfx=[PK,'#ffffff'],cl=(v,a,b)=>v<a?a:v>b?b:v;
+const foes=f=>F.filter(o=>o!==f&&!o.dead&&!o.gone&&o.st!=='respawn'&&!(f.team!==undefined&&f.team!==null&&o.team===f.team&&typeof SEL!=='undefined'&&SEL.teams));
+const say=(x,y,s,col,life)=>FXL.push({k:'txt',s,x,y,t:0,life:life||32,col:col||'#ffffff'});
+const GLC=['#ff5ad8','#c87aff','#ffffff','#7ad8ff','#ffb0f0'];
+const sparkle=(x,y,n,sp)=>{for(let i=0;i<n;i++)part(x+(rnd()-.5)*8,y+(rnd()-.5)*8,(rnd()-.5)*(sp||2),(rnd()-.5)*(sp||2)-.4,16+fl(rnd()*10),GLC[i%5],1.6,.02);};
+Object.assign(C,{id:'daiichi',n:'DAIICHI WANPAKU',sn:'DAIICHI',card:'DAIICHI',q:'Pixie',ty:'Mutation',col:PU,
+ d:'Son of pro heroes, born to be one. His quirk turned out to be sparkly fairy magic, and he hates it. Brags about niche things, trashes pop culture, and has a heart of gold under the sulking.',
+ na:'Normals: moody street brawling, with the chains off his hero outfit for reach. Nothing sparkly about them, and he would like you to notice.',
+ role:'Setup zoner',tip:'Glitter them up with missiles, the comet trail and wing flaps, then Bedazzle to set it all off at once.',weak:'His normals do not glitter anyone, and Bedazzle does nothing to a rival with no glitter on them.',
+ trait:'GLITTER: his specials coat rivals in up to five layers of glitter. BEDAZZLE (Down-B) sets off every layer on every rival at once. Shield + B: SHAKE IT OFF.',
+ rng:3,pwr:1,atkM:1.08,kbM:1.06,defKb:1,hurt:[16,60],grabR:30,shMax:52,wjMax:1,landM:1,style:'trick',pas:null,impact:null,sig:null,sigT:null,heroLook:1,_nocd:false,disjoint:0,
+ tauntT:'IT\'S NOT A PHASE.',taunt2T:'DON\'T SAY SPARKLY.',taunt3T:'YOU WOULDN\'T GET IT.',persona:'cool'});
+delete C.hmv;delete C.fmv;delete C.heroNote;delete C.heroDisjoint;delete C.gim;
+C.qa=['SHAKE IT OFF','heal',{amt:3},12,'Angrily brushes off the glitter: heals 3% and throws a little cloud of it on rivals right next to him.'];
+C.st=Object.assign({},SRC.st,{w:1.04,walk:2.2,run:4.7,air:3.4,jump:-9.6,sj:-5.9,dj:-9,g:.44,fall:5.6,ff:8.8,aj:1,acc:.28,trac:.68,dash:.7,jsq:3,aacc:.28});
+C.kit={st:'brawler',fx,el:'impact',pow:1,reach:1};
+C.sp=['Glitter Missiles (hold for up to three)','Comet Dash (leaves a glitter trail)','Pixie Wings (flap up to four times)','Bedazzle (sets off all the glitter)'];
+/* ---------- looks ---------- */
+const S0=SRC.looks[0];
+const BODY={skin:'#b07a52',eye:'#c8303a',hairS:'messy',hair:'#1e1a2a',stance:'cool',smile:0};
+const fit=o=>{const N=clone(S0);Object.assign(N,BODY,{ex:[],hx:[],wpn:undefined,cname:undefined,stripe:undefined,pantStripe:undefined,boots:undefined,glove:undefined,acc2:undefined},o);delete N.req;delete N.alt;delete N.hide;delete N.heroKit;return N;};
+C.looks=SRC.looks.slice(0,7).map(L=>L?fit({}):L);
+C.looks[0]=fit({outfit:'blazer',sl:'long',top:'#2a2a34',top2:'#22222c',sleeve:'#2a2a34',trim:PU,tieC:'#1c1c22',cuff:true,pants:'#1c1c24',shoe:'#16161c',cname:'UNIFORM'});
+C.looks[1]=fit({outfit:'jacketO',sl:'long',top:'#c8ccd4',sleeve:'#c8ccd4',acc:'#e88a1a',pants:'#1c1c22',shoe:'#2a2a30',dkbelt:'#c8282e',dkphones:'#1c1c22',glove:'#1c1c22'});
+C.looks[2]=fit({outfit:'tee',sl:'short',top:'#1c1c22',sleeve:'#1c1c22',acc:'#3a3a44',pants:'#1c1c22',shoe:'#1c1c22',hx:['cap'],capC:'#1c1c22',dkphones:'#3a3a44',glove:'#1c1c22'});
+C.looks[3]=fit({outfit:'ninja',sl:'long',top:'#3a1a4a',sleeve:'#3a1a4a',acc:'#1c1c22',pants:'#3a1a4a',shoe:'#1c1c22',dkmask:'#e8e0f0',dkchains:1,glove:'#1c1c22'});
+C.looks[4]=fit({outfit:'ninja',sl:'long',top:'#4a1418',sleeve:'#4a1418',acc:'#1c1c22',pants:'#1c1c22',shoe:'#1c1c22',dkmask:'#e8e0d8',dkchains:1,glove:'#1c1c22'});
+C.looks[5]=fit({outfit:'ninja',sl:'long',top:'#e8e4ec',sleeve:'#e8e4ec',acc:'#1c1c22',pants:'#e8e4ec',shoe:'#1c1c22',dkmask:'#16161c',dkchains:1,glove:'#1c1c22'});
+C.looks[6]=fit({outfit:'ninja',sl:'long',top:'#16161c',sleeve:'#16161c',acc:'#e8dcc0',pants:'#16161c',pantStripe:1,shoe:'#16161c',glove:'#16161c',dkmask:'#f0f0f4',dkchains:1,cname:'HERO'});
+C.look=C.looks[6];
+/* ---------- glitter ---------- */
+const GMAX=5,GLIFE=600;
+const gl=o=>(o._gl&&o._glT>FR)?o._gl:0;
+function glitter(o,src,n){if(!o||intangible(o))return;const was=gl(o);o._gl=Math.min(GMAX,was+(n||1));o._glT=FR+GLIFE;o._glBy=src;if(o._gl>was){sparkle(o.x,o.y-34,6,2.4);use('glitter');if(o._gl===GMAX&&was<GMAX)say(o.x,o.y-90,'FABULOUS','#ffb0f0',30);}}
+DK.glitter=glitter;
+/* ---------- drawing ---------- */
+const star4=(x,y,r,c)=>{wl(c,x-r,y,x+r,y,1.2);wl(c,x,y-r,x,y+r,1.2);};
+const RW={a:ramp('#ff7ad8'),b:ramp('#b05aff'),c:ramp('#ffe0f8'),ch:ramp('#9a9aa8'),chD:ramp('#4a4a54')};
+function drawWings(J,S,k){const b={x:J.SB.x-2,y:J.SB.y+2},t=S.t||0,fl2=Math.sin(t*.55)*.22,s=k;
+  const lobe=(ang,len,wid,P,P2)=>{const ca=Math.cos(ang),sa=Math.sin(ang),cx=b.x+ca*len*.55,cy=b.y+sa*len*.55;ell(cx,cy,len*.55,wid,ang,P);ell(cx+ca*len*.08,cy+sa*len*.08,len*.36,wid*.55,ang,P2,0);
+    ell(b.x+ca*len*.78,b.y+sa*len*.78,1.6,1.6,0,RW.c,0);};
+  lobe(Math.PI+1.0-fl2,25*s,9*s,RW.b,RW.a);lobe(Math.PI+.25+fl2*.6,22*s,8.5*s,RW.b,RW.a);
+  lobe(Math.PI-.35-fl2*.4,15*s,5.5*s,RW.a,RW.c);lobe(Math.PI-.85+fl2*.3,12*s,4.5*s,RW.a,RW.c);
+  sp(b.x-12*s,b.y-12*s,RW.c[5]);sp(b.x-18*s,b.y-3*s,RW.c[5]);sp(b.x-9*s,b.y+7*s,RW.c[5]);}
+function drawChains(J){const pts=(a,b2)=>{const n=9;for(let i=0;i<=n;i++){const x=a.x+(b2.x-a.x)*i/n,y=a.y+(b2.y-a.y)*i/n;ell(x,y,1.3,1,0,i%2?RW.ch:RW.chD,0);}};
+  pts({x:J.SF.x+1,y:J.SF.y},{x:J.HB.x-1,y:J.HB.y-2});pts({x:J.SB.x-1,y:J.SB.y},{x:J.HF.x+1,y:J.HF.y-2});
+  pts({x:J.HB.x-3,y:J.P.y-4},{x:J.HF.x+3,y:J.P.y-4});pts({x:J.HB.x-3,y:J.P.y-1},{x:J.HF.x+3,y:J.P.y-1});}
+if(typeof drawHumanBody==='function'){const dhb=drawHumanBody;drawHumanBody=function(L,J,S,p){
+  if(S&&S.dkwing)try{drawWings(J,S,S.dkwing);}catch(e){E(e);}
+  const r=dhb.apply(this,arguments);
+  try{if(L&&L.dkchains)drawChains(J);if(L&&L.dkbelt){const P=ramp(L.dkbelt);capsule(J.HB.x-2,J.P.y-2,1.4,J.HF.x+2,J.P.y-2,1.4,P);sp(J.HF.x+1,J.P.y-2,ramp('#d8d8e0')[5]);}}catch(e){E(e);}
+  return r;};}
+{const dh=drawHead;drawHead=function(L,J,S){const r=dh.apply(this,arguments);
+  try{if(L&&(L.dkmask||L.dkphones)){const H=J.Hd,h=L.h||1;
+    if(L.dkmask){const W=ramp(L.dkmask),K=ramp(/^#[0-3]/.test(L.dkmask)?'#e8e0f0':'#16161c');
+      polyH(H,h,[-1,-7.6,4.4,-8.4,8,-5.4,8.8,-.6,8.4,4,6.4,7.4,2,8,-1.4,6,-2.2,-1],W,{cx:H.x+2,cy:H.y-3,r:8*h});
+      polyH(H,h,[2.4,-3.4,7.6,-3,7.2,-1.2,3.4,-1.4],K,'g',0);lineH(H,h,4.8,-.6,4.8,6.4,K[2]);lineH(H,h,6.8,2,8.2,2.4,K[2]);}
+    if(L.dkphones){const P=ramp(L.dkphones),A=ramp('#c8282e');lineH(H,h,-5,-6,3,-9.6,P[2]);lineH(H,h,-5,-5.4,3,-9,P[3]);ell(H.x-4.6*h,H.y+1.4*h,2.6*h,3.4*h,0,P);ell(H.x-4.6*h,H.y+1.4*h,1.2*h,1.8*h,0,A,0);}}}catch(e){E(e);}
+  return r;};}
+{const ss=spriteState;spriteState=function(f){const S=ss.apply(this,arguments);try{if(f&&f.C===C){if(f.mv&&f.mv.k==='uB')S.dkwing=1;else if(f._fsWing>FR)S.dkwing=1.5;}}catch(e){}return S;};}
+if(typeof drawFighter==='function'){const df=drawFighter;drawFighter=function(f){const r=df.apply(this,arguments);
+  try{if(f&&!f.dead&&gl(f)>0&&typeof X!=='undefined'&&X){const n=gl(f),t=FR,h=f.C.hurt?f.C.hurt[1]:60;
+      for(let i=0;i<n*2;i++){const a=t*.07+i*(Math.PI*2/(n*2)),rr=12+(i%2)*5;star4(f.x+Math.cos(a)*rr,f.y-h*.55+Math.sin(a)*rr*1.6,1.6+((t+i*7)%12<4?1.4:0),GLC[i%5]);}}
+    if(f&&f.C===C&&f.mv&&/^(fsmash|ftilt|dash)$/.test(f.mv.k)&&typeof X!=='undefined'&&X){const m=f.mv,d=m.d;if(m.t>=d.s-2&&m.t<=d.s+d.a+2){const hb=d.hits&&d.hits[0]&&d.hits[0].b&&d.hits[0].b[0];if(hb){const x0=f.x+f.face*10,y0=f.y-38,x1=f.x+f.face*(hb[0]+hb[2]*.5),y1=f.y+hb[1];const n=10;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n+Math.sin(i/n*Math.PI)*3;wdisc(x,y,1.6,i%2?'#9a9aa8':'#4a4a54');}}}}
+  }catch(e){E(e);}return r;};}
+/* ---------- normals: dark street brawling + chains ---------- */
+const N={
+ jab1:M('jab1',3,2,8,hit([[20,-42,9],[10,-42,7]],2.5,2,.01,70),{lim:'none',fx}),
+ jab2:M('jab2',3,3,16,hit([[24,-40,10],[12,-40,8]],4.5,4,.05,40),{lim:'none',fx}),
+ ftilt:M('punch',8,3,20,hit([[40,-38,10],[26,-38,9]],9,4.2,.07,38),{lim:'none',fx,nm:'CHAIN LASH'}),
+ utilt:M('uppercut',6,4,18,hit([[8,-70,13],[14,-50,9]],8,4.2,.07,88),{lim:'none',fx}),
+ dtilt:M('kickLow',5,3,13,hit([[26,-6,10]],6,3.2,.04,25),{lim:'none',fx}),
+ dash:M('shoulder',6,5,20,hit([[22,-34,13]],9,4.6,.07,45),{lim:'none',fx,imp:[[3,5,0]]}),
+ fsmash:M('punch',16,4,34,hit([[54,-38,12],[38,-38,10]],16,4.5,.1,38),{charge:1,lim:'none',fx,face:'atk',nm:'CHAIN SWING'}),
+ usmash:M('uppercut',10,5,30,hit([[6,-78,14],[10,-56,11]],14,4.6,.098,88),{charge:1,lim:'none',fx,face:'atk'}),
+ dsmash:M('sweep',8,4,28,[hit([[28,-6,12]],13,4.5,.092,30),hit([[-28,-6,12]],13,4.5,.092,150)],{charge:1,lim:'none',fx,face:'atk'}),
+ nair:M('nairK',4,6,14,hit([[0,-34,20]],8,3.8,.065,50),{lim:'none',fx,ll:7}),
+ fair:M('fairK',6,3,16,hit([[28,-34,12]],10,4.4,.078,42),{lim:'none',fx,ll:8}),
+ bair:M('bairK',7,3,18,hit([[-26,-30,12],[-12,-30,9]],12,4.6,.084,140),{lim:'none',fx,ll:9}),
+ uair:M('uairK',5,3,14,hit([[4,-72,13]],9,4,.074,86),{lim:'none',fx,ll:7}),
+ dair:M('dairK',9,3,20,hit([[2,-2,12]],11,3.8,.074,275),{lim:'none',fx,ll:13})};
+for(const k in N)C.mv[k]=N[k];if(C.mv.jab3)delete C.mv.jab3;
+for(const k in C.mv){const d=C.mv[k];if(d&&d.fx)d.fx=fx;if(d){delete d.nx;delete d._nx;if(N[k]&&!/^(ftilt|fsmash)$/.test(k)){d.qn=undefined;d.nm=undefined;}}}
+for(const k of['fthrow','bthrow','uthrow','dthrow'])if(C.mv[k])C.mv[k]=Object.assign({},C.mv[k],{fx});
+/* ---------- Neutral-B: GLITTER MISSILES ---------- */
+EK.dkmis={init(e,f,s,i){e.dmg=3.6;e.r=7;e.bkb=2.4;e.kbg=.02;e.ang=40;e.ph=(s.ph||0)+i*1.3;e.sp=4.4;e.a=f.face>0?0:Math.PI;e.a+=(i-((s.n||1)-1)/2)*.35;e.vx=Math.cos(e.a)*e.sp;e.vy=Math.sin(e.a)*e.sp;e.fx=gfx;},
+  upd(e){const f=e.owner;let best=null,bd=1e9;for(const o of foes(f)){if(o.dead)continue;const d=Math.hypot(o.x-e.x,o.y-30-e.y);if(d<bd){bd=d;best=o;}}
+    if(best&&e.t>6){const ta=Math.atan2(best.y-30-e.y,best.x-e.x);let da=ta-e.a;while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;e.a+=cl(da,-.055,.055);}
+    const w=Math.sin(e.t*.3+e.ph)*.5;e.vx=Math.cos(e.a+w)*e.sp;e.vy=Math.sin(e.a+w)*e.sp;if(e.t%2===0)part(e.x,e.y,(rnd()-.5)*.6,(rnd()-.5)*.6,14,GLC[(e.t>>1)%5],1.6,0);},
+  onHit(e,t){glitter(t,e.owner,1);e.alive=false;sparkle(e.x,e.y,8,2);},
+  draw(e){wdisc(e.x,e.y,3.6,'#a24aff');wdisc(e.x,e.y,2.2,'#ff9ae8');star4(e.x,e.y,5,'#ffffff');}};
+PROJ.add('dkmis');
+BEH.dkmis={tick(f,m,I){const d=m.d,v=m.v;I=I||{};if(m.t<d.s-1||v.done)return;
+  v.c=(v.c||0)+1;const n=v.c<14?1:v.c<32?2:3;if(v.c%6===0)sparkle(f.x+f.face*14,f.y-44,1+n,1.2);
+  const held=I.B&&v.c<48&&!(f.ctrl==='cpu'&&v.c>(f._cpuChg||20));if(held){m.t=d.s-1;return;}
+  v.done=1;spawnEnt(f,{k:'dkmis',n,life:110,dist:16,dy:-42,ph:rnd()*6});use('missiles'+n);try{sfx('magic');}catch(e){try{sfx('swing');}catch(e2){}}}};
+C.mv.nB=M('cast',9,1,20,null,{beh:'dkmis',lim:'none',fx:gfx,face:'atk',nm:'GLITTER MISSILES'});
+/* ---------- Side-B: COMET DASH ---------- */
+EK.dktrail={init(e,f){e.dmg=0;e.vx=0;e.vy=0;e.g=0;e.x=f.x-f.face*6;e.y=f.y-24;},
+  upd(e){if(e.t%5===0)part(e.x+(rnd()-.5)*10,e.y+(rnd()-.5)*20,0,-.3,16,GLC[(e.t/5)%5|0],1.4,0);
+    for(const o of foes(e.owner)){if(o.dead||intangible(o))continue;if(Math.abs(o.x-e.x)<14&&Math.abs((o.y-30)-e.y)<34&&FR-(o._glTr||-99)>40){o._glTr=FR;glitter(o,e.owner,1);use('trail');}}},
+  draw(e){const a=Math.min(1,e.life/40);X.save();X.globalAlpha=.5*a;wdisc(e.x,e.y,6,'#a24aff');X.globalAlpha=a;star4(e.x+Math.sin(e.t*.2)*4,e.y+Math.cos(e.t*.17)*8,2.2,'#ffb0f0');X.restore();}};
+BEH.dkcomet={tick(f,m,I){const d=m.d,v=m.v;if(m.t<d.s){f.vx*=.7;return;}
+  if(m.t<d.s+d.a){f.vx=f.face*7.4;if(!f.ground)f.vy=Math.min(f.vy,.2);if(m.t%3===0)spawnEnt(f,{k:'dktrail',life:200,dist:-6,dy:-24});part(f.x-f.face*12,f.y-30,-f.face*2,(rnd()-.5),14,rnd()<.5?PU:PK,2.2,0);}
+  else f.vx*=.82;}};
+C.mv.sB=M('dashF',8,20,22,hit([[20,-32,15]],6,4.4,.06,40),{beh:'dkcomet',lim:'none',fx:[PU,PK],face:'atk',nm:'COMET DASH'});
+/* ---------- Up-B: PIXIE WINGS ---------- */
+BEH.dkwings={tick(f,m,I){const d=m.d,v=m.v;I=I||{};if(m.t<d.s)return;
+  if(m.t===d.s){v.fl=0;v.last=-99;}
+  const flap=()=>{v.fl++;v.last=m.t;f.vy=-6.8+v.fl*.35;f.ground=null;sparkle(f.x-f.face*8,f.y-36,10,2.6);use('flap');
+    for(const o of foes(f))if(Math.hypot(o.x-f.x,(o.y-30)-(f.y-30))<46){glitter(o,f,1);applyHit(o,{dmg:2,bkb:2.4,kbg:.01,ang:80,fx:gfx},Math.sign(o.x-f.x)||f.face,f,{proj:1});}};
+  if(v.fl===0)flap();
+  else if((I.bP||I.jP)&&v.fl<4&&m.t-v.last>=9)flap();
+  if(!f.ground)f.vy=Math.min(f.vy,2.2);f.vx=cl(f.vx+(I.x||0)*.35,-3.2,3.2);
+  if(m.t<d.s+d.a&&f.ground&&m.t-v.last>4)m.t=d.s+d.a;}};
+C.mv.uB=M('wingUp',5,70,10,null,{beh:'dkwings',helpless:1,lim:'none',fx:gfx,nm:'PIXIE WINGS'});
+/* ---------- Down-B: BEDAZZLE ---------- */
+BEH.dkbedaz={tick(f,m){const d=m.d,v=m.v;if(m.t!==d.s||v.done)return;v.done=1;let any=0;
+  for(const o of foes(f)){const n=gl(o);if(!n||intangible(o))continue;any++;o._gl=0;
+    applyHit(o,{dmg:3.8*n,bkb:2.8+n*.6,kbg:.014+n*.012,ang:72,fx:gfx},Math.sign(o.x-f.x)||f.face,f,{proj:1,force:1});
+    for(let i=0;i<3;i++)FXL.push({k:'ring',x:o.x,y:o.y-30,t:-i*3,col:GLC[i],r0:10+n*6+i*8,life:20});sparkle(o.x,o.y-30,10+n*6,3.6);say(o.x,o.y-96,n>=5?'BEDAZZLED!!':'BEDAZZLED','#ffb0f0',40);use('bedazzle'+n);}
+  sparkle(f.x,f.y-40,any?14:6,2);if(!any){say(f.x,f.y-90,'...UGH.','#9a9aa8',26);use('bedazzleNone');}else{try{sfx('boom');}catch(e){}}}};
+C.mv.dB=M('cast',10,2,24,null,{beh:'dkbedaz',lim:'none',fx:gfx,face:'atk',nm:'BEDAZZLE'});
+{const ah=applyHit;applyHit=function(t,h,dirX,a,o){const r=ah.apply(this,arguments);try{if(a&&a.C===C&&t!==a&&a.mv&&a.mv.k==='sB'&&r!=='miss'&&!(o&&o.proj))glitter(t,a,1);}catch(e){E(e);}return r;};}
+/* ---------- shake it off; respawn ---------- */
+{const up=update;update=function(f,I){const r=up.apply(this,arguments);
+  try{if(f&&f.C===C&&f.mv&&f.mv.k==='qa'&&f.mv.t===1){sparkle(f.x,f.y-30,18,3);for(const o of foes(f))if(Math.hypot(o.x-f.x,o.y-f.y)<60)glitter(o,f,2);use('shake');}}catch(e){E(e);}
+  return r;};}
+{const rs=respawn;respawn=function(f){const r=rs.apply(this,arguments);try{if(f){f._gl=0;}}catch(e){}return r;};}
+/* ---------- HUD: total glitter out there ---------- */
+if(typeof hudMeterOf==='function'){const hm=hudMeterOf;hudMeterOf=function(f){try{if(f&&f.C===C){let best=0;for(const o of foes(f))best=Math.max(best,gl(o));return{l:best?'GLITTER '+'✦'.repeat(best):'GLITTER',t:'bar',v:best/GMAX,col:best>=GMAX?'#ffb0f0':PK,full:'#ffffff',lc:best>=GMAX?'#ffb0f0':null};}}catch(e){}return hm.apply(this,arguments);};}
+/* ---------- CPU ---------- */
+C._aik={nB:'far',sB:'mid'};
+if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};try{if(!f||f.C!==C||f.ctrl!=='cpu'||f.dead)return I;
+    const o=typeof opp==='function'?opp(f):null,g=STAGE.main;
+    if(f.mv&&f.mv.k==='nB'){if(f.mv.t<=1)f._cpuChg=6+fl(rnd()*40);I.B=1;return I;}
+    if(f.mv&&f.mv.k==='uB'){const v=f.mv.v;const tx=f.x<g.x?g.x+10:f.x>g.x+g.w?g.x+g.w-10:(o?o.x:f.x);I.x=Math.sign(tx-f.x);I.B=0;I.bP=0;if(v.fl<4&&f.mv.t-(v.last||0)>=10&&(f.y>g.y-20||(o&&o.y<f.y-30)))I.B=1,I.bP=1;return I;}
+    if(I.B&&(I.y||0)>.5&&!f.mv){let best=0;for(const q of foes(f))best=Math.max(best,gl(q));if(best<2){I.B=0;I.bP=0;}}
+    if(!f.mv&&o){const n=gl(o);if(n>=3||(n>=2&&o.dmg>100)){if(rnd()<.12){f.cds={};startMove(f,'dB');return I;}}
+      const dx=Math.abs(o.x-f.x);if(dx>60&&dx<170&&Math.abs(o.y-f.y)<40&&rnd()<.025){f.face=Math.sign(o.x-f.x)||f.face;f.cds={};startMove(f,'sB');return I;}
+      if(f.ground&&dx>110&&dx<320&&rnd()<.03){f.face=Math.sign(o.x-f.x)||f.face;Object.assign(I,{B:1,bP:1,x:0,y:0,A:0});}}
+  }catch(e){E(e);}return I;};}
+/* ---------- register ---------- */
+CH.push(C);
+setTimeout(()=>{try{if(C.looks[6])C.looks[6].cname='HERO';}catch(e){E(e);}},0);
+if(typeof GTXT!=='undefined')GTXT.daiichi=['Hold B to charge up to three glitter missiles. They wiggle toward the nearest rival, and each one that hits adds a layer of GLITTER.','A purple comet dash, on the ground or in the air. It leaves a glittering trail for a few seconds, and any rival who touches it is glittered.','Pops out butterfly wings. Press B or Jump to flap, up to four times. Each flap glitters rivals right next to him.','Bedazzle: sets off every layer of glitter on every rival at once, wherever they are. One layer is a pop; five is a launch. Does nothing to a rival with no glitter on them.','Fairy Tale Ending: glitter falls on every rival on screen, three times over.'];
+try{if(typeof FSD!=='undefined'&&FSD.kouji)FSD.daiichi=Object.assign(clone(FSD.kouji),{name:'FAIRY TALE ENDING',col:[PK,PU],d:'Glitter falls on every rival on screen, three times over.'});}catch(e){}
+try{if(typeof FSCALL!=='undefined')FSCALL.daiichi='DON\'T. SAY. IT.';}catch(e){}
+try{if(typeof RANGE!=='undefined')RANGE.daiichi=[3,1];}catch(e){}
+try{if(typeof TUNE!=='undefined')TUNE.daiichi={role:C.role,tip:C.tip,sp:1,pw:1,kb:1};}catch(e){}
 }catch(e){E(e);}
 })();
 

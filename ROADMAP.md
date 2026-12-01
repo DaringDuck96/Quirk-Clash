@@ -117,3 +117,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Mushi Kimura (Panda): pedal-bike rider, Panda Punch, bamboo-charged Panda Stomp, streetwear skins
 - Takayoshi Hayashi (Flash Bang): cookable flash bang grenade, Camera Flash, Bang Jump, Strobe counter; Dazzled status, concussions and Hero Rank
 - Ai 'Ai-Chan' Tanaka (Man-Eater): Shulk-style mutation menu (Jaws, Talons, Tendrils, Carapace), Humanity meter with Feral levels, Man-Eater finale; Takayoshi gets a new gas-mask design
+- Daiichi Wanpaku (Pixie): chain brawling normals, Glitter Missiles, Comet Dash trail, Pixie Wings, Bedazzle detonating glitter layers
