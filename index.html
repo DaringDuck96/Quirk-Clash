@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1841';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1854';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -21399,6 +21399,116 @@ try{if(window.ANIM2&&ANIM2.R){const R=ANIM2.R;
 const T={"akio": [1.049, 1.038, 39.1], "ali": [1.073, 1.057, 33.8], "aria": [0.964, 0.974, 62.0], "aya": [0.972, 0.979, 59.4], "ayame": [1.034, 1.026, 42.5], "bastard": [1.101, 1.077, 35.8], "bentou": [0.959, 0.968, 59.2], "bisu": [0.962, 0.97, 58.5], "bryson": [1.065, 1.05, 43.3], "chiyoki": [1.051, 1.04, 38.6], "chris": [0.935, 0.95, 64.4], "conor": [0.934, 0.949, 64.7], "daiichi": [0.959, 0.968, 59.2], "daku": [1.036, 1.028, 42.1], "emi": [0.957, 0.967, 59.5], "evona": [0.946, 0.958, 62.0], "goiru": [1.031, 1.024, 43.1], "hana": [0.944, 0.957, 62.4], "hari": [1.037, 1.029, 41.8], "hikari": [0.962, 0.97, 58.5], "hippo": [0.953, 0.963, 60.5], "homura": [1.06, 1.047, 36.7], "ichigo": [0.919, 0.939, 61.5], "keanu": [1.066, 1.052, 35.3], "kichi": [1.049, 1.038, 39.1], "kongu": [1.073, 1.055, 42.4], "kuragari": [1.035, 1.027, 42.2], "makiko": [1.041, 1.032, 40.9], "marina": [0.971, 0.979, 59.7], "maya": [0.935, 0.949, 64.5], "meisei": [0.962, 0.972, 62.7], "mia": [1.04, 1.031, 41.1], "moya": [1.033, 1.026, 42.7], "oliver": [0.954, 0.964, 60.2], "raion": [0.966, 0.974, 57.5], "riku": [0.9, 0.923, 65.7], "ryuko": [1.03, 1.022, 40.0], "sai": [1.046, 1.036, 39.7], "sata": [1.028, 1.022, 43.8], "soran": [0.937, 0.951, 64.1], "sota": [1.078, 1.059, 41.5], "suze": [0.958, 0.967, 59.3], "suzume": [0.972, 0.978, 56.2], "takayoshi": [1.067, 1.05, 42.2], "takeshi": [1.036, 1.028, 42.0], "tamashi": [0.958, 0.967, 59.3], "taru": [1.05, 1.039, 38.9], "toguchi": [0.903, 0.925, 71.6], "tsuki": [1.047, 1.037, 39.5], "uzi": [0.98, 0.983, 60.7]};
 window.BAL7={T,n:0};
 for(const id in T){const C=CH.find(c=>c.id===id);if(!C)continue;const[a,b]=T[id];C.atkM=Math.round((C.atkM||1)*a*1000)/1000;C.kbM=Math.round((C.kbM||1)*b*1000)/1000;BAL7.n++;}
+})();
+
+/* ssbuui.js — an Ultimate-style menu pass.
+   FIGHTER SELECT: every fighter is a close-up portrait (head and shoulders, cut from their sprite) filling the cell, with their
+   name on a black plate under it, in heavy outlined capitals, sized to fit on one line. The grid sizes itself to the screen.
+   Locked fighters are dark silhouettes marked ???. The selected cell gets a thick player-coloured frame.
+   PLAYER PANELS: big outlined names that always fit. TITLE TILES: labels shrink to fit their tile (no more TOURNAMEN).
+   EVERY MENU: heavy italic outlined headings, buttons that pop and flash on hover, and a moving light sweep behind menus. Looks only. */
+(function(){
+if(typeof document==='undefined')return;
+const UI={err:null,cu:0,fit:0};window.SSBUUI=UI;const E=e=>{UI.err=UI.err||String(e&&e.stack||e).slice(0,300);};
+const OL='0 0 1px #000,1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000,0 2px 0 #000,2px 0 0 #000,-2px 0 0 #000,0 -2px 0 #000';
+const OL2='2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000,0 3px 0 #000,3px 0 0 #000,-3px 0 0 #000,0 -3px 0 #000,0 5px 8px rgba(0,0,0,.55)';
+const css=`
+#select #roster.roster{display:grid !important;grid-auto-flow:row !important;grid-template-rows:none !important;grid-template-columns:repeat(var(--rc,16),minmax(0,1fr)) !important;grid-auto-rows:var(--rh,54px) !important;grid-auto-columns:auto !important;gap:3px !important;overflow-x:hidden !important;overflow-y:auto !important;max-height:var(--rmax,none) !important;scroll-snap-type:none !important;padding:4px !important;align-content:start;background:#0b0b10 !important;border:2px solid #000 !important;border-radius:4px}
+#select #roster .card{position:relative !important;display:block !important;overflow:hidden !important;padding:0 !important;margin:0 !important;border:2px solid #000 !important;border-radius:3px !important;min-height:0 !important;height:auto !important;width:auto !important;contain:paint;
+ background:linear-gradient(165deg,color-mix(in srgb,var(--cc) 78%,#fff 0%) 0%,color-mix(in srgb,var(--cc) 55%,#0b0b10) 55%,#121218 100%) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08) !important;transition:transform .08s ease-out,box-shadow .08s;cursor:pointer}
+#select #roster .card::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 7px);pointer-events:none;z-index:0}
+#select #roster .card .cimg{position:absolute !important;inset:0 0 var(--np,15px) 0 !important;width:100% !important;height:calc(100% - var(--np,15px)) !important;max-width:none !important;aspect-ratio:auto !important;object-fit:cover !important;object-position:50% 30% !important;image-rendering:pixelated;margin:0 !important;z-index:1;flex:none !important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+#select #roster .card span:not(.bd){position:absolute !important;left:-12% !important;right:-12% !important;transform:scaleX(.8);transform-origin:50% 50%;bottom:0 !important;top:auto !important;height:var(--np,15px) !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:0 2px !important;margin:0 !important;background:#000 !important;border:0 !important;border-top:2px solid var(--cc) !important;color:#fff !important;font-family:Rubik,system-ui,sans-serif !important;font-weight:900 !important;font-style:italic !important;text-transform:uppercase !important;letter-spacing:.3px !important;line-height:1 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:clip !important;text-align:center !important;z-index:2;text-shadow:${OL} !important;word-break:normal !important;overflow-wrap:normal !important}
+#select #roster .card.locked{background:linear-gradient(165deg,#2a2a34,#121218) !important;cursor:not-allowed}
+#select #roster .card.locked .cimg{filter:brightness(0) opacity(.75) !important}
+#select #roster .card.locked span:not(.bd){color:transparent !important;text-shadow:none !important;border-top-color:#3a3a48 !important}
+#select #roster .card.locked span:not(.bd)::after{content:'? ? ?';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8a8a9c;font-size:inherit;letter-spacing:1px;text-shadow:${OL}}
+#select #roster .card:hover:not(.locked),#select #roster .card.hov:not(.locked){transform:scale(1.07);z-index:5;box-shadow:0 0 0 2px #fff,0 4px 14px rgba(0,0,0,.6) !important}
+#select #roster .card.s1{border-color:var(--p1) !important;box-shadow:0 0 0 2px var(--p1),0 0 12px var(--p1) !important;z-index:4}
+#select #roster .card.s2{border-color:var(--p2) !important;box-shadow:0 0 0 2px var(--p2),0 0 12px var(--p2) !important;z-index:4}
+#select #roster .card.s3{border-color:var(--p3) !important;box-shadow:0 0 0 2px var(--p3),0 0 12px var(--p3) !important;z-index:4}
+#select #roster .card.s4{border-color:var(--p4) !important;box-shadow:0 0 0 2px var(--p4),0 0 12px var(--p4) !important;z-index:4}
+#select #roster .card .bd{z-index:6 !important}
+#select #roster .card.rcard{background:linear-gradient(165deg,#3a3a48,#16161c) !important}
+#select #roster .card.rcard em{position:absolute;inset:0 0 var(--np,15px) 0;display:flex;align-items:center;justify-content:center;font:900 italic calc(var(--rh,54px)*.55)/1 Rubik,system-ui,sans-serif;color:#ffd400;text-shadow:${OL2};z-index:1}
+/* player panels */
+#select .pp .info h2{color:#fff !important;font-weight:900 !important;font-style:italic !important;text-transform:uppercase !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:clip !important;letter-spacing:.5px;text-shadow:${OL2} !important;line-height:1.05 !important}
+#select .pp .info .q{text-shadow:${OL} !important;color:#ffe9a0 !important;font-weight:700}
+#select .pp .info{padding-bottom:30px !important;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.35) 70%,transparent) !important}
+/* title tiles */
+.tmenu .mt b{white-space:nowrap !important;text-shadow:${OL2} !important;display:block;overflow:visible}
+.tmenu .mt{transition:transform .1s ease-out,filter .1s}
+.tmenu .mt:hover,.tmenu .mt:focus-visible,.tmenu .mt.hov{transform:scale(1.035) rotate(-.6deg);filter:brightness(1.12) saturate(1.1);box-shadow:0 0 0 3px #fff,0 8px 22px rgba(0,0,0,.55)}
+.tmenu .mt i{text-shadow:${OL}}
+/* every menu: headings and buttons */
+.gtop h2,.ovc h2,#help h2,#stagesel .ssinfo h2,.uhead h2{text-shadow:${OL2} !important;font-style:italic}
+.btn,.tbtn,.tb{transition:transform .08s ease-out,filter .08s,box-shadow .08s}
+.btn:hover,.tbtn:hover,.tb:hover,.btn:focus-visible,.tbtn:focus-visible{transform:translateY(-1px) scale(1.04);filter:brightness(1.18);box-shadow:0 0 0 2px #fff,0 6px 16px rgba(0,0,0,.5)}
+.btn:active,.tbtn:active,.tb:active,.tmenu .mt:active{transform:scale(.97)}
+#select .scard b,#stagesel .scard b{text-shadow:${OL} !important;font-style:italic;font-weight:900;white-space:nowrap}
+#stagesel .scard{transition:transform .08s}#stagesel .scard:hover{transform:scale(1.05);box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.5);z-index:3}
+/* a light sweep behind the menu screens */
+#title,#select,#stagesel{position:relative}
+#title::after,#select::after,#stagesel::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(115deg,transparent 0 40%,rgba(255,255,255,.05) 46%,rgba(255,255,255,.09) 50%,rgba(255,255,255,.05) 54%,transparent 60% 100%);background-size:300% 100%;animation:ssbuSweep 7s linear infinite}
+@keyframes ssbuSweep{from{background-position:120% 0}to{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){#title::after,#select::after,#stagesel::after{animation:none;display:none}}
+`;
+const st=document.createElement('style');st.id='ssbuui';st.textContent=css;document.head.appendChild(st);
+/* ---------- close-up portraits ---------- */
+const CUW=104,CUH=80;const cache={};
+function closeUp(src){try{const w=src.width,h=src.height;const g=src.getContext?src.getContext('2d'):null;let d;
+    if(g)d=g.getImageData(0,0,w,h).data;else{const t=document.createElement('canvas');t.width=w;t.height=h;const tg=t.getContext('2d');tg.drawImage(src,0,0);d=tg.getImageData(0,0,w,h).data;}
+    let x0=w,x1=-1,y0=h,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+    if(x1<0)return null;const bh=y1-y0+1;
+    /* the head: the centre of the opaque pixels in the top fifth */
+    let sx=0,n=0;const yl=y0+Math.max(4,Math.round(bh*.2));for(let y=y0;y<yl;y++)for(let x=x0;x<=x1;x++)if(d[(y*w+x)*4+3]>40){sx+=x;n++;}
+    const cx=n?sx/n:(x0+x1)/2;let ch=Math.max(14,Math.round(Math.min(bh*1.02,h-y0+2))),cw=Math.round(ch*CUW/CUH);
+    let sx0=Math.round(cx-cw/2),sy0=Math.max(0,y0-2);
+    const o=document.createElement('canvas');o.width=CUW;o.height=CUH;const og=o.getContext('2d');og.imageSmoothingEnabled=false;
+    og.drawImage(src,sx0,sy0,cw,ch,0,0,CUW,CUH);return o.toDataURL('image/png');}catch(e){E(e);return null;}}
+UI.closeUp=closeUp;
+function portraits(){if(typeof CARDS==='undefined')return;const cards=document.querySelectorAll('#roster .card[data-ci]');
+  for(const b of cards){const ci=+b.dataset.ci,img=b.querySelector('img.cimg,canvas.cimg');if(!img||!CARDS[ci])continue;
+    const src=img.tagName==='IMG'?img.src:'';if(img.dataset.cu&&img.dataset.cu===src)continue;
+    const key=ci+'|'+(src.length>60?src.slice(-60):src);let u=cache[key];if(!u){u=closeUp(CARDS[ci]);if(!u)continue;cache[key]=u;UI.cu++;}
+    if(img.tagName==='IMG'){img.src=u;img.dataset.cu=u;}else{const im=new Image();im.className=img.className;im.alt='';im.draggable=false;im.src=u;im.dataset.cu=u;img.replaceWith(im);}}}
+/* ---------- grid size ---------- */
+function layout(){const r=document.getElementById('roster');if(!r||!r.offsetParent)return;const W=r.clientWidth-8;if(W<100)return;
+  const vw=innerWidth,vh=innerHeight,port=vh>vw*1.15,short=vh<520;const n=r.querySelectorAll('.card').length||101;
+  const q=k=>document.querySelector('#select '+k);let top=r.getBoundingClientRect().top,below=0;
+  for(const k of['.pprow','.selfoot']){const e=q(k);if(e&&e.offsetParent)below+=e.getBoundingClientRect().height+8;}
+  const Hb=Math.max(port?260:110,vh-top-below-14);const minW=port?58:short?56:60;let best=null;
+  for(let c=5;c<=26;c++){const cw=(W-(c-1)*3)/c,chh=cw/1.28,rows=Math.ceil(n/c),H=rows*(chh+3)+8;if(cw<(port?minW:44))break;if(H<=Hb){best={c,cw,chh};break;}best={c,cw,chh};}
+  if(!best)return;const ch=Math.max(36,Math.round(best.chh));const np=Math.max(13,Math.round(ch*.26));
+  r.style.setProperty('--rc',best.c);r.style.setProperty('--rh',ch+'px');r.style.setProperty('--np',np+'px');r.style.setProperty('--rmax',Math.round(Hb+8)+'px');
+  UI.grid=best.c+'x'+ch;fitNames();}
+/* ---------- one-line names that fit ---------- */
+const mc=document.createElement('canvas').getContext('2d');
+function fitText(el,maxW,maxPx,minPx,weight){const t=(el.textContent||'').trim();if(!t||maxW<=0)return;mc.font=(weight||'italic 900')+' 100px Rubik, system-ui, sans-serif';const w=mc.measureText(t.toUpperCase()).width/100;
+  const fs=Math.max(minPx,Math.min(maxPx,Math.floor((maxW/(w+.04*t.length))*10)/10));el.style.setProperty('font-size',fs+'px','important');UI.fit++;}
+UI.fitText=fitText;
+const SHORT={'SORAN & HAKE':'SORAN'};
+function fitNames(){for(const sp of document.querySelectorAll('#roster .card span:not(.bd)')){const t=(sp.textContent||'').trim();if(SHORT[t])sp.textContent=SHORT[t];}
+const r=document.getElementById('roster');if(!r)return;const np=parseFloat(getComputedStyle(r).getPropertyValue('--np'))||15;
+  for(const b of r.querySelectorAll('.card')){const s=b.querySelector('span:not(.bd)');if(!s)continue;const w=(b.clientWidth-5)/.8;fitText(s,w,np*.8,8);}
+  for(const h of document.querySelectorAll('#select .pp .info h2')){const p=h.parentElement;fitText(h,(p.clientWidth||200)-16,Math.max(18,Math.min(40,innerHeight*.05)),11);}}
+const darkTxt=el=>{const m=getComputedStyle(el).color.match(/\d+/g);if(!m)return false;const[r,g,b]=m.map(Number);return .299*r+.587*g+.114*b<110;};
+function fitTitle(){for(const t of document.querySelectorAll('.tmenu .mt b,.tmenu .mt i')){if(darkTxt(t))t.style.setProperty('text-shadow','0 1px 0 rgba(255,255,255,.35)','important');}
+  for(const b of document.querySelectorAll('.tmenu .mt b')){const p=b.parentElement;if(!p||!p.clientWidth)continue;b.style.removeProperty('font-size');const cs=parseFloat(getComputedStyle(b).fontSize)||40;
+    const pad=parseFloat(getComputedStyle(p).paddingLeft)+parseFloat(getComputedStyle(p).paddingRight);fitText(b,p.clientWidth-pad-10,cs,12);}}
+function fitStages(){for(const b of document.querySelectorAll('#stagesel .scard b')){const p=b.parentElement;if(!p||!p.clientWidth)continue;b.style.removeProperty('font-size');const cs=parseFloat(getComputedStyle(b).fontSize)||16;
+  const pl=parseFloat(getComputedStyle(b).paddingLeft)||0,pr=parseFloat(getComputedStyle(b).paddingRight)||0;fitText(b,p.clientWidth-pl-pr-6,cs,9);b.style.setProperty('overflow','visible','important');b.style.setProperty('text-overflow','clip','important');}}
+UI.refresh=()=>{try{portraits();layout();fitTitle();fitStages();}catch(e){E(e);}};
+let pend=0;const soon=()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;UI.refresh();});};
+addEventListener('resize',soon);
+if(typeof refreshSel==='function'){const rs=refreshSel;refreshSel=function(){const r=rs.apply(this,arguments);try{portraits();fitNames();}catch(e){E(e);}return r;};}
+if(typeof renderInfo==='function'){const ri=renderInfo;renderInfo=function(){const r=ri.apply(this,arguments);try{for(const h of document.querySelectorAll('#select .pp .info h2')){const p=h.parentElement;fitText(h,(p.clientWidth||200)-16,Math.max(18,Math.min(40,innerHeight*.05)),11);}}catch(e){E(e);}return r;};}
+for(const nm of['toSelect','toTitle','toStage']){try{const f0=eval(nm);if(typeof f0==='function'){const w=function(){const r=f0.apply(this,arguments);setTimeout(soon,30);setTimeout(soon,300);return r;};if(nm==='toSelect')toSelect=w;else if(nm==='toTitle')toTitle=w;else toStage=w;}}catch(e){}}
+/* whenever a menu screen becomes visible (however it was opened), fit it once for the current size */
+setInterval(()=>{try{for(const id of['title','select','stagesel']){const el=document.getElementById(id);if(!el)continue;const vis=!!(el.offsetParent||el.getClientRects().length)&&!el.hidden&&getComputedStyle(el).display!=='none';
+  const k=innerWidth+'x'+innerHeight;if(vis&&el.dataset.uifit!==k){el.dataset.uifit=k;UI.refresh();}else if(!vis&&el.dataset.uifit)delete el.dataset.uifit;}}catch(e){E(e);}},350);
+(function wait(n){if(document.querySelector('#roster .card[data-ci]')&&typeof CARDS!=='undefined'&&CARDS.length){UI.refresh();setTimeout(UI.refresh,800);setTimeout(UI.refresh,2500);return;}if(n<200)setTimeout(()=>wait(n+1),100);})(0);
+try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(soon,50));}catch(e){}
 })();
 
 </script>
