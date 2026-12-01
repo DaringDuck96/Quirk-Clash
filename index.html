@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1552';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1619';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -19823,6 +19823,288 @@ try{const dts=[...document.querySelectorAll('dt')];const wj=dts.find(d=>/^Wall j
   add('Jump-cancel grab','Press Jump, then Grab straight away: a standing grab with no dash-grab slide, even out of a run');
   add('Perfect pivot','Early in a dash, tap the other way and let go at once: you turn round and slide backward, ready to attack');
   add('Pause camera','Pause, then CAMERA: move and zoom the view, hide the HUD and save a picture');}}catch(e){E(e);}
+})();
+
+/* bisuzoo.js — Bisu's animals, rebuilt. Down-B now cycles: himself -> CHIMPANZEE -> ELEPHANT -> ROOSTER -> himself.
+   Every animal has its own body, weight, jumps, normals, smashes, aerials, specials, throws and Shield+B ability.
+   CHIMPANZEE (replaces the cheetah): tricky mid-weight brawler. Knuckle-walks fast; long arms grab ledges from further away;
+     clings to and climbs walls; the double jump is an angled backflip. Fruit Toss / Chest-Beat Rush / Vine Swing. Ability: BANANA PEEL.
+   ELEPHANT (kept): one jump only, but landing from a full jump sends out a quake that trips rivals beside him; a long trunk grab;
+     heavier throws. Trunk Spray / Stampede / Trumpet Hop. Ability: STAND FIRM.
+   ROOSTER (replaces the anaconda): tiny and light. Four flapping jumps, each lower; hold Jump to glide. Pecks, spurs and wing buffets.
+     Dawn Crow / Feather Volley / Flutter Up. Ability: WAKE-UP CALL. */
+(function(){
+const C=CH.find(c=>c.id==='bisu');if(!C||!C.fmv||!C.fmv.elephant||typeof BEAST==='undefined')return;
+const BZ={err:null,n:{}};window.BISUZOO=BZ;const E=e=>{BZ.err=BZ.err||String(e&&e.stack||e).slice(0,300);};const cnt=k=>{BZ.n[k]=(BZ.n[k]||0)+1;};
+const fx=['#5ad85a','#e8ffd0'];
+const isB=f=>f&&f.C===C&&!(f.copyT>0);
+const say=(f,s,col,life)=>FXL.push({k:'txt',s,x:f.x,y:f.y-88,t:0,life:life||40,col:col||'#5ad85a'});
+const foes=f=>F.filter(t=>t!==f&&!t.dead&&!t.gone&&t.st!=='respawn'&&!(f.team!==undefined&&f.team!==null&&t.team===f.team&&typeof SEL!=='undefined'&&SEL.teams));
+
+/* ================= drawings, in the same sprite style as the other animals ================= */
+const legIK=(hx,hy,fx2,fy,a,b,r0,r1,P,sign)=>{const[kn,ft]=ik(hx,hy,fx2,fy,a,b,sign);capsule(hx,hy,r0,kn.x,kn.y,(r0+r1)/2,P);capsule(kn.x,kn.y,(r0+r1)/2,ft.x,ft.y,r1,P);return ft;};
+const gait=S=>{const run=Math.abs(S.vx)>.6&&!S.air;return{run,ph:S.t*(run?.55:0),air:S.air};};
+const foot=(g,x,ph,stride,lift)=>g.air?{x:x+(ph>2?4:-3),y:-4}:g.run?{x:x+Math.sin(g.ph+ph)*stride,y:-Math.max(0,Math.cos(g.ph+ph))*lift}:{x,y:0};
+const PECK=new Set(['jab','jab1','jab2','jab3','ftilt','dtilt','dash','fair','grab']);
+function rooster(L,S,p){
+  const t=S.t,g=gait(S),mk=S.mk||'',mp=S.mp||0,atk=S.face==='atk',hurt=S.face==='hurt'||S.face==='dizzy';
+  const C0=L.fc||'#5ad85a',F=ramp(C0),FB=rampB(C0),TL=ramp('#1e4a30'),TL2=ramp('#2f8a58'),RD=ramp('#e0342a'),YL=ramp('#f0c030'),W=ramp('#f4f4ea'),EY=ramp('#16101a');
+  const hop=g.run?Math.abs(Math.sin(g.ph))*-2.6:0,by=-16+Math.sin(t*.12)*.6+hop+(p.py||0)*.3;
+  const flapUp=(S.air&&(S.glide||S.flap))||mk==='uB'||(atk&&(mk==='nair'||mk==='dsmash'||mk==='bair'||mk==='usmash'))||S.climb;
+  /* tail: sickle feathers */
+  for(let k=0;k<4;k++){let px=-7,py=by-2;for(let i=1;i<=5;i++){const u=i/5,x=-7-u*(9+k*2.2),y=by-2-u*(12-k*2.4)+u*u*(9+k*2)+Math.sin(t*.1+k)*.6*(S.glide?2:1);capsule(px,py,1.9-u*.9,x,y,1.7-u*.9,k%2?TL:TL2,i===5?1:0);px=x;py=y;}}
+  /* legs */
+  if(S.air){const st=mk==='dair'&&atk;for(const[x,s]of[[-2,0],[3,1]]){const fx2=x+(st?1:-2),fy=by+(st?17:11);capsule(x,by+5,1.5,fx2,fy,1.1,YL);lineP(fx2-2,fy,fx2+3,fy+(st?1:0),YL[2]);}}
+  else for(const[x,ph]of[[-3,0],[3,1.6]]){let f2=foot(g,x,ph,6,4);if(atk&&mk==='fsmash'&&x>0)f2={x:16,y:-8};if(atk&&mk==='dtilt'&&x>0)f2={x:12,y:-2};capsule(x,by+5,1.5,f2.x,f2.y-1,1.1,YL);lineP(f2.x-2,f2.y,f2.x+3,f2.y,YL[2]);lineP(f2.x-1,f2.y,f2.x-3,f2.y-1,YL[3]);if(atk&&mk==='fsmash'&&x>0)lineP(f2.x-3,f2.y-2,f2.x-5,f2.y-4,W[3]);}
+  /* body and breast */
+  ell(0,by,9.6,7.6,-.15,F);ell(4,by+1.6,5.4,4.8,0,ramp('#a8f0a0'),0);
+  /* wing */
+  if(flapUp){const w=Math.sin(t*.7)*4,both=atk&&(mk==='nair'||mk==='dsmash');
+    poly([0,by-3,-13,by-15+w,-9,by-6,-3,by+1],FB,'g');for(let i=0;i<3;i++)lineP(-4-i*3,by-4-i*2+w*.3*i,-7-i*3,by-9-i*2+w*.5,TL[2]);
+    if(both)poly([2,by-3,14,by-14-w,10,by-5,4,by+1],F,'g');}
+  else{ell(-1,by-.4,6.6,4.2,-.2,FB);for(let i=0;i<3;i++)lineP(-5+i*2,by+1+i*.4,-1+i*2,by+2+i*.4,TL[2]);}
+  /* neck and head */
+  let hx=8,hy=by-12;const crow=atk&&(mk==='usmash'||mk==='nB'||mk==='uair');
+  if(atk&&PECK.has(mk)){hx=12+Math.sin(Math.min(1,mp*1.4)*Math.PI)*3;hy=mk==='dtilt'?by-3:by-8;}if(crow){hx=7;hy=by-16;}if(S.hold){hx=12;hy=by-8;}
+  capsule(4,by-4,3.6,hx,hy,3.2,F);ell(hx,hy,4.3,4,0,F);
+  for(let i=0;i<3;i++)ell(hx-2.2+i*2.2,hy-4.6-(i===1?1.2:0),1.6,1.9,0,RD);
+  const open=atk&&(crow||PECK.has(mk));
+  if(crow){poly([hx+2,hy-2,hx+5,hy-8,hx+4,hy-1.4],YL,'g');poly([hx+3,hy,hx+8,hy-3,hx+4,hy+1],YL,'g');}
+  else{poly([hx+3,hy-1.4,hx+8.6,hy+(open?-1.4:-.2),hx+3,hy+.4],YL,'g');if(open)poly([hx+3,hy+.8,hx+7.6,hy+2.4,hx+3,hy+1.8],YL,'g');}
+  ell(hx+2.6,hy+3,1.2,1.9,0,RD);sp(hx+1,hy-1.2,EY[1]);sp(hx+1.6,hy-1.6,W[4]);
+  if(hurt)for(let i=0;i<4;i++)sp(-7+i*5,by-11-i*2,W[3]);}
+function chimp(L,S,p){
+  const t=S.t,g=gait(S),mk=S.mk||'',mp=S.mp||0,atk=S.face==='atk',hurt=S.face==='hurt'||S.face==='dizzy';
+  const C0=L.fc||'#2c6a36',F=ramp(C0),FB=rampB(C0),SK=ramp('#d8eec0'),SKB=ramp('#b0d098'),EY=ramp('#16101a'),MO=ramp('#5a1a24');
+  if(S.flip){/* tucked backflip */const a=S.flip*TAU;ell(0,-24,10,10,0,FB);const hx=Math.cos(a)*6,hy=-24+Math.sin(a)*6;ell(hx,hy,5.6,5.2,0,F);ell(hx+Math.cos(a)*2,hy+Math.sin(a)*2,3.6,3.2,0,SK);capsule(-5,-20,3,6,-16,2.6,F);return;}
+  const quad=!S.air&&!S.climb&&(!atk||['dtilt','dash','dsmash'].includes(mk))&&!S.hold&&!['grab'].includes(mk);
+  const bob=(g.run?Math.abs(Math.sin(g.ph))*-2:Math.sin(t*.09)*.6)+(p.py||0)*.4;
+  let sx,sy,hpx,hpy;
+  if(quad){sx=8;sy=-28+bob;hpx=-9;hpy=-16+bob;}else{sx=2;sy=-38+bob;hpx=-1;hpy=-18+bob;}
+  /* arm targets */
+  const sw=g.run?Math.sin(g.ph)*6:0;let aB=[sx+4+sw,0],aF=[sx+11-sw,0];
+  if(!quad){aB=[sx-6,sy+14];aF=[sx+9,sy+12];if(S.air){aB=[sx-10,sy-6];aF=[sx+12,sy-8];}}
+  if(S.climb){aB=[sx+6,sy-18];aF=[sx+10,sy-14];}
+  if(S.hold){aF=[sx+20,sy+6];aB=[sx+16,sy+8];}
+  if(atk||S.mk){switch(mk){
+    case'jab':case'jab1':case'jab2':case'jab3':case'grab':aF=[sx+22,sy+2];break;
+    case'ftilt':aF=[sx+28,sy+4];break;
+    case'utilt':case'uair':aF=[sx+3,sy-24];aB=[sx-1,sy-24];break;
+    case'dtilt':aF=[sx+26,0];break;
+    case'dash':aF=[sx+22,-12];aB=[sx+18,-8];break;
+    case'fsmash':aF=mp<.55?[sx-16,sy-4]:[sx+34,sy+2];break;
+    case'usmash':aF=mp<.55?[sx-6,sy-24]:[sx+14,sy-28];aB=mp<.55?[sx-10,sy-22]:[sx+10,sy-26];break;
+    case'dsmash':aF=[sx+24,0];aB=[sx-26,0];break;
+    case'nair':aF=[sx+20,sy+2];aB=[sx-20,sy+2];break;
+    case'fair':aF=[sx+24,sy-14+mp*22];break;
+    case'dair':aF=[sx+4,8];aB=[sx-2,8];break;
+    case'nB':aF=mp<.6?[sx-4,sy-22]:[sx+18,sy-18];break;
+    case'sB':if(mp<.35){const k=(t>>2)%2;aF=[sx+6,sy+4+(k?-2:2)];aB=[sx+2,sy+4+(k?2:-2)];}else{aF=[sx+24,sy+2];aB=[sx+20,sy+4];}break;
+    case'uB':aF=[sx+8,sy-30];aB=[sx+2,sy-28];break;}}
+  /* back arm, legs, body */
+  const arm=(tx,ty,P,sgn)=>{const h=legIK(sx,sy,tx,ty,12.5,12.5,3,2.4,P,sgn);ell(h.x,h.y,2.8,2.6,0,P);};
+  arm(aB[0],aB[1],FB,-1);
+  const legs=quad?[[-12,0],[-6,1.6]]:[[-4,0],[3,1.6]];const kick=atk&&mk==='bair';
+  for(const[x,ph]of legs){let f2=foot(g,x,ph,7,4);if(kick)f2={x:-26,y:sy+18};if(S.climb)f2={x:x+6,y:-6};const ft=legIK(hpx,hpy,f2.x,f2.y,9,9,3.2,2.4,x<-8?FB:F,1);capsule(ft.x,ft.y,2.4,ft.x+(kick?-4:4),ft.y,2,F);}
+  if(quad)ell(-1,-22+bob,13,9.4,-.32,F);else ell(0,-28+bob,9.4,12.4,0,F);
+  ell(quad?2:2,quad?-19+bob:-24+bob,quad?7:6,quad?4.6:7,0,SKB,0);
+  /* head */
+  const hx=quad?sx+8:sx+3,hy=quad?sy-5:sy-10;
+  ell(hx,hy,6.6,6.2,0,F);ell(hx-5.6,hy-.4,2.3,2.7,0,SK);ell(hx+3,hy+1,4.8,4.4,0,SK);ell(hx+5,hy+3.2,3.6,2.6,0,SKB);
+  lineP(hx+.6,hy-2.8,hx+7.4,hy-2.6,FB[0]);sp(hx+3,hy-1,EY[1]);sp(hx+5.8,hy-1,EY[1]);
+  if(atk||hurt)ell(hx+6,hy+3.8,1.8,1.4,0,MO,0);else lineP(hx+3.6,hy+3.8,hx+7.2,hy+3.6,EY[2]);
+  if(hurt){sp(hx+2.4,hy-1.6,EY[3]);}
+  /* front arm last */
+  arm(aF[0],aF[1],F,-1);}
+BEAST.rooster=rooster;BEAST.chimp=chimp;
+BEASTLOOK.rooster={body:'rooster',size:1.42};BEASTLOOK.chimp={body:'chimp',size:1.08};
+FORMBOX.rooster=[32,40];FORMBOX.chimp=[34,44];
+/* sprite state for the new bodies: which move, how far into it, glide, climb, backflip */
+if(typeof spriteState==='function'){const ss=spriteState;spriteState=function(f){const S=ss.apply(this,arguments);
+  try{if(f&&f.C===C&&(f.form==='rooster'||f.form==='chimp')){const m=f.mv;if(m){S.mk=m.k;const d=m.d;S.mp=Math.max(0,Math.min(1,m.t/Math.max(1,(d.s||1)+(d.a||1))));}
+    if(f.st==='hold')S.hold=1;if(f._glide)S.glide=1;if(f._flapT&&FR-f._flapT<10)S.flap=1;if(f._climbing)S.climb=1;
+    if(f.form==='chimp'&&f._flipT&&FR-f._flipT<16&&!f.mv)S.flip=(FR-f._flipT)/16;}}catch(e){E(e);}
+  return S;};}
+
+/* ================= projectiles and traps ================= */
+const TAN=['#ffe060','#c8a020'];
+EK.zcoco={init(e){e.bn=0;},upd(e){const gy=surfY(e.x,e.y-6);if(gy!==null&&e.vy>0&&e.y>=gy-e.r){if(e.bn<1){e.y=gy-e.r;e.vy=-Math.abs(e.vy)*.55;e.vx*=.85;e.bn++;try{dust(e.x,gy,3);}catch(x){}}else e.alive=false;}},
+  draw(e){wdisc(e.x,e.y,e.r,'#5a3620');wdisc(e.x-e.r*.3,e.y-e.r*.3,e.r*.55,'#7a5030');wp('#2a1a10',e.x+1,e.y+1);wp('#2a1a10',e.x+3,e.y-1);}};
+EK.zfeath={draw(e){const d=Math.sign(e.vx)||1;wl('#1e4a30',e.x-8*d,e.y,e.x+6*d,e.y,1.5);wpoly('#5ad85a',[e.x+6*d,e.y,e.x-6*d,e.y-3.6,e.x-7*d,e.y]);wpoly('#2f8a58',[e.x+6*d,e.y,e.x-6*d,e.y+3,e.x-7*d,e.y]);}};
+EK.zdirt={draw(e){for(let i=0;i<3;i++)wr('#8a6a44',e.x+i*3-3,e.y+((e.t+i)%3)-1,2,2);}};
+EK.zshock={init(e,f){const g=f.ground;e.gy=g?g.y:f.y;e.y=e.gy-6;e.multi=1;},upd(e){const gy=surfY(e.x,e.gy-4);if(gy===null||Math.abs(gy-e.gy)>4){e.alive=false;return;}e.y=e.gy-6;e.vy=0;if(e.t%2===0)try{dust(e.x,e.gy,2);}catch(x){}},
+  draw(e){const h=8-e.t*.3;wpoly('#8a7a6a',[e.x-6,e.gy,e.x,e.gy-h,e.x+6,e.gy]);wpoly('#c8b8a0',[e.x-3,e.gy,e.x,e.gy-h*.6,e.x+3,e.gy]);}};
+EK.zpeel={init(e,f){const g=f.ground;e.gy=g?g.y:surfY(e.x,e.y)||f.y;e.y=e.gy-2;e.vx=0;e.vy=0;e.g=0;e.peel=1;},
+  upd(e){e.vx=0;e.vy=0;if(e.t<12)return;for(const t of F){if(t===e.owner||t.dead||t.gone||!t.ground||intangible(t))continue;if(e.owner&&e.owner.team!==undefined&&typeof SEL!=='undefined'&&SEL.teams&&t.team===e.owner.team)continue;
+      if(Math.abs(t.x-e.x)<12&&Math.abs(t.y-e.gy)<6&&(t.st==='run'||t.st==='walk'||t.st==='dash'||Math.abs(t.vx)>1)){
+        const d=Math.sign(t.vx)||t.face||1;applyHit(t,{dmg:3,bkb:3.4,kbg:0,ang:80,fx:TAN},d,e.owner,{proj:1,force:1});t.hitstun=Math.max(t.hitstun||0,30);
+        FXL.push({k:'txt',s:'SLIP!',x:t.x,y:t.y-76,t:0,life:36,col:'#ffe060'});try{sfx('pop');}catch(x){}e.alive=false;cnt('peelSlip');return;}}},
+  draw(e){const x=e.x,y=e.gy;wpoly('#f0d040',[x-7,y,x-4,y-4,x,y-2,x+4,y-4,x+7,y,x,y-1]);wpoly('#c8a020',[x-2,y-2,x,y-6,x+2,y-2]);wp('#5a4010',x,y-6);}};
+EK.zring={init(e){e.vx=0;e.vy=0;e.g=0;e.dmg=0;},upd(e){if(e.owner){e.x=e.owner.x+(e.dx2||0)*e.owner.face;e.y=e.owner.y+(e.dy2||-30);}},draw(e){const r=6+e.t*3.2,a=Math.max(0,1-e.t/14);X.save();X.globalAlpha=a;wring(e.x,e.y,r,'#fff8c0',2);wring(e.x,e.y,r*.7,'#ffe060',1);X.restore();}};
+for(const k of['zcoco','zfeath','zdirt','zshock'])PROJ.add(k);
+
+/* ================= movesets ================= */
+const H=(b,dmg,bkb,kbg,ang,o)=>hit(b,dmg,bkb,kbg,ang,o);
+const mv=(an,s,a,r,hits,o)=>M(an,s,a,r,hits,Object.assign({fx,lim:'none'},o||{}));
+const V=(x,y,r,sub)=>({k:'H',el:'beast',sub,x,y,r});
+/* the throws: copies of his own, re-tuned */
+const thr=(k,nm,dmg,ang,bkb,kbg)=>{const b=C.mv[k];if(!b)return undefined;const d=Object.assign({},b,{nm,_fc:1});if(b.hits&&b.hits.length)d.hits=b.hits.map(h=>Object.assign({},h,{dmg,ang,bkb,kbg}));return d;};
+/* --- CHIMPANZEE --- */
+const CHIMP={
+  jab:mv('punch',3,2,9,H([[20,-26,9]],2.5,1.6,.01,60)),jab1:mv('punch',3,2,9,H([[20,-26,9]],2.5,1.6,.01,60)),jab2:mv('punch',3,2,9,H([[22,-26,9]],2.5,1.6,.01,60)),
+  jab3:mv('punch',4,3,16,H([[24,-26,11]],5,4.2,.045,40),{vfx:V(24,-26,11)}),
+  ftilt:mv('punch',7,3,20,H([[30,-26,11],[16,-26,9]],8,4,.06,38),{vfx:V(30,-26,11)}),
+  utilt:mv('uppercut',6,4,20,H([[6,-52,13]],7,4,.055,88),{vfx:V(6,-52,13)}),
+  dtilt:mv('sweep',6,3,17,H([[26,-6,9]],6,3.5,.04,25),{vfx:V(26,-6,9)}),
+  dash:mv('dive',8,6,26,H([[22,-16,12]],9,4.6,.06,40),{vfx:V(22,-16,12)}),
+  fsmash:mv('punch',16,4,34,H([[38,-28,14],[22,-28,11]],16,5.2,.092,38),{vfx:V(38,-28,15)}),
+  usmash:mv('uppercut',13,5,34,[H([[12,-56,15]],15,5,.09,85),H([[18,-34,11]],12,4.6,.08,80)],{vfx:V(12,-56,15)}),
+  dsmash:mv('sweep',10,3,36,[H([[26,-4,12]],13,5,.085,30),H([[-26,-4,12]],13,5,.085,150)],{vfx:V(26,-4,12),spawn:[[11,{k:'zshock',vx:4.2,life:16,r:7,dmg:4,bkb:3.2,kbg:.02,ang:35,dist:24,dy:-6}],[11,{k:'zshock',vx:-4.2,life:16,r:7,dmg:4,bkb:3.2,kbg:.02,ang:35,dist:-24,dy:-6}]]}),
+  nair:mv('spin',5,10,16,[H([[14,-26,14]],8,3.6,.05,45),H([[-14,-26,14]],8,3.6,.05,135)],{ll:7}),
+  fair:mv('fairP',9,4,20,H([[26,-30,13]],11,4.5,.07,40),{ll:10,vfx:V(26,-30,13)}),
+  bair:mv('bairK',7,3,18,H([[-24,-22,12]],12,4.6,.075,145),{ll:9,vfx:V(-24,-22,12)}),
+  uair:mv('uppercut',6,3,16,H([[4,-58,13]],9,4,.065,85),{ll:7}),
+  dair:mv('castDown',14,3,24,H([[4,-2,14]],13,4,.06,-80),{ll:16,vfx:V(4,-2,14)}),
+  nB:mv('throwF',12,1,22,null,{spawn:[[12,{k:'zcoco',vx:3.8,vy:-4.4,g:.28,life:120,r:7,dmg:8,bkb:4.2,kbg:.05,ang:45,dist:16,dy:-40}]]}),
+  sB:mv('shoulder',14,26,22,[],{beh:'zrush',bp:{}}),
+  uB:mv('uppercut',6,22,20,H([[14,-34,12]],6,4,.05,70),{beh:'zvine',bp:{},helpless:1}),
+  fthrow:thr('fthrow','SOMERSAULT TOSS',9,40,5,.06),bthrow:thr('bthrow','OVER THE SHOULDER',11,135,5.2,.07),uthrow:thr('uthrow','JUGGLE',8,88,5,.065)};
+/* --- ROOSTER --- */
+const ROO={
+  jab:mv('punch',2,12,10,H([[16,-18,8]],1.2,.6,0,40,{ri:3}),{finisher:H([[18,-18,10]],3,4,.05,40)}),
+  jab1:mv('punch',2,12,10,H([[16,-18,8]],1.2,.6,0,40,{ri:3}),{finisher:H([[18,-18,10]],3,4,.05,40)}),
+  ftilt:mv('punch',5,3,15,H([[18,-20,11]],6,3.6,.05,40),{vfx:V(18,-20,11)}),
+  utilt:mv('uppercut',5,4,16,H([[4,-34,11]],6,4,.05,90)),
+  dtilt:mv('sweep',5,3,14,H([[16,-4,9]],5,3,.03,30),{spawn:[[6,{k:'zdirt',vx:4.6,vy:-1,g:.18,life:12,r:5,dmg:2,bkb:2,kbg:.01,ang:30,dist:16,dy:-4}]]}),
+  dash:mv('dive',6,8,20,H([[16,-14,11]],7,4,.05,45)),
+  fsmash:mv('punch',13,4,30,H([[24,-10,11]],14,5,.09,40),{vfx:V(24,-10,12)}),
+  usmash:mv('uppercut',11,8,30,H([[0,-46,20]],12,5,.09,88),{vfx:V(0,-46,20)}),
+  dsmash:mv('sweep',8,4,30,[H([[20,-10,12]],11,4.8,.08,32),H([[-20,-10,12]],11,4.8,.08,148)]),
+  nair:mv('spin',4,14,14,H([[0,-20,16]],7,3.5,.045,50),{ll:6}),
+  fair:mv('fairP',7,10,16,H([[18,-14,11]],2,1,0,50,{ri:4}),{ll:9,finisher:H([[20,-14,12]],4,4.4,.06,45)}),
+  bair:mv('bairK',6,3,16,H([[-18,-20,13]],9,4.4,.07,140),{ll:8}),
+  uair:mv('uppercut',5,3,14,H([[4,-40,10]],7,4,.06,88),{ll:6}),
+  dair:mv('castDown',8,30,20,H([[4,0,12]],11,3.5,.05,-80),{beh:'zdive',bp:{},ll:18}),
+  nB:mv('roar',10,10,24,[H([[22,-24,22]],4,2,0,40,{eff:'stun'}),H([[58,-24,26]],2,6.2,0,25)],{spawn:[[10,{k:'zring',life:14,dx2:18,dy2:-24}]]}),
+  sB:mv('throwF',9,1,20,null,{spawn:[[9,{k:'zfeath',n:3,spread:.24,vx:6.2,life:40,r:6,dmg:4,bkb:2.6,kbg:.03,ang:35,dist:14,dy:-22}]]}),
+  uB:mv('uppercut',4,40,20,H([[0,-24,14]],2,2.4,.01,80,{ri:9}),{beh:'zflut',bp:{},helpless:1}),
+  fthrow:thr('fthrow','PECK AWAY',7,40,4.6,.055),bthrow:thr('bthrow','WING TOSS',8,135,4.8,.06),uthrow:thr('uthrow','KICK UP',7,88,4.6,.06)};
+/* usmash crow ring */
+ROO.usmash.spawn=[[11,{k:'zring',life:14,dx2:0,dy2:-46}]];
+
+/* behaviours */
+BEH.zrush={tick(f,m,I){const d=m.d;
+  if(m.v.held){const o=m.v.held;if(o.dead||o.gone||o.holder!==f){m.v.held=null;return;}o.x=f.x+f.face*16;o.y=f.y;o.vx=o.vy=o.lx=o.ly=0;o.st='held';m.v.ht++;m.t--;f.vx*=.6;
+    if(m.v.ht===14){m.v.held=null;o.holder=null;f.held=null;o.st=o.ground?'idle':'air';applyHit(o,{dmg:12,bkb:5.6,kbg:.085,ang:62,fx},-f.face,f,{force:1});burst(o.x,o.y-30,14,fx,2.6,18);try{sfx('boom');}catch(x){}m.t=d.s+d.a;cnt('rushThrow');}
+    return;}
+  if(m.t<14){f.vx*=.6;f.qbrace=FR+2;if(m.t%5===0){FXL.push({k:'ring',x:f.x+f.face*6,y:f.y-30,t:0,col:'#e8ffd0',r0:5,life:10});try{sfx('hit');}catch(x){}}return;}
+  if(m.t<40&&!m.v.done){f.vx=f.face*5.2;if(f.ground&&m.t%3===0)dust(f.x,f.y,2);
+    const bx=f.face>0?f.x+2:f.x-30,box=[bx,f.y-44,28,44];
+    for(const o of foes(f)){if(intangible(o)||o.holder||o.st==='ledge')continue;const R=hurtR(o);if(R[0]<box[0]+box[2]&&R[0]+R[2]>box[0]&&R[1]<box[1]+box[3]&&R[1]+R[3]>box[1]){releaseHolds(o);o.holder=f;o.st='held';o.mv=null;m.v.held=o;m.v.ht=0;m.v.done=1;cnt('rushGrab');try{sfx('grab');}catch(x){}return;}}
+    return;}
+  f.vx*=.8;}};
+BEH.zvine={tick(f,m){const d=m.d;
+  if(m.t===d.s){f.vy=-9.8;f.vx=f.face*4.4;f.ground=null;m.v.ax=f.x+f.face*48;m.v.ay=f.y-124;cnt('vine');}
+  if(m.t>=d.s&&m.t<d.s+d.a){f._vine={x:m.v.ax,y:m.v.ay,until:FR+1};if(m.t<d.s+10)f.vy=Math.min(f.vy,-6);
+    if(f.vy>-3)for(const L of LEDGES){if(!L.occ&&Math.abs(f.x-L.x)<62&&f.y>L.y-24&&f.y<L.y+110){grabLedge(f,L);cnt('vineLedge');return;}}}}};
+BEH.zflut={tick(f,m,I){const d=m.d;if(m.t<d.s||m.t>=d.s+d.a)return;const k=m.t-d.s;
+  if(k%9===0&&k<37){f.vy=-5.6+k*.04;f.ground=null;f.vx=Math.max(-3.2,Math.min(3.2,f.vx*.5+((I&&I.x)||0)*2.8));f._flapT=FR;try{burst(f.x,f.y-14,4,['#5ad85a','#ffffff'],1.4,10);}catch(x){}}}};
+BEH.zdive={tick(f,m){const d=m.d;if(m.t<d.s){f.vy=Math.min(f.vy,0)*.3;f.vx*=.8;return;}
+  if(f.ground){f.mv=null;f.st='land';f.stT=0;f.landLen=d.ll||18;try{dust(f.x,f.y,6);}catch(x){}return;}
+  f.vy=9.4;f.vx*=.9;if(m.t>=d.s+d.a-1)m.t=d.s+d.a-2;}};
+
+/* ================= Down-B: the new cycle ================= */
+const ORDER=[null,'chimp','elephant','rooster'],NAME={chimp:'CHIMPANZEE',elephant:'ELEPHANT',rooster:'ROOSTER'};
+const shift=()=>M('roar',8,4,10,null,{fx,lim:'none',cd:45,onStart(f){const i=(ORDER.indexOf(f.form||null)+1)%ORDER.length,to=ORDER[i];f.form=to;f.formL=to?BEASTLOOK[to]:null;f.S=null;f.buff=null;f._rj=0;f._glide=false;
+  FXL.push({k:'txt2',s:to?NAME[to]+'!':'HIMSELF',x:f.x,y:f.y-84,t:0,life:44,col:'#5ad85a'});try{sfx('power');}catch(e){}burst(f.x,f.y-26,24,['#5ad85a','#e8ffd0','#2a8a3a'],3.2,24);FXL.push({k:'ring',x:f.x,y:f.y-26,t:0,col:'#5ad85a',r0:10,life:20});cnt('shift_'+(to||'self'));}});
+C.mv.dB=shift();
+C.fmv.chimp=Object.assign({},CHIMP,{dB:shift()});C.fmv.rooster=Object.assign({},ROO,{dB:shift()});C.fmv.elephant.dB=shift();
+for(const T of[C.fmv.chimp,C.fmv.rooster])for(const k in T)if(T[k]===undefined)delete T[k];
+delete C.fmv.cheetah;delete C.fmv.snake;
+
+/* ================= the bodies: weight, speed, jumps ================= */
+{const k0=kbMod;kbMod=function(a,t,h,o){let m=k0.apply(this,arguments);if(t&&t.C===C){if(t.form==='rooster')m*=1.28;}return m;};}
+const THROWK=new Set(['fthrow','bthrow','uthrow','dthrow']);
+{const d0=dmgMod;dmgMod=function(a,t,h,o){let m=d0.apply(this,arguments);try{if(a&&a.C===C&&a.form==='elephant'&&a.mv&&THROWK.has(a.mv.k))m*=1.25;}catch(e){}return m;};}
+const GR={elephant:50,chimp:38,rooster:24};
+if(typeof update==='function'){const up=update;update=function(f,I){
+  if(!f||f.C!==C)return up.apply(this,arguments);
+  const fm=f.form,g0=f.ground,vy0=f.vy,j0=f.jumps,st0=f.st,gr0=C.grabR;
+  if(GR[fm])C.grabR=GR[fm];
+  let r;try{r=up.apply(this,arguments);}finally{C.grabR=gr0;}
+  try{if(f.dead||!I)return r;const S=f.C.st;
+    if(f.ground){f._rj=0;f._climb=0;f._glide=false;f._climbing=false;}
+    if(fm==='chimp'){
+      if(f.ground&&!f.mv&&(f.st==='run'))f.x+=f.vx*.16;
+      if(!f.ground&&!f.hitstun&&f.st==='air')f.x+=f.vx*.06;
+      /* backflip double jump: angled by the stick */
+      if(!f.ground&&j0>f.jumps&&f.st==='air'){f.vx=(I.x||0)*S.air*1.3;f.vy*=1.06;f._flipT=FR;cnt('chimpFlip');}
+      /* wall cling and climb */
+      f._climbing=false;
+      if(!f.ground&&!f.mv&&(f.st==='air')&&f.hitstun<=0&&FR-(f.wallT===undefined?-99:f.wallT)<3&&(I.x||0)*(f.wallSide||0)>.5&&(f._climb||0)<60){f._climb=(f._climb||0)+1;f.vy=-1.7;f.vx=0;f._climbing=true;if(f._climb%8===1)cnt('climb');}
+      /* long arms: ledges from further away */
+      if(!f.ground&&(f.st==='air'||f.st==='helpless')&&f.ledgeCD<=0&&f.hitstun<=0&&f.vy>=-2.6&&!(I.y>.6))for(const L of LEDGES){if(L.occ)continue;const dx=(f.x-L.x)*L.side;if(dx>-14&&dx<50&&f.y>L.y+4&&f.y<L.y+96){grabLedge(f,L);cnt('longArm');break;}}}
+    if(fm==='rooster'){
+      if(f.ground&&!f.mv&&(f.st==='run'||f.st==='walk'))f.x-=f.vx*.1;
+      if(!f.ground&&!f.hitstun&&f.st==='air')f.x+=f.vx*.1;
+      /* extra flaps: two more after his double jump, each lower */
+      if(!f.ground&&f.st==='air'&&!f.mv&&f.hitstun<=0&&j0===0&&f.jumps===0&&I.jP&&(f._rj||0)<2){f._rj=(f._rj||0)+1;f.vy=(S.dj||-8)*(.78-.14*(f._rj-1));f.vx=(I.x||0)*S.air;f._flapT=FR;f.ff=false;try{burst(f.x,f.y-12,6,['#5ad85a','#ffffff'],1.6,12);sfx('jump');}catch(e){}cnt('flap');}
+      if(!f.ground&&j0>f.jumps)f._flapT=FR;
+      /* glide: hold Jump while falling */
+      f._glide=false;if(!f.ground&&f.st==='air'&&!f.mv&&f.hitstun<=0&&I.J&&f.vy>0&&!(I.y>.6)){f.vy=Math.min(f.vy,1.05);f._glide=true;f.vx=Math.max(-S.air*1.1,Math.min(S.air*1.1,f.vx+(I.x||0)*.12));if(FR%20===0)cnt('glide');}
+      else if(!f.ground&&f.vy>0&&f.hitstun<=0)f.vy-=.05;}
+    if(fm==='elephant'){
+      if(!f.ground&&f.st!=='ledge'&&f.jumps>0)f.jumps=0;
+      if(!f.ground){f._airT=(f._airT||0)+1;f._pvy=Math.max(f.vy,f._pvy||0);}
+      if(f.ground&&!f._wasG){if((f._airT||0)>=38&&(f._pvy||0)>3.8&&f.st!=='hit'&&!f._wasHelpless){quake(f);}f._pvy=0;f._airT=0;}}
+    f._wasG=!!f.ground;f._wasHelpless=f.st==='helpless'||f.helpless;
+    /* chimp ability trap / rooster call fire here */
+    if(f._zqa&&FR>=f._zqa){const k=f._zqk;f._zqa=0;if(k==='chimp')peel(f);else if(k==='rooster')wake(f);}
+    /* vine drawing timer */
+    if(f._vine&&f._vine.until<FR)f._vine=null;
+    /* release a rival held by Chest-Beat Rush if the rush was interrupted */
+    for(const o of F){if(o.holder===f&&!(f.mv&&f.mv.k==='sB'&&f.mv.v.held===o)&&f.st!=='hold'&&f.held!==o){o.holder=null;if(o.st==='held')o.st=o.ground?'idle':'air';}}
+  }catch(e){E(e);}
+  return r;};}
+function quake(f){cnt('quake');try{if(typeof shakeA!=='undefined')shakeA=Math.max(shakeA,4);}catch(e){}FXL.push({k:'ring',x:f.x,y:f.y-4,t:0,col:'#c8b8a0',r0:12,life:16});for(let i=0;i<10;i++)part(f.x+(i-5)*8,f.y,(i-5)*.3,-1.2,14,'#a89878',2,.1);
+  for(const t of foes(f)){if(!t.ground||intangible(t)||Math.abs(t.x-f.x)>74||Math.abs(t.y-f.y)>16)continue;applyHit(t,{dmg:3,bkb:3.6,kbg:0,ang:80,fx:['#c8b8a0','#ffffff']},Math.sign(t.x-f.x)||1,f,{force:1});cnt('quakeTrip');}}
+function peel(f){for(const e of ENT)if(e.k==='zpeel'&&e.owner===f)e.alive=false;const e=spawnEnt(f,{k:'zpeel',life:600,r:6,dist:14,dy:0});if(e){say(f,'BANANA PEEL','#ffe060');cnt('peel');}}
+function wake(f){say(f,'WAKE-UP CALL','#fff8c0');FXL.push({k:'ring',x:f.x,y:f.y-24,t:0,col:'#fff8c0',r0:16,life:22});FXL.push({k:'ring',x:f.x,y:f.y-24,t:-6,col:'#ffe060',r0:30,life:22});try{sfx('roar');}catch(e){try{sfx('power');}catch(x){}}cnt('wake');
+  for(const t of foes(f)){if(intangible(t)||Math.hypot(t.x-f.x,t.y-f.y)>125)continue;if(t.st==='shield'||t.st==='shieldstun'){t.shp=(t.shp||0)-16;continue;}
+    if(t.holder||t.st==='held'||t.st==='ledge'||t.st==='climb')continue;t.mv=null;t.st='hit';t.tumble=false;if(t.ground){t.vy=-2;t.ground=null;}t.hitstun=Math.max(t.hitstun||0,22);FXL.push({k:'txt',s:'!',x:t.x,y:t.y-80,t:0,life:30,col:'#ffe060'});cnt('wakeHit');}}
+/* Shield + B in the new forms: Bisu's own ability is replaced by the animal's */
+const QA={chimp:['BANANA PEEL',8],rooster:['WAKE-UP CALL',11]};
+{const sm=startMove;startMove=function(f,key){const r=sm.apply(this,arguments);try{if(r&&key==='qa'&&f&&f.C===C&&QA[f.form]&&f.mv){f.mv._qf=1;f.qaCD=FR+QA[f.form][1]*60;f._zqa=FR+(f.mv.d.s||6);f._zqk=f.form;}}catch(e){E(e);}return r;};}
+/* the vine, drawn from his raised hand to where it hangs */
+if(typeof drawFighter==='function'){const df=drawFighter;drawFighter=function(f){try{if(f&&f._vine&&f.C===C&&typeof X!=='undefined'&&X){const v=f._vine,hx=f.x+f.face*10,hy=f.y-62;wl('#2a5a2a',hx,hy,v.x,v.y,3);wl('#5ab85a',hx,hy,v.x,v.y,1);for(let i=1;i<4;i++){const u=i/4;wpoly('#5ad85a',[hx+(v.x-hx)*u,hy+(v.y-hy)*u,hx+(v.x-hx)*u+4,hy+(v.y-hy)*u-2,hx+(v.x-hx)*u+1,hy+(v.y-hy)*u+3]);}}}catch(e){E(e);}return df.apply(this,arguments);};}
+
+/* ================= CPU: use the forms' tools ================= */
+if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};try{if(!f||f.C!==C||f.ctrl!=='cpu'||f.dead)return I;
+    const o=typeof opp==='function'?opp(f):null;if(!o)return I;const dx=Math.abs(o.x-f.x);
+    if(f.form==='rooster'&&!f.ground&&f.vy>0&&!f.mv&&f.y<STAGE.main.y+40)I.J=1;           /* glide */
+    if(f.form==='rooster'&&!f.ground&&f.y>STAGE.main.y+20&&f.jumps===0&&(f._rj||0)<2&&f.vy>0&&FR%6===0)I.J=1;
+    if(f.form==='chimp'&&!f.mv&&f.ground&&dx>140&&dx<260&&rnd()<.02){I.B=1;I.x=0;I.y=0;}   /* coconut */
+    if(f.form==='rooster'&&!f.mv&&dx>120&&dx<240&&rnd()<.025){I.B=1;I.x=o.x>f.x?1:-1;I.y=0;}
+    if(f.form==='chimp'&&!f.mv&&f.ground&&dx>60&&dx<150&&Math.abs(o.y-f.y)<20&&rnd()<.015){I.B=1;I.x=o.x>f.x?1:-1;I.y=0;}
+  }catch(e){E(e);}return I;};}
+
+/* ================= words ================= */
+try{
+  C.sp=['Himself: Rooster Peck. Chimpanzee: Fruit Toss (a coconut that bounces once). Elephant: Trunk Spray. Rooster: Dawn Crow (stuns up close, pushes further out).',
+    'Himself: Bull Charge. Chimpanzee: Chest-Beat Rush (armoured beat, then a grab he swings overhead). Elephant: Stampede. Rooster: Feather Volley (three feathers).',
+    'Himself: Hawk Flight. Chimpanzee: Vine Swing (catches ledges). Elephant: Trumpet Hop. Rooster: Flutter Up (steer each flap).',
+    'Shift: chimpanzee, elephant, rooster, himself. Each animal has its own jumps, normals, smashes, aerials, specials and throws.'];
+  C.na='Four fighters in one. Himself: scrappy claws and kicks. CHIMPANZEE: long-armed fist slams; knuckle-walks fast, climbs walls, backflips, grabs ledges from further away. ELEPHANT: a wall: huge, armoured, one jump, quakes when he lands. ROOSTER: tiny and light: pecks, spurs and wing buffets, four flapping jumps and a glide.';
+  C.trait='Three complete animal movesets on Down-B. ABILITY ACTION (Shield + B) changes with the animal: chimpanzee BANANA PEEL (a peel that trips whoever runs over it), elephant STAND FIRM (nothing makes it flinch), rooster WAKE-UP CALL (startles every rival near him).';
+  C.weak='The rooster is launched very easily. The elephant is a huge target with one jump. The chimpanzee has no kill move from range.';
+  C.tip='Chimpanzee to pressure and trick, elephant to hold the ledge and finish, rooster to stay in the air and poke.';
+  if(typeof TUNE!=='undefined'&&TUNE.bisu)TUNE.bisu.tip=C.tip;
+  if(typeof GTXT!=='undefined'&&GTXT.bisu){const G=GTXT.bisu;
+    G[0]='Himself: a rooster-fast flurry of pecks. Chimpanzee: lobs a coconut that bounces once. Elephant: hold B for a jet of water that shoves rivals away. Rooster: a crow that stuns anyone right in front of him and pushes rivals further out away.';
+    G[1]='Himself: an armoured bull charge. Chimpanzee: beats his chest (armoured), then charges; a rival he catches is swung over his head. Elephant: a slow, unstoppable stampede. Rooster: three feathers in a spread.';
+    G[2]='Himself: hawk flight in any direction. Chimpanzee: throws a vine and swings up and forward; it catches a ledge. Elephant: a small hop with a trumpet blast that shoves everyone away. Rooster: five steerable flaps upward.';
+    G[3]='Changes his whole body, and with it every move. Chimpanzee: fast on all fours, climbs walls, backflip double jump. Elephant: enormous, one jump, quakes on landing, ignores hits under 6%. Rooster: tiny, launched easily, four jumps and a glide. Then back to himself.';}
+}catch(e){E(e);}
 })();
 
 </script>
