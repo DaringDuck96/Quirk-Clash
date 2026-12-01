@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1700';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1711';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -12367,11 +12367,23 @@ C.looks=SRC.looks.map(L=>L?fit({}):L);
 C.looks[0]=fit({outfit:'blazer',sl:'long',top:'#c8c8cc',top2:'#b8b8bc',sleeve:'#c8c8cc',trim:'#1e6a7a',tieC:'#a8282e',cuff:true,pants:'#2a3a4a',shoe:'#3a2418',cname:'UNIFORM'});
 C.looks[1]=fit({outfit:'tee',sl:'long',top:'#d8ccb0',sleeve:'#d8ccb0',acc:'#5a4a3a',pants:'#1e1e24',shoe:'#3a2a20'});
 C.looks[2]=fit({outfit:'coat',sl:'long',top:'#1c1c22',sleeve:'#1c1c22',acc:'#3a3a44',pants:'#1c1c22',shoe:'#2a2a30',hair:'#1e1a1e',hx:['hoodup','glasses'],hoodC:'#2a2a32'});
-C.looks[3]=fit({outfit:'stealth',sl:'long',top:'#e8e8ee',sleeve:'#4a8ae8',acc:'#2a4a8a',pants:'#1e2a48',shoe:'#e8e8ee',glove:'#1e2a48',hx:['hoodup','fullmask'],hoodC:'#4a8ae8',maskC:'#e8e8ee',ledC:'#4ad8ff'});
-C.looks[4]=fit({outfit:'stealth',sl:'long',top:'#4a4a52',sleeve:'#d8382e',acc:'#1c1c22',pants:'#1c1c22',shoe:'#4a4a52',glove:'#1c1c22',hx:['hoodup','fullmask'],hoodC:'#d8382e',maskC:'#1c1c22',ledC:'#ff7a5a'});
-C.looks[5]=fit({outfit:'stealth',sl:'long',top:'#5a6a4a',sleeve:'#3a8a5a',acc:'#1c1c22',pants:'#2a3022',shoe:'#5a5a4a',glove:'#2a3022',hx:['hoodup','fullmask'],hoodC:'#3a8a5a',maskC:'#2a3022',ledC:'#aaff6a'});
-C.looks[6]=fit({outfit:'stealth',sl:'long',top:'#6a6a72',sleeve:YEL,acc:'#2a2a30',acc2:YEL,pants:'#1c1c22',pantStripe:1,shoe:'#5a5a62',boots:1,glove:'#3a3a42',hx:['hoodup','fullmask'],hoodC:YEL,maskC:'#2a2a30',ledC:'#fff27a',ex:['pack'],cname:'HERO'});
+C.looks[3]=fit({outfit:'stealth',sl:'long',top:'#e8e8ee',sleeve:'#4a8ae8',acc:'#2a4a8a',pants:'#1e2a48',shoe:'#e8e8ee',glove:'#1e2a48',hx:['hoodup','tkmask'],hoodC:'#4a8ae8',maskC:'#e8e8ee',ledC:'#4ad8ff'});
+C.looks[4]=fit({outfit:'stealth',sl:'long',top:'#4a4a52',sleeve:'#d8382e',acc:'#1c1c22',pants:'#1c1c22',shoe:'#4a4a52',glove:'#1c1c22',hx:['hoodup','tkmask'],hoodC:'#d8382e',maskC:'#1c1c22',ledC:'#ff7a5a'});
+C.looks[5]=fit({outfit:'stealth',sl:'long',top:'#5a6a4a',sleeve:'#3a8a5a',acc:'#1c1c22',pants:'#2a3022',shoe:'#5a5a4a',glove:'#2a3022',hx:['hoodup','tkmask'],hoodC:'#3a8a5a',maskC:'#2a3022',ledC:'#aaff6a'});
+C.looks[6]=fit({outfit:'stealth',sl:'long',top:'#6a6a72',sleeve:YEL,acc:'#2a2a30',acc2:YEL,pants:'#1c1c22',pantStripe:1,shoe:'#5a5a62',boots:1,glove:'#3a3a42',hx:['hoodup','tkmask'],hoodC:YEL,maskC:'#2a2a30',ledC:'#fff27a',ex:['pack'],cname:'HERO'});
 C.looks=C.looks.slice(0,7);C.look=C.looks[6];
+/* his own mask: a gas mask with one glowing visor slit and a respirator */
+{const dh=drawHead;drawHead=function(L,J,S){const r=dh.apply(this,arguments);
+  try{if(L&&L.hx&&L.hx.includes('tkmask')){const H=J.Hd,h=L.h||1,K=ramp(L.maskC||'#2a2a30'),G=ramp('#4a4a54'),V=ramp(L.ledC||'#fff27a'),A=ramp(L.hoodC||YEL),t=S.t||0;
+    polyH(H,h,[-6.6,6,-7.6,-2,-5.4,-8.6,0,-10.4,5,-9.6,7.6,-6.4,8.4,-1.4,8,4,5.4,7.2,-2,7.4],K,{cx:H.x-1,cy:H.y-3,r:9*h});
+    polyH(H,h,[.4,-4.4,8.8,-3.8,8.6,-.6,.6,-1.2],ramp('#16161c'),'g',0);
+    polyH(H,h,[1.2,-3.6,8.2,-3.1,8,-1.4,1.4,-1.8],V,'g',0);lineH(H,h,1.6,-3.2,7.6,-2.8,V[5]);
+    if((t>>3)%6===0)lineH(H,h,2+((t>>1)%6),-2.8,3+((t>>1)%6),-2.6,ramp('#ffffff')[5]);
+    polyH(H,h,[3.4,1,9.4,.8,10.4,4.6,8.6,7.6,4,7.2],G,'g');
+    ell(H.x+9.6*h,H.y+4.4*h,2.4*h,2.4*h,0,K);ell(H.x+9.6*h,H.y+4.4*h,1.3*h,1.3*h,0,A,0);
+    lineH(H,h,4.6,3.4,7.6,3.2,K[1]);lineH(H,h,4.8,5,7.6,5,K[1]);
+    lineH(H,h,-5.4,-1,-1.4,-1.4,A[3]);}}catch(e){E(e);}
+  return r;};}
 /* ---------- status: DAZZLED ---------- */
 const DZ=170,TOP=10;
 const top=f=>(f._rank||100)<=TOP;
@@ -12500,6 +12512,209 @@ try{if(typeof FSD!=='undefined'&&FSD.raion)FSD.takayoshi=Object.assign(clone(FSD
 try{if(typeof FSCALL!=='undefined')FSCALL.takayoshi='EYES ON ME!';}catch(e){}
 try{if(typeof RANGE!=='undefined')RANGE.takayoshi=[3,.96];}catch(e){}
 try{if(typeof TUNE!=='undefined')TUNE.takayoshi={role:C.role,tip:C.tip,sp:1,pw:.98,kb:1};}catch(e){}
+}catch(e){E(e);}
+})();
+
+/* aichan.js — AI "AI-CHAN" TANAKA. Ability: Man-Eater (Transformation).
+   She picks a monstrous MUTATION from a menu (hold Down-B, tilt toward one, let go), Shulk-style, and it changes her body:
+     JAWS (up)      her face splits into a huge maw. Neutral-B becomes MAN-EATER, a lunging chomp that heals her. Her hits do more damage.
+     TALONS (right) long claws. Every normal reaches much further, she runs faster, and Side-B becomes RAKE, a slashing dash.
+     TENDRILS (left) tentacles from her back. Three mid-air jumps, longer aerials, and Up-B becomes LASH, a recovery she can act out of.
+     CARAPACE (down) bone plating and horns. Much harder to launch, armoured smash attacks, Neutral-B becomes SPINE BURST. Slower.
+   HUMANITY drains while she is mutated, and the mutation gets stronger the longer she stays in it (FERAL 1 to 3).
+   When it runs dry she snaps back to human and is left reeling. It refills while she is human.
+   Tap Down-B to drop the mutation (or to take the last one again).
+   Heroic Finale MAN-EATER: every mutation at once. */
+(function(){
+if(typeof CH==='undefined'||typeof M!=='function'||typeof hit!=='function'||CH.find(c=>c.id==='aichan'))return;
+const AI={err:null,use:{}};window.AICHAN=AI;const E=e=>{AI.err=AI.err||String(e&&e.stack||e).slice(0,400);};const use=k=>{AI.use[k]=(AI.use[k]||0)+1;};
+try{
+const SRC=CH.find(c=>c.id==='hikari');if(!SRC)return;
+const clone=v=>{if(Array.isArray(v))return v.map(clone);if(v&&typeof v==='object'){const o={};for(const k in v){if(k==='R'||k==='_r')continue;o[k]=clone(v[k]);}return o;}return v;};
+const C=clone(SRC),PINK='#ff3aa8',fx=['#ff3aa8','#7affa0'],cl=(v,a,b)=>v<a?a:v>b?b:v;
+const foes=f=>F.filter(o=>o!==f&&!o.dead&&!o.gone&&o.st!=='respawn'&&!(f.team!==undefined&&f.team!==null&&o.team===f.team&&typeof SEL!=='undefined'&&SEL.teams));
+const say=(f,s,col,life)=>FXL.push({k:'txt',s,x:f.x,y:f.y-96,t:0,life:life||36,col:col||'#ffffff'});
+const MUT={jaws:{n:'JAWS',col:'#ff3a6a',dir:[0,-1]},talons:{n:'TALONS',col:'#b05aff',dir:[1,0]},tendrils:{n:'TENDRILS',col:'#4aff7a',dir:[-1,0]},carapace:{n:'CARAPACE',col:'#ffd8a0',dir:[0,1]},all:{n:'MAN-EATER',col:'#ff3aa8'}};
+Object.assign(C,{id:'aichan',n:'AI TANAKA',sn:'AI-CHAN',card:'AI-CHAN',q:'Man-Eater',ty:'Transformation',col:PINK,
+ d:'Raised to be a perfect, poised heiress until her quirk came in. She chose UA over being locked up "with the other monsters." Loves art and monster movies.',
+ na:'Normals: scrappy kicks and swipes. Each mutation reshapes them: claws reach further, tendrils lash further, plating shrugs hits off.',
+ role:'Shapeshifter',tip:'Pick the mutation for the moment, ride it while it grows stronger, and drop it before your humanity runs out.',weak:'Plain and fragile as a human, and if she lets her humanity run dry she is left wide open.',
+ trait:'MUTATIONS (hold Down-B, pick one): JAWS, TALONS, TENDRILS, CARAPACE. Each changes how she looks and plays. HUMANITY drains while mutated; the longer she stays monstrous, the stronger she gets. Shield + B: DEEP BREATH (restores humanity).',
+ rng:2,pwr:1,atkM:1.08,kbM:1.06,defKb:1,hurt:[16,58],grabR:28,shMax:52,wjMax:1,landM:1,style:'trick',pas:null,impact:null,sig:null,sigT:null,heroLook:1,_nocd:false,disjoint:0,
+ tauntT:'AREN\'T I PRETTY?',taunt2T:'SAY AHH.',taunt3T:'MONSTER MOVIE NIGHT.',persona:'wild'});
+delete C.hmv;delete C.fmv;delete C.heroNote;delete C.heroDisjoint;delete C.gim;
+C.qa=['DEEP BREATH','heal',{amt:2},14,'Steadies herself: restores a large part of her humanity and heals 2%.'];
+C.st=Object.assign({},SRC.st,{w:1,walk:2.1,run:4.5,air:3.5,jump:-9.8,sj:-6,dj:-9.2,g:.45,fall:5.8,ff:9,aj:1,acc:.3,trac:.7,dash:.72,jsq:3,aacc:.3});
+C.kit={st:'brawler',fx,el:'impact',pow:1,reach:1};
+C.sp=['Hungry Bite / Man-Eater (Jaws) / Spine Burst (Carapace)','Pounce / Rake (Talons)','Spring / Lash (Tendrils)','Mutation menu (hold, pick one; tap to drop it)'];
+/* ---------- looks ---------- */
+const S0=SRC.looks[0];
+const BODY={skin:'#f6dcd2',eye:'#ff3a6a',hairS:'long',hair:'#e83aa0',streak:'#5ae8ff',stance:'cast',smile:1};
+const fit=o=>{const N=clone(S0);Object.assign(N,BODY,{ex:[],hx:[],cname:undefined,stripe:undefined,pantStripe:undefined,boots:undefined,glove:undefined,acc2:undefined,wpn:undefined},o);delete N.req;delete N.alt;delete N.hide;delete N.heroKit;return N;};
+C.looks=SRC.looks.slice(0,7).map(L=>L?fit({}):L);
+C.looks[0]=fit({outfit:'blazer',sl:'long',top:'#b8bcc8',top2:'#a8acb8',sleeve:'#b8bcc8',trim:'#2f6a62',tieC:'#c8283a',cuff:true,skirt:'#3a4a6a',socks:'#1c1c22',pants:undefined,shoe:'#2a1a18',cname:'UNIFORM'});
+C.looks[1]=fit({outfit:'leather',sl:'long',top:'#1c1a22',sleeve:'#1c1a22',acc:'#7affa0',pants:'#2a2a3a',shoe:'#7affa0',hair:'#7affa0',streak:'#ff3aa8',eye:'#7affa0',hx:['cap'],capC:'#7affa0'});
+C.looks[2]=fit({outfit:'jacketS',sl:'long',top:'#6a2ac8',sleeve:'#6a2ac8',acc:'#ffd040',pants:'#1c1a22',shoe:'#ffd040',hair:'#b07aff',streak:'#ffd040',eye:'#ffd040'});
+C.looks[3]=fit({outfit:'coat',sl:'long',top:'#f4f0f4',sleeve:'#f4f0f4',acc:'#ff3a4a',pants:'#1c1a22',shoe:'#ff3a4a',hair:'#f4f0f4',streak:'#ff3a4a',eye:'#ff3a4a'});
+C.looks[4]=fit({outfit:'trackz',sl:'long',top:'#20c8e8',sleeve:'#20c8e8',acc:'#ff3aa8',acc2:'#ff3aa8',pants:'#20c8e8',pantStripe:1,shoe:'#ff3aa8',hair:'#20c8e8',streak:'#ff3aa8',eye:'#ff3aa8',hx:['cap'],capC:'#ff3aa8'});
+C.looks[5]=fit({outfit:'leather',sl:'long',top:'#e8d040',sleeve:'#e8d040',acc:'#1c1a22',pants:'#1c1a22',shoe:'#e8d040',hair:'#1c1a22',streak:'#e8d040',eye:'#e8d040'});
+C.looks[6]=fit({outfit:'leather',sl:'long',top:'#16141c',sleeve:'#16141c',acc:PINK,acc2:'#5ae8ff',stripe:1,pants:'#2a2a3a',shoe:PINK,glove:'#16141c',hx:['cap'],capC:PINK,cname:'HERO'});
+C.look=C.looks[6];
+/* ---------- humanity and feral level ---------- */
+const DRAIN=100/(60*24),REGEN=100/(60*6.5),NEED=25;
+const fer=f=>f.form==='all'?3:1+((f._mutT||0)>=360?1:0)+((f._mutT||0)>=720?1:0);
+const mut=f=>f&&f.C===C?f.form:null;
+const has=(f,k)=>{const m=mut(f);return m===k||m==='all';};
+function setMut(f,to,quiet){const was=f.form;f.form=to||null;f.formL=null;f._mutT=0;f.S=null;if(to&&to!=='all')f._lastMut=to;
+  if(!quiet){const col=to?MUT[to].col:'#ffffff';burst(f.x,f.y-32,to?20:10,[col,'#ffffff'],2.4,18);FXL.push({k:'ring',x:f.x,y:f.y-32,t:0,col,r0:12,life:16});
+    say(f,to?MUT[to].n+'!':'HUMAN',col,40);try{sfx(to?'power':'swing');}catch(e){}}
+  if((to==='tendrils'||to==='all')&&!f.ground)f.jumps=Math.max(f.jumps||0,2);else if(!to||to==='jaws'||to==='talons'||to==='carapace')f.jumps=Math.min(f.jumps||0,C.st.aj);
+  use('mut_'+(to||'human'));}
+AI.setMut=setMut;
+/* ---------- moves ---------- */
+const N={
+ jab1:M('jab1',3,2,8,hit([[20,-40,9],[10,-40,7]],2.5,2,.01,70),{lim:'none',fx}),
+ jab2:M('jab2',3,3,16,hit([[24,-38,10],[12,-38,8]],4.5,4,.05,40),{lim:'none',fx}),
+ ftilt:M('kickF',7,3,18,hit([[28,-30,11],[14,-30,8]],9,4.3,.07,38),{lim:'none',fx}),
+ utilt:M('slashUp',5,5,18,hit([[8,-68,13],[14,-50,9]],8,4.2,.07,90),{lim:'none',fx}),
+ dtilt:M('slashLow',5,3,13,hit([[26,-6,10]],6,3.2,.04,25),{lim:'none',fx}),
+ dash:M('lunge',6,5,20,hit([[22,-32,12]],9,4.6,.07,45),{lim:'none',fx,imp:[[3,5,0]]}),
+ fsmash:M('slashF',15,4,32,hit([[32,-38,14],[16,-38,11]],16,4.5,.1,38),{charge:1,lim:'none',fx,face:'atk',imp:[[13,3.6,0]]}),
+ usmash:M('slashUp',10,5,30,hit([[6,-76,14],[10,-56,11]],14,4.6,.098,88),{charge:1,lim:'none',fx,face:'atk'}),
+ dsmash:M('sweep',8,4,28,[hit([[26,-6,12]],13,4.5,.092,30),hit([[-26,-6,12]],13,4.5,.092,150)],{charge:1,lim:'none',fx,face:'atk'}),
+ nair:M('spin',4,6,14,hit([[0,-34,20]],8,3.8,.065,50),{lim:'none',fx,ll:7}),
+ fair:M('slashF',6,4,16,hit([[26,-34,12]],10,4.4,.078,42),{lim:'none',fx,ll:8}),
+ bair:M('bairK',7,3,18,hit([[-26,-30,12],[-12,-30,9]],12,4.6,.084,140),{lim:'none',fx,ll:9}),
+ uair:M('slashUp',5,4,14,hit([[4,-72,13]],9,4,.074,86),{lim:'none',fx,ll:7}),
+ dair:M('dairK',9,3,20,hit([[2,-2,12]],11,3.8,.074,275),{lim:'none',fx,ll:13})};
+for(const k in N)C.mv[k]=N[k];if(C.mv.jab3)delete C.mv.jab3;
+for(const k in C.mv){const d=C.mv[k];if(d&&d.fx)d.fx=fx;if(d){delete d.nx;delete d._nx;if(N[k]){d.qn=undefined;d.nm=undefined;}}}
+for(const k of['fthrow','bthrow','uthrow','dthrow'])if(C.mv[k])C.mv[k]=Object.assign({},C.mv[k],{fx});
+/* human specials */
+C.mv.nB=M('eat',7,3,18,hit([[22,-42,11]],6,3.4,.05,45),{lim:'none',fx,face:'atk',nm:'HUNGRY BITE'});
+C.mv.sB=M('lunge',8,8,22,hit([[22,-32,13]],8,4.4,.065,40),{beh:'dash',bp:{spd:5.2,f0:7,f1:16,air:'float'},lim:'none',fx,face:'atk',nm:'POUNCE'});
+C.mv.uB=M('castUp',6,6,18,hit([[0,-40,18]],7,4.6,.06,85),{beh:'leapUp',bp:{vy:-10.6,vx:1.6},helpless:1,lim:'none',fx,nm:'SPRING'});
+/* Down-B: the mutation menu */
+BEH.aimenu={tick(f,m,I){const d=m.d,v=m.v;I=I||{};if(m.t<d.s-1||v.done)return;
+  if(!f.ground)f.vy=Math.min(f.vy,1.4);f.vx*=.8;
+  v.h=(v.h||0)+1;const held=I.B&&v.h<100&&!(f.ctrl==='cpu');
+  if(v.h>9)v.open=1;
+  if(v.open){const x=I.x||0,y=I.y||0;if(Math.hypot(x,y)>.5){v.sel=Math.abs(x)>Math.abs(y)?(x*f.face>0?'talons':'tendrils'):(y<0?'jaws':'carapace');}}
+  if(held){m.t=d.s-1;return;}
+  v.done=1;m.t=d.s;
+  if(f.buff&&f.buff.k==='maneater'&&f.buff.until>FR)return;
+  if(!v.open){if(f.form){setMut(f,null);}else if((f._hum||100)>=NEED)setMut(f,f._lastMut||'jaws');else{say(f,'NOT YET','#9a9aa8',24);use('tooSoon');}return;}
+  if(!v.sel)return;
+  if(v.sel===f.form)return;
+  if(!f.form&&(f._hum||100)<NEED){say(f,'NOT YET','#9a9aa8',24);use('tooSoon');return;}
+  setMut(f,v.sel);}};
+C.mv.dB=M('roar',4,2,14,null,{beh:'aimenu',lim:'none',fx,nm:'MUTATE'});
+/* ---------- mutation movesets ---------- */
+const reach=(d,mx,mr,dm)=>{d=clone(d);const fixH=h=>{h.b=h.b.map(b=>[b[0]*mx,b[1]<-50?b[1]-(mx-1)*8:b[1],b[2]*mr]);if(dm)h.dmg=Math.round((h.dmg+dm)*10)/10;};(d.hits||[]).forEach(fixH);if(d.finisher)fixH(d.finisher);return d;};
+const NORMS=['jab1','jab2','ftilt','utilt','dtilt','dash','fsmash','usmash','dsmash'],AIRS=['nair','fair','bair','uair','dair'];
+const FMV={jaws:{},talons:{},tendrils:{},carapace:{},all:{}};
+/* JAWS */
+FMV.jaws.nB=M('eat',10,4,26,hit([[28,-40,16],[14,-40,12]],12,4.8,.08,40),{lim:'none',fx:['#ff3a6a','#ffffff'],face:'atk',imp:[[8,4.6,0]],nm:'MAN-EATER'});
+/* TALONS */
+for(const k of NORMS)FMV.talons[k]=reach(C.mv[k],1.38,1.15,1);for(const k of AIRS)FMV.talons[k]=reach(C.mv[k],1.25,1.1,0);
+FMV.talons.sB=M('slashF',8,14,20,hit([[26,-36,15]],2.4,1.2,0,40,{ri:4}),{beh:'dash',bp:{spd:6.2,f0:8,f1:22,air:'float'},lim:'none',fx:['#b05aff','#ffffff'],face:'atk',finisher:hit([[30,-36,16]],6,5,.07,40),nm:'RAKE'});
+/* TENDRILS */
+for(const k of AIRS)FMV.tendrils[k]=reach(C.mv[k],1.4,1.2,0);FMV.tendrils.dair=reach(C.mv.dair,1,1.35,0);
+FMV.tendrils.uB=M('castUp',6,10,16,hit([[0,-58,16],[0,-30,14]],8,4.8,.07,85),{beh:'leapUp',bp:{vy:-11.4,vx:2.6},lim:'none',fx:['#4aff7a','#ffffff'],nm:'LASH'});
+/* CARAPACE */
+for(const k of['fsmash','usmash','dsmash']){FMV.carapace[k]=reach(C.mv[k],1,1.05,1);FMV.carapace[k].bp={armor:1,f0:1,f1:FMV.carapace[k].s};}
+FMV.carapace.nB=M('roar',12,3,26,[hit([[28,-30,16]],10,5,.08,40),hit([[-28,-30,16]],10,5,.08,140),hit([[0,-64,16]],10,5,.08,88)],{lim:'none',fx:['#ffd8a0','#ff3a3a'],face:'atk',nm:'SPINE BURST'});
+/* ALL OF THEM */
+Object.assign(FMV.all,FMV.talons,FMV.tendrils,{nB:FMV.jaws.nB});for(const k of['fsmash','usmash','dsmash'])FMV.all[k]=Object.assign(clone(FMV.talons[k]),{bp:{armor:1,f0:1,f1:FMV.talons[k].s}});
+C.fmv=FMV;
+const STF={talons:Object.assign({},C.st,{run:C.st.run*1.16,dash:C.st.dash*1.1}),tendrils:Object.assign({},C.st,{aj:3,air:C.st.air*1.1,dj:C.st.dj*.88}),carapace:Object.assign({},C.st,{run:C.st.run*.86,walk:C.st.walk*.86}),all:Object.assign({},C.st,{aj:3,run:C.st.run*1.1})};
+/* ---------- per-frame: humanity, feral, the finale ---------- */
+{const up=update;update=function(f,I){
+  if(!f||f.C!==C)return up.apply(this,arguments);
+  let r;try{if(f._hum===undefined)f._hum=100;
+    const fs=f.buff&&f.buff.k==='maneater'&&f.buff.until>FR;
+    if(fs&&f.form!=='all'){f._preFs=f.form;setMut(f,'all');}
+    else if(!fs&&f.form==='all'){setMut(f,null);f._hum=Math.max(f._hum,50);}
+    if(f.form&&!fs&&!f.dead){f._mutT=(f._mutT||0)+1;f._hum-=DRAIN*(1+(fer(f)-1)*.15);if(f._mutT===360||f._mutT===720){say(f,'FERAL '+fer(f),MUT[f.form].col,30);use('feral'+fer(f));}
+      if(f._hum<=0){f._hum=0;setMut(f,null,1);say(f,'SNAP!','#ffffff',50);burst(f.x,f.y-30,16,['#ff3aa8','#ffffff'],2,20);f.mv=null;f.st='dizzy';f.dz=70;f.hitstun=0;use('snap');}}
+    else if(!f.form&&!f.dead)f._hum=Math.min(100,f._hum+REGEN*(f.ground?1:.6));
+    if(f.mv&&f.mv.k==='qa'&&f.mv.t===1){f._hum=Math.min(100,f._hum+45);use('breath');}
+  }catch(e){E(e);}
+  const st0=C.st;if(f.form&&STF[f.form])C.st=STF[f.form];
+  try{r=up.apply(this,arguments);}finally{C.st=st0;}
+  return r;};}
+if(typeof dmgMod==='function'){const dm=dmgMod;dmgMod=function(a,t,h,o){let r=dm.apply(this,arguments);try{if(a&&a.C===C&&a.form){r*=1+.05*fer(a);if(has(a,'jaws'))r*=1.08;}}catch(e){}return r;};}
+if(typeof kbMod==='function'){const km=kbMod;kbMod=function(a,t,h,o){let r=km.apply(this,arguments);try{if(t&&t.C===C&&has(t,'carapace'))r*=t.form==='all'?.78:[1,.86,.8,.74][fer(t)];}catch(e){}return r;};}
+{const ah=applyHit;applyHit=function(t,h,dirX,a,o){const d0=t?t.dmg:0;const r=ah.apply(this,arguments);
+  try{if(a&&a.C===C&&t!==a&&a.mv&&a.mv.k==='nB'&&r!=='miss'&&!(o&&o.proj)&&!a.mv.v.ate&&t.dmg>d0){a.mv.v.ate=1;const big=has(a,'jaws');const heal=big?4+fer(a)*1.5:1;a.dmg=Math.max(0,a.dmg-heal);if(big){say(a,'+'+Math.round(heal)+'%','#7affa0',28);use('eat');}}}catch(e){E(e);}
+  return r;};}
+{const rs=respawn;respawn=function(f){const r=rs.apply(this,arguments);try{if(f&&f.C===C){f.form=null;f._mutT=0;f._hum=100;f.S=null;}}catch(e){}return r;};}
+/* ---------- drawing the mutations ---------- */
+{const ss=spriteState;spriteState=function(f){const S=ss.apply(this,arguments);try{if(f&&f.C===C&&f.form){S.aimut=f.form;S.aifer=fer(f);}}catch(e){}return S;};}
+const R={tooth:ramp('#fff4ec'),maw:ramp('#4a0a20'),tongue:ramp('#ff5a8a'),claw:ramp('#3a1a4a'),clawT:ramp('#d8b0ff'),ten:ramp('#2aa85a'),tenL:ramp('#7affa0'),bone:ramp('#ece0c8'),boneD:ramp('#b8a888'),red:ramp('#ff3a3a'),eye:ramp('#ff3a8a'),eyeG:ramp('#7affa0')};
+function drawTendrils(J,S,n){const b={x:J.SB.x-1,y:J.SB.y+2},t=S.t||0;
+  for(let i=0;i<n;i++){let x=b.x,y=b.y,a=Math.PI+(-0.9+i*0.6)+Math.sin(t*.09+i)*.15;const segs=8+(S.aifer||1);
+    for(let s=0;s<segs;s++){a+=Math.sin(t*.16+i*1.7+s*.7)*.22;const nx=x+Math.cos(a)*4.2,ny=y+Math.sin(a)*4.2,w0=2.6-s*.24,w1=Math.max(.5,w0-.24);
+      capsule(x,y,Math.max(.6,w0),nx,ny,w1,s%2?R.ten:R.tenL);x=nx;y=ny;}
+    sp(x,y,R.tongue[4]);}}
+function drawClaws(E2,W,n){const dx=W.x-E2.x,dy=W.y-E2.y,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,px=-uy,py=ux;
+  for(let i=-1;i<=1;i++){const bx=W.x+px*i*1.5,by=W.y+py*i*1.5,mx=bx+ux*(6+n)+px*i*1.6,my=by+uy*(6+n)+py*i*1.6,tx=mx+ux*(4+n)+py*2.2,ty=my+uy*(4+n)-px*2.2;
+    capsule(bx,by,1.3,mx,my,.9,R.claw);capsule(mx,my,.9,tx,ty,.4,R.claw);sp(tx,ty,R.clawT[5]);}}
+function drawJaws(H,n){const x=H.x,y=H.y,k=1+(n-1)*.12;
+  poly([x+1,y+1,x+13*k,y-1,x+14*k,y+3,x+12*k,y+10*k,x+3,y+8*k,x-1,y+5],R.maw,'g');
+  ell(x+7*k,y+6*k,3*k,1.6,0,R.tongue);
+  for(let i=0;i<5;i++){const tx=x+2+i*2.4*k;poly([tx,y+.6,tx+1.6,y+.4,tx+.8,y+3.4],R.tooth,'g',0);poly([tx+.4,y+8*k-.2,tx+2,y+8.4*k-.4,tx+1.2,y+5.4*k],R.tooth,'g',0);}
+  sp(x+3,y-3,R.eye[5]);sp(x+4,y-3,R.eye[5]);sp(x+3,y-2,R.eye[4]);}
+function drawCarapace(J,n){const H=J.Hd;
+  for(const P of[J.SB,J.SF]){ell(P.x,P.y-1,4.6,3.4,-.3,R.bone);ell(P.x-1,P.y-2,2.4,1.4,-.3,R.boneD,0);}
+  const sp2=[[J.C.x-3,J.C.y-2],[J.Ch?J.Ch.x-4:J.C.x-4,(J.Ch?J.Ch.y:J.C.y)+3],[J.Ab.x-4,J.Ab.y+1],[J.P.x-4,J.P.y-1]];
+  sp2.forEach(([x,y],i)=>poly([x,y-2,x-6-n,y-3-n*.6,x,y+2.4],i%2?R.boneD:R.bone,'g'));
+  poly([H.x-3,H.y-6,H.x-8,H.y-14-n,H.x-4,H.y-9,H.x-1,H.y-7],R.bone,'g');poly([H.x+1,H.y-7,H.x+2,H.y-15-n,H.x+4,H.y-9,H.x+4,H.y-6],R.bone,'g');
+  sp(H.x+4,H.y-2,R.red[5]);}
+if(typeof drawHumanBody==='function'){const dhb=drawHumanBody;drawHumanBody=function(L,J,S,p){const m=S&&S.aimut;
+  if(m&&(m==='tendrils'||m==='all'))try{drawTendrils(J,S,m==='all'?4:3);}catch(e){E(e);}
+  const r=dhb.apply(this,arguments);
+  if(m)try{const n=S.aifer||1;
+    if(m==='talons'||m==='all'){drawClaws(J.EF,J.WF,n);drawClaws(J.EB,J.WB,n);}
+    if(m==='carapace'||m==='all')drawCarapace(J,n);
+    if(m==='jaws'||m==='all')drawJaws(J.Hd,n);
+    else{sp(J.Hd.x+4,J.Hd.y-2,(m==='tendrils'?R.eyeG:R.eye)[5]);}}catch(e){E(e);}
+  return r;};}
+/* the menu, in the world */
+if(typeof drawFighter==='function'){const df=drawFighter;drawFighter=function(f){const r=df.apply(this,arguments);
+  try{if(f&&f.C===C&&f.mv&&f.mv.k==='dB'&&f.mv.v&&f.mv.v.open&&!f.mv.v.done&&typeof X!=='undefined'&&X){const v=f.mv.v,cx=f.x,cy=f.y-40,RR=40;
+      X.save();X.globalAlpha=.85;wring(cx,cy,RR,'#ffffff',1);X.restore();
+      for(const k of['jaws','talons','tendrils','carapace']){const D=MUT[k].dir,x=cx+D[0]*f.face*RR,y=cy+D[1]*RR,sel=v.sel===k,cur=f.form===k;
+        wdisc(x,y,sel?13:10,sel?MUT[k].col:'#16141c');wring(x,y,sel?13:10,MUT[k].col,sel?3:2);
+        X.save();X.font=(sel?'bold 9px':'8px')+' monospace';X.textAlign='center';X.fillStyle=sel?'#16141c':MUT[k].col;X.fillText(MUT[k].n.slice(0,sel?8:4),x,y+3);X.restore();
+        if(cur)wring(x,y,16,'#ffffff',1);}}
+    if(f&&f.C===C&&f.form&&!f.dead&&FR%5===0&&typeof part==='function')part(f.x+(rnd()-.5)*20,f.y-20-rnd()*36,(rnd()-.5)*.6,-.5,14,MUT[f.form].col,1.6,0);
+  }catch(e){E(e);}return r;};}
+/* ---------- HUD ---------- */
+if(typeof hudMeterOf==='function'){const hm=hudMeterOf;hudMeterOf=function(f){try{if(f&&f.C===C){const h=f._hum===undefined?100:f._hum;
+    if(f.form==='all')return{l:'MAN-EATER',t:'bar',v:1,col:PINK,full:'#ffffff',lc:PINK};
+    if(f.form)return{l:MUT[f.form].n+' '+'●'.repeat(fer(f))+'○'.repeat(3-fer(f)),t:'bar',v:h/100,col:MUT[f.form].col,full:'#ffffff',lc:h<25?'#ff3a3a':MUT[f.form].col,marks:[NEED/100]};
+    return{l:'HUMANITY',t:'bar',v:h/100,col:'#e8e0f0',full:'#ffffff',marks:[NEED/100]};}}catch(e){}return hm.apply(this,arguments);};}
+/* ---------- CPU ---------- */
+C._aik={nB:'close',sB:'mid'};
+if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};try{if(!f||f.C!==C||f.ctrl!=='cpu'||f.dead)return I;
+    if(f.mv&&f.mv.k==='dB')return I;
+    const o=typeof opp==='function'?opp(f):null,g=STAGE.main,off=f.x<g.x||f.x>g.x+g.w;
+    if(!f.mv&&!(f.buff&&f.buff.k==='maneater')){
+      if(f.form&&f._hum<16&&f.ground&&rnd()<.2){setMut(f,null);use('cpuDrop');return I;}
+      if(!f.form&&f._hum>70&&o&&rnd()<.03){const dx=Math.abs(o.x-f.x);const pick=off?'tendrils':o.dmg>90?'carapace':dx<60?'jaws':dx<160?(rnd()<.5?'talons':'carapace'):(rnd()<.5?'talons':'tendrils');setMut(f,pick);return I;}
+      if(off&&f.form&&f.form!=='tendrils'&&f._hum>30&&rnd()<.05){setMut(f,'tendrils');}}
+    if(I.B&&(I.y||0)>.5&&!f.mv){I.B=0;I.bP=0;}
+    if(!f.mv&&o&&has(f,'jaws')&&Math.abs(o.x-f.x)<56&&Math.abs(o.y-f.y)<40&&rnd()<.08){f.face=Math.sign(o.x-f.x)||f.face;Object.assign(I,{B:1,bP:1,x:0,y:0,A:0});}
+  }catch(e){E(e);}return I;};}
+/* ---------- register ---------- */
+CH.push(C);
+setTimeout(()=>{try{if(C.looks[6])C.looks[6].cname='HERO';}catch(e){E(e);}},0);
+if(typeof GTXT!=='undefined')GTXT.aichan=['Human: a quick bite that heals a little. JAWS: MAN-EATER, a lunging chomp that heals her more the more feral she is. CARAPACE: SPINE BURST, spikes out on both sides and above.','Human: a short pounce. TALONS: RAKE, a dash of slashes that ends in a launch.','Human: a springing leap. TENDRILS: LASH, a tentacle-pulled rise that she can still act out of.','The mutation menu. Hold Down-B and tilt toward one, then let go: up JAWS, forward TALONS, back TENDRILS, down CARAPACE. Tap Down-B to drop the mutation, or to take the last one again. HUMANITY drains while she is mutated, and she gets stronger the longer she stays monstrous (FERAL 1, 2, 3). If it runs dry she snaps back and is left reeling. It refills while she is human.','Man-Eater: every mutation at once for nine seconds. Jaws, claws, tendrils and plating, and no humanity lost.'];
+try{if(typeof FSD!=='undefined')FSD.aichan={name:'MAN-EATER',call:'ALL OF ME!',vis:'gen',type:'zone',r:1,tick:0,ri:99,fin:[0,0,0,0],T:'trans',buff:'maneater',ib:{amp:10,speed:9},col:[PINK,'#7affa0'],dur:540,sec:9,d:'Every mutation at once for nine seconds: jaws, claws, tendrils and plating, and no humanity lost.'};}catch(e){}
+try{if(typeof FSCALL!=='undefined')FSCALL.aichan='ALL OF ME!';}catch(e){}
+try{if(typeof RANGE!=='undefined')RANGE.aichan=[2,1];}catch(e){}
+try{if(typeof TUNE!=='undefined')TUNE.aichan={role:C.role,tip:C.tip,sp:1,pw:1,kb:1};}catch(e){}
 }catch(e){E(e);}
 })();
 
