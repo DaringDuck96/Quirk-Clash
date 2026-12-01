@@ -128,3 +128,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Unlock pacing tuned from simulated play: about 30 fighters unlock through normal play over ~45 matches, the other 10 come from trying for them; fixed self-KO and early-KO detection
 - Pause camera Save Picture works inside the Claude artifact viewer (downloads permission); plain download kept on the site
 - Ultimate-style menus: close-up portrait grid with outlined one-line name plates (all fighters on one screen on desktop), ??? silhouettes for locked fighters, outlined panel names, title and stage labels that always fit, hover pops and a light sweep
+- Projectiles: colour trails, glow, muzzle flash and an end burst on every projectile

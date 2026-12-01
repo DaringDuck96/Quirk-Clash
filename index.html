@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1854';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1858';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -21509,6 +21509,36 @@ setInterval(()=>{try{for(const id of['title','select','stagesel']){const el=docu
   const k=innerWidth+'x'+innerHeight;if(vis&&el.dataset.uifit!==k){el.dataset.uifit=k;UI.refresh();}else if(!vis&&el.dataset.uifit)delete el.dataset.uifit;}}catch(e){E(e);}},350);
 (function wait(n){if(document.querySelector('#roster .card[data-ci]')&&typeof CARDS!=='undefined'&&CARDS.length){UI.refresh();setTimeout(UI.refresh,800);setTimeout(UI.refresh,2500);return;}if(n<200)setTimeout(()=>wait(n+1),100);})(0);
 try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(soon,50));}catch(e){}
+})();
+
+/* projfx.js — every projectile gets: a motion trail in its own colour, a soft pulsing glow, a muzzle flash where it leaves,
+   and a burst where it ends (hit, blocked, reflected away or fizzled). Its own sprite is drawn on top, unchanged. Looks only. */
+(function(){
+if(typeof EK==='undefined'||typeof PROJ==='undefined'||typeof ENT==='undefined')return;
+const PF={err:null,on:true,n:{}};window.PROJFX=PF;const E=e=>{PF.err=PF.err||String(e&&e.stack||e).slice(0,300);};
+const SKIP=new Set(['mbike','pct']);
+const colOf=e=>{try{return (e.spec&&(e.spec.col||e.spec.c))||e.col||(e.fx&&e.fx[0])||(e.owner&&e.owner.C&&e.owner.C.col)||'#ffffff';}catch(x){return'#ffffff';}};
+const hexA=(c,a)=>{if(typeof c!=='string'||c[0]!=='#')return'rgba(255,255,255,'+a+')';let h=c.slice(1);if(h.length===3)h=h.split('').map(x=>x+x).join('');const n=parseInt(h.slice(0,6),16);return'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')';};
+function under(e){if(!PF.on||!e||SKIP.has(e.k))return;const c=e._pc||(e._pc=colOf(e));const r=Math.max(3,Math.min(18,e.r||6));
+  const tr=e._tr;X.save();X.globalCompositeOperation='lighter';
+  if(tr&&tr.length>1){X.lineCap='round';for(let i=0;i<tr.length-1;i++){const k=(i+1)/tr.length,a0=tr[i],a1=tr[i+1];X.globalAlpha=.55*k;X.strokeStyle=c;X.lineWidth=r*(.5+1.1*k);X.beginPath();X.moveTo(a0[0],a0[1]);X.lineTo(a1[0],a1[1]);X.stroke();}
+    const a1=tr[tr.length-1],a0=tr[Math.max(0,tr.length-3)];X.globalAlpha=.7;X.strokeStyle='#ffffff';X.lineWidth=Math.max(1,r*.45);X.beginPath();X.moveTo(a0[0],a0[1]);X.lineTo(a1[0],a1[1]);X.stroke();}
+  const p=1+.12*Math.sin((e.t||0)*.5);const g=X.createRadialGradient(e.x,e.y,0,e.x,e.y,r*2.4*p);g.addColorStop(0,hexA(c,.8));g.addColorStop(.45,hexA(c,.3));g.addColorStop(1,hexA(c,0));X.globalAlpha=1;X.fillStyle=g;X.beginPath();X.arc(e.x,e.y,r*2.4*p,0,Math.PI*2);X.fill();
+  X.restore();}
+for(const k of PROJ){const K=EK[k];if(!K||!K.draw||K._pf||SKIP.has(k))continue;const d0=K.draw;K.draw=function(e){try{under(e);}catch(x){E(x);}return d0.apply(this,arguments);};K._pf=1;}
+/* projectiles drawn by the generic drawer (no EK entry) */
+const live=new Map();
+const pop=(x,y,c,big)=>{try{FXL.push({k:'ring',x,y,t:0,col:c,r0:big?10:6,life:big?16:12});for(let i=0;i<(big?10:6);i++){const a=i/(big?10:6)*Math.PI*2+Math.random()*.4,s=1.4+Math.random()*2.2;part(x,y,Math.cos(a)*s,Math.sin(a)*s,12+Math.random()*8|0,i%2?'#ffffff':c,1.8,.03);}}catch(x){}};
+const s0=step;step=function(){const r=s0.apply(this,arguments);
+  try{if(!PF.on)return r;const seen=new Set();
+    for(const e of ENT){if(!e.alive||!e.proj||SKIP.has(e.k))continue;seen.add(e);const tr=e._tr||(e._tr=[]);tr.push([e.x,e.y]);if(tr.length>6)tr.shift();
+      if(!live.has(e)){live.set(e,{x:e.x,y:e.y,c:colOf(e),r:e.r||6});if(e.owner&&(e.t||0)<=2){pop(e.x,e.y,colOf(e),false);PF.n.fire=(PF.n.fire||0)+1;}}
+      else{const L=live.get(e);L.x=e.x;L.y=e.y;}}
+    for(const[e,L]of live){if(seen.has(e))continue;live.delete(e);if(typeof BLAST==='undefined'||(L.x>BLAST.l+40&&L.x<BLAST.r-40&&L.y>BLAST.t+40&&L.y<BLAST.b-40)){pop(L.x,L.y,L.c,L.r>8);PF.n.end=(PF.n.end||0)+1;}}
+    if(live.size>400)live.clear();}catch(e){E(e);}
+  return r;};
+/* a projectile that the generic drawer handles still gets its trail and glow: draw them in the world pass, before fighters */
+if(typeof drawFighter==='function'){let lastF=-1;const df=drawFighter;drawFighter=function(f){try{if(PF.on&&typeof FR!=='undefined'&&lastF!==FR&&typeof X!=='undefined'&&X){lastF=FR;for(const e of ENT){if(e.alive&&e.proj&&!SKIP.has(e.k)&&!(EK[e.k]&&EK[e.k]._pf))under(e);}}}catch(e){E(e);}return df.apply(this,arguments);};}
 })();
 
 </script>
