@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1840';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1841';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -20678,7 +20678,10 @@ function padRead(){try{const ps=navigator.getGamepads?[...navigator.getGamepads(
 const takePicture=()=>{try{const g=document.getElementById('gl'),c=document.getElementById('cv'),h=document.getElementById('hud');if(!g)return;
   const o=document.createElement('canvas'),up=Math.max(1,Math.round(1920/Math.max(1,g.width)));o.width=g.width*up;o.height=g.height*up;const x=o.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(g,0,0,o.width,o.height);
   if(c)x.drawImage(c,0,0,o.width,o.height);if(h&&PC.hud)x.drawImage(h,0,0,o.width,o.height);
-  o.toBlob(bl=>{if(!bl)return;const a=document.createElement('a');a.href=URL.createObjectURL(bl);const d=new Date(),p=n=>String(n).padStart(2,'0');a.download=`hero-clash-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);},'image/png');
+  o.toBlob(bl=>{if(!bl)return;const d=new Date(),p=n=>String(n).padStart(2,'0');const fn=`hero-clash-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.png`;
+    const plain=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);};
+    const tell=t=>{try{toast(t);}catch(e){}};
+    if(window.__qcDL){window.__qcDL.save({filename:fn,data:bl}).then(()=>tell('PICTURE SAVED')).catch(e=>{const c=e&&e.code;if(c==='declined')return;if(c==='rate_limited')tell('ONE MOMENT, THEN TRY AGAIN');else tell('SAVING IS NOT AVAILABLE HERE');});}else plain();},'image/png');
   UT.lastPic=o.width+'x'+o.height;cnt('picture');if(flash){flash.style.transition='none';flash.style.opacity='.8';requestAnimationFrame(()=>{if(flash){flash.style.transition='opacity .35s';flash.style.opacity='0';}});}try{sfx('pop');}catch(e){}}catch(e){E(e);}};
 if(typeof renderScreen==='function'){const rs=renderScreen;renderScreen=function(){
   if(!PC.on)return rs.apply(this,arguments);
@@ -20698,6 +20701,8 @@ try{const dts=[...document.querySelectorAll('dt')];const wj=dts.find(d=>/^Wall j
   add('Perfect pivot','Early in a dash, tap the other way and let go at once: you turn round and slide backward, ready to attack');
   add('Pause camera','Pause, then CAMERA: move and zoom the view, hide the HUD and save a picture');}}catch(e){E(e);}
 })();
+/* inside the Claude artifact viewer, files are saved through its downloads permission; on the live site the plain download is used */
+(function(){try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(n=>{window.__qcDL=n||null;}).catch(()=>{});}catch(e){}})();
 
 /* bisuzoo.js — Bisu's animals, rebuilt. Down-B now cycles: himself -> CHIMPANZEE -> ELEPHANT -> ROOSTER -> himself.
    Every animal has its own body, weight, jumps, normals, smashes, aerials, specials, throws and Shield+B ability.

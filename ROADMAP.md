@@ -126,3 +126,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Ability throws, entrances, walk styles and auras for Mushi, Takayoshi, Ai-Chan, Daiichi and Tyko
 - Roster balance pass from 18,000 CPU matches: spread cut from SD 7.7 to 5.3, 93 of 100 fighters within 40-60%
 - Unlock pacing tuned from simulated play: about 30 fighters unlock through normal play over ~45 matches, the other 10 come from trying for them; fixed self-KO and early-KO detection
+- Pause camera Save Picture works inside the Claude artifact viewer (downloads permission); plain download kept on the site
