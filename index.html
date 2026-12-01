@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1645';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1700';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -12326,6 +12326,180 @@ try{if(typeof FSD!=='undefined'&&FSD.kongu)FSD.mushi=Object.assign(clone(FSD.kon
 try{if(typeof FSCALL!=='undefined')FSCALL.mushi='PANDA POWER!';}catch(e){}
 try{if(typeof RANGE!=='undefined')RANGE.mushi=[2,1.08];}catch(e){}
 try{if(typeof TUNE!=='undefined')TUNE.mushi={role:C.role,tip:C.tip,sp:1.06,pw:1.04,kb:1.03};}catch(e){}
+}catch(e){E(e);}
+})();
+
+/* takayoshi.js — TAKAYOSHI HAYASHI. Ability: Flash Bang (Emitter). Concussive flashes of light.
+   DAZZLED (his own status): a rival looking at one of his flashes is dazzled for a while: they cannot shield and they stumble.
+     His next hit on a dazzled rival CONCUSSES them: it pops the dazzle with a bang and launches harder.
+   Flashes only dazzle rivals who are FACING the light. Turning your back is a real defence.
+   HERO RANK: starts at #100 and climbs as he dazzles and concusses rivals. In the TOP TEN his flashes dazzle everyone,
+     whichever way they face, and his grenades get bigger. Losing a stock drops him 12 places.
+   Neutral-B FLASH BANG: hold B to cook the grenade (shorter fuse after the throw); hold it too long and it goes off in his hand.
+   Side-B CAMERA FLASH: a cone of light in front of him.  Up-B BANG JUMP: a blast under his feet throws him upward.
+   Down-B STROBE: a counter. If he is hit during it, a strobe goes off all around him. */
+(function(){
+if(typeof CH==='undefined'||typeof M!=='function'||typeof hit!=='function'||CH.find(c=>c.id==='takayoshi'))return;
+const TK={err:null,use:{}};window.TAKA=TK;const E=e=>{TK.err=TK.err||String(e&&e.stack||e).slice(0,400);};const use=k=>{TK.use[k]=(TK.use[k]||0)+1;};
+try{
+const SRC=CH.find(c=>c.id==='kitsu');if(!SRC)return;
+const clone=v=>{if(Array.isArray(v))return v.map(clone);if(v&&typeof v==='object'){const o={};for(const k in v){if(k==='R'||k==='_r')continue;o[k]=clone(v[k]);}return o;}return v;};
+const C=clone(SRC),YEL='#f0b818',fx=['#fff6c8','#ffffff'],cl=(v,a,b)=>v<a?a:v>b?b:v;
+const foes=f=>F.filter(o=>o!==f&&!o.dead&&!o.gone&&o.st!=='respawn'&&!(f.team!==undefined&&f.team!==null&&o.team===f.team&&typeof SEL!=='undefined'&&SEL.teams));
+const say=(x,y,s,col,life)=>FXL.push({k:'txt',s,x,y,t:0,life:life||32,col:col||'#ffffff'});
+Object.assign(C,{id:'takayoshi',n:'TAKAYOSHI HAYASHI',sn:'TAKAYOSHI',card:'YOSHI',q:'Flash Bang',ty:'Emitter',col:YEL,
+ d:'Makes concussive flashes of light. Has wanted to be a Top Ten hero for as long as he can remember, and is completely sure he will be.',
+ na:'Normals: quick tactical strikes. His forward smash is a flash punch that dazzles a rival looking at it.',
+ role:'Trapper',tip:'Dazzle them first, then hit them: every hit on a dazzled rival is a concussion. Climb the Hero Rank to reach the Top Ten.',weak:'Light, and his flashes do little to a rival with their back to him until he reaches the Top Ten.',
+ trait:'DAZZLED: rivals facing his flashes cannot shield and stumble; his next hit concusses them. HERO RANK: climbs from #100 as he dazzles and concusses; in the Top Ten every flash dazzles. Shield + B: SMOKE-FREE FLARE.',
+ rng:3,pwr:1,atkM:1.08,kbM:1.06,defKb:1,hurt:[16,60],grabR:28,shMax:52,wjMax:1,landM:1,style:'trick',pas:null,impact:null,sig:null,sigT:null,heroLook:1,_nocd:false,disjoint:0,
+ tauntT:'TOP TEN, HERE I COME.',taunt2T:'SAY CHEESE.',taunt3T:'EYES ON ME.',persona:'bold'});
+delete C.hmv;delete C.fmv;delete C.heroNote;delete C.heroDisjoint;delete C.gim;
+C.qa=['SIGNAL FLARE','heal',{amt:3},14,'A slow, harmless flare over his head: heals 3% and dazzles every rival facing him nearby.'];
+C.st=Object.assign({},SRC.st,{w:1.02,walk:2.2,run:4.8,air:3.5,jump:-9.8,sj:-6,dj:-9,g:.44,fall:5.6,ff:8.8,aj:1,acc:.3,trac:.68,dash:.72,jsq:3,aacc:.3});
+C.kit={st:'brawler',fx,el:'impact',pow:.96,reach:1};
+C.sp=['Flash Bang (hold B to cook it)','Camera Flash (dazzles rivals facing him)','Bang Jump (a blast under his feet)','Strobe (a counter that flashes all around)'];
+/* ---------- looks ---------- */
+const S0=SRC.looks[0];
+const BODY={skin:'#f2d6bc',eye:'#7a4a2a',hairS:'messy',hair:'#6a3a1e',stance:'guard',smile:1};
+const fit=o=>{const N=clone(S0);Object.assign(N,BODY,{ex:[],hx:['glasses'],cname:undefined,stripe:undefined,pantStripe:undefined,boots:undefined,glove:undefined,acc2:undefined,tieC:undefined,trim:undefined,cuff:undefined},o);delete N.req;delete N.alt;delete N.hide;delete N.heroKit;return N;};
+C.looks=SRC.looks.map(L=>L?fit({}):L);
+C.looks[0]=fit({outfit:'blazer',sl:'long',top:'#c8c8cc',top2:'#b8b8bc',sleeve:'#c8c8cc',trim:'#1e6a7a',tieC:'#a8282e',cuff:true,pants:'#2a3a4a',shoe:'#3a2418',cname:'UNIFORM'});
+C.looks[1]=fit({outfit:'tee',sl:'long',top:'#d8ccb0',sleeve:'#d8ccb0',acc:'#5a4a3a',pants:'#1e1e24',shoe:'#3a2a20'});
+C.looks[2]=fit({outfit:'coat',sl:'long',top:'#1c1c22',sleeve:'#1c1c22',acc:'#3a3a44',pants:'#1c1c22',shoe:'#2a2a30',hair:'#1e1a1e',hx:['hoodup','glasses'],hoodC:'#2a2a32'});
+C.looks[3]=fit({outfit:'stealth',sl:'long',top:'#e8e8ee',sleeve:'#4a8ae8',acc:'#2a4a8a',pants:'#1e2a48',shoe:'#e8e8ee',glove:'#1e2a48',hx:['hoodup','fullmask'],hoodC:'#4a8ae8',maskC:'#e8e8ee',ledC:'#4ad8ff'});
+C.looks[4]=fit({outfit:'stealth',sl:'long',top:'#4a4a52',sleeve:'#d8382e',acc:'#1c1c22',pants:'#1c1c22',shoe:'#4a4a52',glove:'#1c1c22',hx:['hoodup','fullmask'],hoodC:'#d8382e',maskC:'#1c1c22',ledC:'#ff7a5a'});
+C.looks[5]=fit({outfit:'stealth',sl:'long',top:'#5a6a4a',sleeve:'#3a8a5a',acc:'#1c1c22',pants:'#2a3022',shoe:'#5a5a4a',glove:'#2a3022',hx:['hoodup','fullmask'],hoodC:'#3a8a5a',maskC:'#2a3022',ledC:'#aaff6a'});
+C.looks[6]=fit({outfit:'stealth',sl:'long',top:'#6a6a72',sleeve:YEL,acc:'#2a2a30',acc2:YEL,pants:'#1c1c22',pantStripe:1,shoe:'#5a5a62',boots:1,glove:'#3a3a42',hx:['hoodup','fullmask'],hoodC:YEL,maskC:'#2a2a30',ledC:'#fff27a',ex:['pack'],cname:'HERO'});
+C.looks=C.looks.slice(0,7);C.look=C.looks[6];
+/* ---------- status: DAZZLED ---------- */
+const DZ=170,TOP=10;
+const top=f=>(f._rank||100)<=TOP;
+const rankUp=(f,n)=>{if(!f||f.C!==C)return;const was=top(f);f._rank=cl((f._rank||100)-n,1,100);if(!was&&top(f)){say(f.x,f.y-100,'TOP TEN!',YEL,60);use('topTen');try{sfx('power');}catch(e){}}};
+const facing=(o,x)=>{const s=Math.sign(x-o.x);return !s||o.face===s;};
+function dazzle(o,src,x,force,dur){if(!o||intangible(o))return false;if(!force&&!top(src)&&!facing(o,x))return false;
+  const was=(o._dz||0)>FR;o._dzAt=FR;o._dz=FR+(dur||DZ)*(top(src)?1.25:1);o._dzBy=src;if(!was){say(o.x,o.y-84,'DAZZLED',YEL,30);rankUp(src,2);}use('dazzle');return true;}
+TK.dazzle=dazzle;
+const glare=(x,y,r,col)=>{FXL.push({k:'ring',x,y,t:0,col:col||'#ffffff',r0:r*.3,life:16});FXL.push({k:'ring',x,y,t:0,col:'#fff6c8',r0:r*.6,life:12});for(let i=0;i<14;i++){const a=i/14*Math.PI*2;part(x+Math.cos(a)*6,y+Math.sin(a)*6,Math.cos(a)*(2+rnd()*2.4),Math.sin(a)*(2+rnd()*2.4),14,i%2?'#ffffff':'#fff27a',2,0);}try{if(typeof flashA!=='undefined')flashA=Math.max(flashA,4);}catch(e){}};
+/* a flash at (x,y): hits everyone in radius, dazzles the ones facing it */
+function bang(f,x,y,r,dmg,bkb,kbg,force){glare(x,y,r);try{sfx('boom');}catch(e){}let n=0;
+  for(const o of foes(f)){if(intangible(o))continue;const R=hurtR(o),cx=cl(x,R[0],R[0]+R[2]),cy=cl(y,R[1],R[1]+R[3]);if(Math.hypot(x-cx,y-cy)>r)continue;
+    if(dmg>0)applyHit(o,{dmg,bkb,kbg,ang:o.ground?60:50,fx},Math.sign(o.x-x)||f.face,f,{proj:1});dazzle(o,f,x,force);n++;}
+  return n;}
+/* stumbling and no shield while dazzled; his hits concuss */
+{const up=update;update=function(f,I){
+  try{if(f&&(f._dz||0)>FR&&I){I=Object.assign({},I,{S:0,sP:0,x:(I.x||0)*.5});if(f.st==='shield')f.st=f.ground?'idle':'air';}}catch(e){E(e);}
+  const r=up.call(this,f,I);
+  try{if(f&&f.C===C){if(f._rank===undefined)f._rank=100;
+      if(f.mv&&f.mv.k==='qa'&&f.mv.t===1){glare(f.x,f.y-70,70,'#ffe85a');for(const o of foes(f))if(Math.abs(o.x-f.x)<150&&Math.abs(o.y-f.y)<110)dazzle(o,f,f.x,0,110);use('flare');}}}catch(e){E(e);}
+  return r;};}
+if(typeof kbMod==='function'){const km=kbMod;kbMod=function(a,t,h,o){let r=km.apply(this,arguments);
+  try{if(a&&a.C===C&&t&&(t._dz||0)>FR&&(t._dzAt||0)<FR&&t!==a){t._dz=0;t._cc=FR;r*=top(a)?1.38:1.3;say(t.x,t.y-90,'CONCUSSED!','#ffffff',36);glare(t.x,t.y-36,40);rankUp(a,4);use('concuss');try{if(typeof shakeA!=='undefined')shakeA=Math.max(shakeA,5);}catch(e){}}}catch(e){E(e);}
+  return r;};}
+/* the strobe counter and the flash punch */
+{const ah=applyHit;applyHit=function(t,h,dirX,a,o){
+  try{if(t&&t.C===C&&(t._strobe||0)>=FR&&a&&a!==t&&!(o&&o.force)){t._strobe=0;t._strobed=FR;use('strobe');say(t.x,t.y-96,'STROBE!',YEL,40);
+      glare(t.x,t.y-36,90);for(let i=0;i<3;i++)FXL.push({k:'ring',x:t.x,y:t.y-36,t:-i*4,col:i%2?'#fff27a':'#ffffff',r0:20+i*20,life:20});
+      for(const q of foes(t)){if(Math.hypot(q.x-t.x,(q.y-q.C.hurt[1]/2)-(t.y-30))<96){ah.call(this,q,{dmg:6,bkb:5.4,kbg:.06,ang:45,fx},Math.sign(q.x-t.x)||t.face,t,{proj:1});dazzle(q,t,t.x,1,170);}}
+      if(t.mv){t.mv.t=Math.max(t.mv.t,t.mv.d.s+t.mv.d.a);}return 'miss';}}catch(e){E(e);}
+  const r=ah.apply(this,arguments);
+  try{if(a&&a.C===C&&t&&t!==a&&a.mv&&a.mv.k==='fsmash'&&r!=='miss'&&!(o&&o.proj)&&!(t._dzAt===FR)&&t._cc!==FR)dazzle(t,a,a.x,0,120);}catch(e){E(e);}
+  return r;};}
+/* drawing: spots in the eyes of a dazzled fighter */
+const star4=(x,y,r,c)=>{wl(c,x-r,y,x+r,y,1.4);wl(c,x,y-r,x,y+r,1.4);wl(c,x-r*.45,y-r*.45,x+r*.45,y+r*.45,1);wl(c,x-r*.45,y+r*.45,x+r*.45,y-r*.45,1);};
+if(typeof drawFighter==='function'){const df=drawFighter;drawFighter=function(f){const r=df.apply(this,arguments);
+  try{if(f&&(f._dz||0)>FR&&!f.dead&&typeof X!=='undefined'&&X){const hy=f.y-(f.C.hurt?f.C.hurt[1]:60)-6,t=FR;
+      X.save();X.globalAlpha=.35+.15*Math.sin(t*.3);wdisc(f.x+f.face*4,hy+12,12,'#fff6c8');X.restore();
+      for(let i=0;i<3;i++){const a=t*.12+i*2.1;star4(f.x+Math.cos(a)*14,hy+Math.sin(a)*5,3.4+Math.sin(t*.4+i)*1.2,i%2?'#ffffff':'#fff27a');}}
+    if(f&&f.C===C&&f.mv&&f.mv.k==='nB'&&f.mv.v&&f.mv.v.cook>0&&!f.mv.v.gone&&typeof X!=='undefined'&&X){drawNade(f.x+f.face*14,f.y-44,f.face,0,f.mv.v.cook);}
+  }catch(e){E(e);}return r;};}
+/* ---------- normals ---------- */
+const N={
+ jab1:M('jab1',3,2,8,hit([[20,-42,9],[10,-42,7]],2.5,2,.01,70),{lim:'none',fx}),
+ jab2:M('jab2',3,3,16,hit([[24,-40,10],[12,-40,8]],4,4,.05,40),{lim:'none',fx}),
+ ftilt:M('kickF',7,3,18,hit([[28,-30,11],[14,-30,8]],9,4.3,.072,38),{lim:'none',fx}),
+ utilt:M('kickUp',5,4,18,hit([[10,-70,12],[16,-50,9]],8,4.2,.072,88),{lim:'none',fx}),
+ dtilt:M('kickLow',5,2,12,hit([[26,-6,9]],6,3.2,.04,25),{lim:'none',fx}),
+ dash:M('dashF',6,5,20,hit([[22,-30,12]],9,4.6,.07,45),{lim:'none',fx,imp:[[3,5,0]]}),
+ fsmash:M('punch',15,3,32,hit([[32,-42,14],[16,-42,11]],16,4.5,.1,38),{charge:1,lim:'none',fx,face:'atk',imp:[[13,4,0]],onStart(f){},nm:'FLASH PUNCH'}),
+ usmash:M('uppercut',10,4,30,hit([[6,-78,14],[10,-56,11]],14,4.6,.098,88),{charge:1,lim:'none',fx,face:'atk'}),
+ dsmash:M('sweep',8,4,28,[hit([[26,-6,12]],13,4.5,.092,30),hit([[-26,-6,12]],13,4.5,.092,150)],{charge:1,lim:'none',fx,face:'atk'}),
+ nair:M('nairK',4,6,14,hit([[0,-34,20]],8,3.8,.065,50),{lim:'none',fx,ll:7}),
+ fair:M('fairK',6,3,16,hit([[26,-34,12]],10,4.4,.078,42),{lim:'none',fx,ll:8}),
+ bair:M('bairK',7,3,18,hit([[-26,-30,12],[-12,-30,9]],12,4.6,.084,140),{lim:'none',fx,ll:9}),
+ uair:M('uairK',5,3,14,hit([[4,-72,13]],9,4,.074,86),{lim:'none',fx,ll:7}),
+ dair:M('dairK',9,3,20,hit([[2,-2,12]],11,3.8,.074,275),{lim:'none',fx,ll:13})};
+for(const k in N)C.mv[k]=N[k];if(C.mv.jab3)delete C.mv.jab3;
+for(const k in C.mv){const d=C.mv[k];if(d&&d.fx)d.fx=fx;if(d){delete d.nx;delete d._nx;if(N[k]&&k!=='fsmash'){d.qn=undefined;d.nm=undefined;}}}
+for(const k of['fthrow','bthrow','uthrow','dthrow'])if(C.mv[k])C.mv[k]=Object.assign({},C.mv[k],{fx});
+/* ---------- the grenade ---------- */
+function drawNade(x,y,face,rot,cook){X.save();X.translate(x,y);X.rotate(rot||0);
+  wr('#c8482a',-3.4,-4,6.8,9);wr('#e86a3a',-2.4,-3.4,2,7.6);wr('#8a2a1a',2,-3.4,1.4,8);
+  wr('#a8a8b0',-3.8,-7,7.6,3.2);wr('#e8e8ee',-2.6,-6.6,3,1.4);wr('#6a6a72',-1,-9,2,2.2);
+  wdisc(-1.2,-1,.9,'#2a1a14');wdisc(1.4,1.6,.9,'#2a1a14');wdisc(-1,3.4,.9,'#2a1a14');
+  if(cook!==undefined&&cook>60&&(FR>>1)%2)wdisc(0,-10,2.4,'#ffffff');X.restore();}
+const FUSE=110,BOOM=64;
+EK.tnade={init(e,f,s){e.fuse=s.fuse;e.g=.34;e.dmg=0;e.rot=0;e.b=0;},
+  upd(e){e.rot+=e.vx*.09;e.fuse--;const f=e.owner;
+    const gy=surfY(e.x,e.y-8);if(gy!==null&&e.y>=gy&&e.vy>=0){e.y=gy;if(e.vy>1.2&&e.b<3){e.vy=-e.vy*.42;e.b++;}else e.vy=0;e.vx*=.72;}
+    let touch=false;if(e.t>6)for(const o of foes(f)){if(intangible(o))continue;const R=hurtR(o);if(e.x>R[0]-5&&e.x<R[0]+R[2]+5&&e.y>R[1]-5&&e.y<R[1]+R[3]+5){touch=true;break;}}
+    if(e.fuse<=0||touch){e.alive=false;const r=BOOM*(top(f)?1.35:1);bang(f,e.x,e.y-8,r,10,4.6,.062,0);use(touch?'nadeHit':'nadeFuse');}
+    else if(e.fuse<30&&e.fuse%6===0)part(e.x,e.y-10,(rnd()-.5)*1.4,-1.4,10,'#fff27a',1.6,.05);},
+  draw(e){drawNade(e.x,e.y-5,1,e.rot,FUSE-e.fuse);}};
+BEH.tcook={tick(f,m,I){const d=m.d,v=m.v;I=I||{};
+  if(m.t<d.s-1)return;
+  if(v.gone)return;
+  if(m.t===d.s-1||m.t===d.s){v.cook=(v.cook||0)+1;
+    if(v.cook%8===0)part(f.x+f.face*14,f.y-54,(rnd()-.5)*1.6,-1.6,10,'#fff27a',1.6,.05);
+    const held=I.B&&!(f.ctrl==='cpu'&&v.cook>(f._cpuCook||30));
+    if(held&&v.cook<FUSE){m.t=d.s-1;return;}
+    v.gone=1;
+    if(v.cook>=FUSE){use('cookOff');say(f.x,f.y-96,'TOO LONG!','#ffffff',40);bang(f,f.x+f.face*10,f.y-40,BOOM*(top(f)?1.35:1),9,4.6,.06,1);f.dmg=(f.dmg||0)+6;f.vy=-4;f.vx=-f.face*3;m.t=d.s+d.a;return;}
+    const live=ENT.filter(e=>e.k==='tnade'&&e.owner===f&&e.alive);if(live.length>=2)live[0].alive=false;
+    const y=I.y||0,e=spawnEnt(f,{k:'tnade',life:400,r:5,dmg:0,dist:14,dy:-46,fuse:Math.max(12,FUSE-v.cook)});
+    if(e){if(y<-.5){e.vx=f.face*2.6;e.vy=-8.4;}else if(y>.5){e.vx=f.face*5.6;e.vy=0;e.y=f.y-10;}else{e.vx=f.face*4.8;e.vy=-4.6;}e.vx+=f.vx*.3;}
+    use('nade');try{sfx('swing');}catch(e){}}}};
+C.mv.nB=M('throwF',9,1,18,null,{beh:'tcook',lim:'none',fx,face:'atk',nm:'FLASH BANG'});
+/* ---------- Side-B: CAMERA FLASH ---------- */
+EK.tcone={init(e,f,s){e.dmg=0;e.len=s.len;e.face=f.face;},draw(e){const a=Math.max(0,1-e.t/10);X.save();X.globalAlpha=a*.75;
+  wpoly('#fff6c8',[e.x,e.y-6,e.x+e.face*e.len,e.y-46,e.x+e.face*e.len,e.y+40,e.x,e.y+6]);X.globalAlpha=a;wpoly('#ffffff',[e.x,e.y-3,e.x+e.face*e.len*.7,e.y-18,e.x+e.face*e.len*.7,e.y+14,e.x,e.y+3]);X.restore();}};
+BEH.tcam={tick(f,m){const d=m.d,v=m.v;if(m.t!==d.s||v.done)return;v.done=1;
+  if(FR-(f._camT||-999)<70){say(f.x,f.y-90,'RECHARGING','#9a9aa8',24);use('camFizzle');return;}
+  f._camT=FR;const len=110*(top(f)?1.3:1),x0=f.x+f.face*16,y0=f.y-42;
+  spawnEnt(f,{k:'tcone',life:10,dist:16,dy:-42,len});try{sfx('zap');}catch(e){try{sfx('swing');}catch(e2){}}
+  if(typeof flashA!=='undefined')flashA=Math.max(flashA,3);
+  for(const o of foes(f)){if(intangible(o))continue;const dx=(o.x-x0)*f.face,dy=(o.y-30)-y0;if(dx<-6||dx>len)continue;if(Math.abs(dy)>24+dx*.42)continue;
+    const fc=top(f)||facing(o,x0);applyHit(o,{dmg:3,bkb:fc?1.4:2.8,kbg:fc?0:.02,ang:30,fx},f.face,f,{proj:1});const dz=dazzle(o,f,x0,0,DZ+40);use(dz?'camDazzle':'camMiss');}}};
+C.mv.sB=M('aim',10,2,22,null,{beh:'tcam',lim:'none',fx,face:'atk',nm:'CAMERA FLASH'});
+/* ---------- Up-B: BANG JUMP ---------- */
+BEH.tbang={tick(f,m){const d=m.d,v=m.v;if(m.t!==d.s||v.done)return;v.done=1;
+  f.vy=-11.8;f.ground=null;f.vx=cl(f.vx,-3,3);bang(f,f.x,f.y+4,48*(top(f)?1.3:1),7,4.6,.06,0);use('bangJump');}};
+EK.tbangfx={init(e,f){e.dmg=0;e.life=2;e.x=f.x;e.y=f.y;bang(f,f.x,f.y+2,48*(top(f)?1.3:1),0,0,0,0);use('bangJump');},draw(){}};
+C.mv.uB=M('castUp',7,6,22,hit([[0,-6,24]],7,4.6,.06,60),{beh:'leapUp',bp:{vy:-12,vx:1.8},helpless:1,spawn:[[7,{k:'tbangfx'}]],lim:'none',fx,nm:'BANG JUMP'});
+/* ---------- Down-B: STROBE ---------- */
+BEH.tstrobe={tick(f,m){const d=m.d;if(m.t>=d.s&&m.t<d.s+d.a)f._strobe=FR+1;if(m.t%4===0&&m.t>=d.s&&m.t<d.s+d.a)part(f.x+(rnd()-.5)*24,f.y-30-rnd()*30,0,-.6,8,'#fff27a',1.6,0);}};
+C.mv.dB=M('counter',4,22,22,null,{beh:'tstrobe',lim:'none',fx,nm:'STROBE'});
+/* ---------- HUD: Hero Rank ---------- */
+if(typeof hudMeterOf==='function'){const hm=hudMeterOf;hudMeterOf=function(f){try{if(f&&f.C===C){const r=f._rank||100,t=top(f);return{l:t?'TOP TEN #'+r:'HERO RANK #'+r,t:'bar',v:(100-r)/99,col:t?'#fff27a':YEL,full:'#ffffff',lc:t?'#fff27a':null,marks:[(100-TOP)/99]};}}catch(e){}return hm.apply(this,arguments);};}
+{const rs=respawn;respawn=function(f){const r=rs.apply(this,arguments);try{if(f&&f.C===C&&f._rank!==undefined){const was=top(f);f._rank=Math.min(100,f._rank+12);if(was&&!top(f))use('droppedOut');}if(f)f._dz=0;}catch(e){}return r;};}
+/* ---------- CPU ---------- */
+C._aik={nB:'far',sB:'close',dB:'close'};
+if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};try{if(!f||f.C!==C||f.ctrl!=='cpu'||f.dead)return I;
+    const o=typeof opp==='function'?opp(f):null;
+    if(f.mv&&f.mv.k==='nB'){if(f.mv.t<=1)f._cpuCook=12+fl(rnd()*55);I.B=1;if(o&&Math.abs(o.x-f.x)>170)I.y=-1;return I;}
+    if(!f.mv&&o&&(o._dz||0)>FR&&(o._dzAt||0)<FR&&f.ground&&!o.dead){const dx=o.x-f.x;if(Math.abs(dx)>46){I.x=Math.sign(dx);I.A=0;I.B=0;}else if(rnd()<.25){f.face=Math.sign(dx)||f.face;startMove(f,o.dmg>80?'fsmash':(rnd()<.5?'ftilt':'dash'));}return I;}
+    const nades=ENT.some(e=>e.k==='tnade'&&e.owner===f&&e.alive);
+    if(!f.mv&&o&&f.ground&&!nades&&Math.abs(o.x-f.x)>90&&Math.abs(o.x-f.x)<280&&Math.abs(o.y-f.y)<90&&rnd()<.035){f.face=Math.sign(o.x-f.x)||f.face;Object.assign(I,{B:1,bP:1,x:0,y:Math.abs(o.x-f.x)>200?-1:0,A:0});return I;}
+    if(!f.mv&&o&&f.ground&&Math.abs(o.x-f.x)<100&&Math.abs(o.y-f.y)<40&&Math.sign(o.x-f.x)===f.face&&facing(o,f.x)&&!((o._dz||0)>FR)&&FR-(f._camT||-999)>70&&rnd()<.07){Object.assign(I,{B:1,bP:1,x:f.face,y:0,A:0});}
+  }catch(e){E(e);}return I;};}
+/* ---------- register ---------- */
+CH.push(C);
+setTimeout(()=>{try{if(C.looks[6])C.looks[6].cname='HERO';}catch(e){E(e);}},0);
+if(typeof GTXT!=='undefined')GTXT.takayoshi=['Hold B to cook the grenade: the longer he holds it, the sooner it goes off after the throw. Lean up to lob it high, down to roll it along the floor. It bursts on the first rival it touches. Hold it too long and it goes off in his hand. Rivals facing the blast are DAZZLED.','A camera flash: a cone of light in front of him. Rivals inside it who are looking at him are DAZZLED for longer than any other flash. Needs a moment to recharge between flashes.','A concussive blast under his feet throws him high into the air and hits anyone beside or below him.','Strobe: a counter. If he is hit while it is up, he takes nothing and a strobe goes off all around him, hitting and dazzling everyone nearby whichever way they face.','Top Ten Debut: one enormous flash over the whole stage. Everyone is blinded, and the closer they stand the harder it throws them.'];
+try{if(typeof FSD!=='undefined'&&FSD.raion)FSD.takayoshi=Object.assign(clone(FSD.raion),{name:'TOP TEN DEBUT',col:['#fff27a','#ffffff'],eff:'blind',d:'One enormous flash over the whole stage. Everyone is blinded, and the closer they stand the harder it throws them.'});}catch(e){}
+try{if(typeof FSCALL!=='undefined')FSCALL.takayoshi='EYES ON ME!';}catch(e){}
+try{if(typeof RANGE!=='undefined')RANGE.takayoshi=[3,.96];}catch(e){}
+try{if(typeof TUNE!=='undefined')TUNE.takayoshi={role:C.role,tip:C.tip,sp:1,pw:.98,kb:1};}catch(e){}
 }catch(e){E(e);}
 })();
 
