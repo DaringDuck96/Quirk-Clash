@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1201-1711';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1712';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -12633,7 +12633,7 @@ const STF={talons:Object.assign({},C.st,{run:C.st.run*1.16,dash:C.st.dash*1.1}),
   if(!f||f.C!==C)return up.apply(this,arguments);
   let r;try{if(f._hum===undefined)f._hum=100;
     const fs=f.buff&&f.buff.k==='maneater'&&f.buff.until>FR;
-    if(fs&&f.form!=='all'){f._preFs=f.form;setMut(f,'all');}
+    if(fs&&f.form!=='all'){const again=f._fsOn===f.buff.until;f._fsOn=f.buff.until;setMut(f,'all',again);}
     else if(!fs&&f.form==='all'){setMut(f,null);f._hum=Math.max(f._hum,50);}
     if(f.form&&!fs&&!f.dead){f._mutT=(f._mutT||0)+1;f._hum-=DRAIN*(1+(fer(f)-1)*.15);if(f._mutT===360||f._mutT===720){say(f,'FERAL '+fer(f),MUT[f.form].col,30);use('feral'+fer(f));}
       if(f._hum<=0){f._hum=0;setMut(f,null,1);say(f,'SNAP!','#ffffff',50);burst(f.x,f.y-30,16,['#ff3aa8','#ffffff'],2,20);f.mv=null;f.st='dizzy';f.dz=70;f.hitstun=0;use('snap');}}
