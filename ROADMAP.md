@@ -129,3 +129,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Pause camera Save Picture works inside the Claude artifact viewer (downloads permission); plain download kept on the site
 - Ultimate-style menus: close-up portrait grid with outlined one-line name plates (all fighters on one screen on desktop), ??? silhouettes for locked fighters, outlined panel names, title and stage labels that always fit, hover pops and a light sweep
 - Projectiles: colour trails, glow, muzzle flash and an end burst on every projectile
+- Akio curls into a spinning blue ball for his movement specials; Meisei's effects are paint (brush strokes, drops, splats) instead of rainbow bars.
