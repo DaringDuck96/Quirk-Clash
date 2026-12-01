@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1130-1409';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1201-1552';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -19714,6 +19714,115 @@ try{const dts=[...document.querySelectorAll('dt')];const wj=dts.find(d=>/^Wall j
   const add=(t,x)=>{const a=document.createElement('dt');a.textContent=t;const b=document.createElement('dd');b.textContent=x;dl.appendChild(a);dl.appendChild(b);};
   add('Wavebounce','In the air, start a neutral or side special, then flick against your drift within a few frames: your momentum reverses but you keep facing the same way');
   add('Edge-cancel','Slide off a ledge while landing and the landing lag is cancelled');}}catch(e){E(e);}
+})();
+
+/* ulttech2.js — three more pieces of Smash Ultimate.
+   1  Jump-cancel grab: press grab during jumpsquat (the few frames before you leave the ground) and you get a standing grab
+      instead of a jump. Out of a run that skips the dash-grab slide.
+   2  Perfect pivot: in the first frames of a dash, tap the stick the other way and let it go at once. You turn round on the
+      spot and slide backward a little, standing, free to tilt, smash, grab or shield.
+   3  Pause camera: pause, then CAMERA. Move and zoom the view, hide the HUD, save a picture. Back returns to the pause menu. */
+(function(){
+const UT={err:null,n:{}};window.ULTTECH2=UT;const E=e=>{UT.err=UT.err||String(e&&e.stack||e).slice(0,300);};const cnt=k=>{UT.n[k]=(UT.n[k]||0)+1;};
+
+/* ---------------- 1 + 2: jump-cancel grab, perfect pivot ---------------- */
+if(typeof update==='function'){const up=update;update=function(f,I){
+  try{if(f&&I&&!f.dead&&!f.mv&&f.st==='jsq'&&f.ground&&I.gP&&!f.held&&!f.holder){f.st='grab';f.stT=0;f.vx*=.2;f._jcg=FR;cnt('jcGrab');}}catch(e){E(e);}
+  const st0=f&&f.st,face0=f&&f.face,vx0=f&&f.vx,rt0=f&&f.runT;
+  const r=up.apply(this,arguments);
+  try{if(!f||f.dead||!I)return r;
+    /* a dash-dance reversal inside the initial dash: remember it */
+    if(st0==='run'&&f.st==='run'&&f.ground&&!f.mv&&f.face!==face0&&f.runT===FR&&FR-(rt0===undefined?-99:rt0)<=10&&Math.abs(vx0)>.5){f._pp={fr:FR,v:Math.abs(vx0),d:Math.sign(vx0)};}
+    /* ...and the stick let go within 2 frames of it: perfect pivot */
+    else if(f._pp&&FR-f._pp.fr<=2&&f.ground&&!f.mv&&Math.abs(I.x||0)<.25&&(f.st==='run'||f.st==='idle'||f.st==='walk')){
+      const p=f._pp;f._pp=null;f.st='idle';f.stT=0;f._skid=0;f.face=-p.d;f.vx=p.d*Math.min(p.v,((f.C.st&&f.C.st.run)||3.8))*.62;f.runT=-99;
+      cnt('perfectPivot');try{dust(f.x,f.y,3);FXL.push({k:'ring',x:f.x,y:f.y-4,t:0,col:'#ffffff',r0:4,life:8});}catch(e){}}
+    else if(f._pp&&FR-f._pp.fr>2)f._pp=null;
+  }catch(e){E(e);}
+  return r;};}
+
+/* ---------------- 3: pause camera ---------------- */
+const PC={on:false,hud:true,x:0,y:0,z:1,save:null,snap:false,drag:null,prevPad:{}};UT.pc=PC;
+const css=document.createElement('style');css.textContent=`
+#game.pcamOn .gbar{visibility:hidden}
+#pcam{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:30;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);
+ background:rgba(6,6,12,.82);border:2px solid var(--hot,#ff3d6e);padding:6px 10px;color:#fff;font:600 12.5px/1.2 var(--body,sans-serif)}
+#pcam b{font:italic 700 16px/1 var(--display,sans-serif);letter-spacing:1px;margin-right:6px}
+#pcam button{font:700 12px/1 var(--body,sans-serif);padding:6px 9px;background:#1c1c26;color:#fff;border:1px solid #55556a;cursor:pointer}
+#pcam button:hover,#pcam button:focus{background:#2c2c3c;border-color:#fff}
+#pcam .k{opacity:.75;margin:0 4px}
+#pcamFlash{position:absolute;inset:0;background:#fff;pointer-events:none;z-index:31;opacity:0;transition:opacity .35s}`;document.head.appendChild(css);
+const box=()=>document.getElementById('gamebox');
+let bar=null,flash=null;
+const bounds=()=>{const g=(typeof STAGE!=='undefined'&&STAGE.main)||{x:70,y:200,w:500};return{x0:g.x-320,x1:g.x+g.w+320,y0:g.y-420,y1:g.y+220};};
+const clampC=()=>{const b=bounds();PC.x=Math.max(b.x0,Math.min(b.x1,PC.x));PC.y=Math.max(b.y0,Math.min(b.y1,PC.y));PC.z=Math.max(.5,Math.min(3.2,PC.z));};
+function hud(on){PC.hud=on;const h=document.getElementById('hud');if(h)h.style.visibility=on?'':'hidden';const g=document.getElementById('grit');if(g)g.style.visibility=on?'':'hidden';
+  const b=bar&&bar.querySelector('[data-a="hud"]');if(b)b.textContent=on?'HIDE HUD':'SHOW HUD';}
+function enter(){if(!paused||PC.on)return;PC.on=true;PC.save={x:CAM.x,y:CAM.y,z:CAM.z};PC.x=CAM.x;PC.y=CAM.y;PC.z=CAM.z;PC.prevPad={};
+  const ov=document.getElementById('overlay');if(ov)ov.hidden=true;
+  bar=document.createElement('div');bar.id='pcam';
+  bar.innerHTML='<b>CAMERA</b><span class="k">Move: arrows / WASD / left stick / drag</span><span class="k">Zoom: Q E / wheel / LB RB</span>'+
+    '<span class="k">Pad: B back · Y HUD · X picture</span><button data-a="out">−</button><button data-a="in">+</button><button data-a="hud">HIDE HUD</button><button data-a="snap">SAVE PICTURE</button><button data-a="back">BACK</button>';
+  bar.addEventListener('click',e=>{const a=e.target&&e.target.dataset&&e.target.dataset.a;if(!a)return;e.stopPropagation();act(a);});
+  flash=document.createElement('div');flash.id='pcamFlash';
+  const gb=box();if(gb){gb.appendChild(bar);gb.appendChild(flash);}const gm=document.getElementById('game');if(gm)gm.classList.add('pcamOn');cnt('camera');}
+function leave(reopen){if(!PC.on)return;PC.on=false;hud(true);{const gm=document.getElementById('game');if(gm)gm.classList.remove('pcamOn');}if(bar)bar.remove();if(flash)flash.remove();bar=flash=null;
+  if(PC.save){CAM.x=PC.save.x;CAM.y=PC.save.y;CAM.z=PC.save.z;}
+  if(reopen&&paused){try{pauseMenu();}catch(e){const ov=document.getElementById('overlay');if(ov)ov.hidden=false;}}}
+function act(a){if(a==='in')PC.z*=1.15;else if(a==='out')PC.z/=1.15;else if(a==='hud')hud(!PC.hud);else if(a==='snap')PC.snap=true;else if(a==='back')leave(true);clampC();try{sfx('pop');}catch(e){}}
+/* the pause menu gets a CAMERA button */
+if(typeof pauseMenu==='function'){const pm=pauseMenu;pauseMenu=function(){const r=pm.apply(this,arguments);
+  try{const row=document.querySelector('#overlay .ovc .row');if(row&&!row.querySelector('.pcamBtn')){const b=document.createElement('button');b.className='btn pcamBtn';b.textContent='CAMERA';b.onclick=e=>{e.stopPropagation();enter();};row.insertBefore(b,row.children[1]||null);}}catch(e){E(e);}
+  return r;};}
+if(typeof togglePause==='function'){const tp=togglePause;togglePause=function(){if(PC.on){leave(true);return;}return tp.apply(this,arguments);};}
+/* a controller in camera mode: B or Start goes back, Y hides the HUD, X or A saves a picture (and nothing reaches the pause menu) */
+if(typeof pausePad==='function'){const pp=pausePad;pausePad=function(e){if(!PC.on)return pp.apply(this,arguments);
+  try{if(e.B||e.ST)leave(true);else if(e.Y)hud(!PC.hud);else if(e.X||e.A)PC.snap=true;}catch(x){E(x);}};}
+/* leaving the match always puts things back */
+if(typeof toSelect==='function'){const ts=toSelect;toSelect=function(){leave(false);return ts.apply(this,arguments);};}
+/* keys */
+const KD={};
+addEventListener('keydown',e=>{if(!PC.on)return;const c=e.code;
+  if(c==='Escape'||c==='KeyC'||c==='Backspace'){e.preventDefault();e.stopImmediatePropagation();leave(true);return;}
+  if(c==='KeyH'){e.preventDefault();e.stopImmediatePropagation();hud(!PC.hud);return;}
+  if(c==='KeyP'||c==='Enter'){e.preventDefault();e.stopImmediatePropagation();PC.snap=true;return;}
+  KD[c]=true;if(/Arrow|Space/.test(c))e.preventDefault();e.stopImmediatePropagation();},true);
+addEventListener('keyup',e=>{KD[e.code]=false;},true);
+addEventListener('blur',()=>{for(const k in KD)KD[k]=false;});
+/* mouse and touch: drag to move, wheel to zoom */
+const scale=()=>{const g=document.getElementById('gl');const w=g?g.getBoundingClientRect().width:1280;return (typeof WW!=='undefined'?WW:640)/Math.max(1,w);};
+addEventListener('pointerdown',e=>{if(!PC.on||(bar&&bar.contains(e.target)))return;const gb=box();if(!gb||!gb.contains(e.target))return;PC.drag={x:e.clientX,y:e.clientY};},true);
+addEventListener('pointermove',e=>{if(!PC.on||!PC.drag)return;const k=scale()/PC.z;PC.x-=(e.clientX-PC.drag.x)*k;PC.y-=(e.clientY-PC.drag.y)*k;PC.drag={x:e.clientX,y:e.clientY};clampC();},true);
+addEventListener('pointerup',()=>{PC.drag=null;},true);
+addEventListener('wheel',e=>{if(!PC.on)return;e.preventDefault();PC.z*=e.deltaY<0?1.08:1/1.08;clampC();},{passive:false,capture:true});
+/* each frame while paused in camera mode: read keys and pads, place the camera, take the picture */
+function padRead(){try{const ps=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];let mx=0,my=0,z=0;const ed={};
+  for(const gp of ps){const ax=gp.axes||[],b=k=>!!(gp.buttons[k]&&gp.buttons[k].pressed);const dz=v=>Math.abs(v)<.2?0:v;
+    mx+=dz(ax[0]||0)+(b(15)?1:0)-(b(14)?1:0);my+=dz(ax[1]||0)+(b(13)?1:0)-(b(12)?1:0);z+=-dz(ax[3]||0)+((b(5)||b(7))?1:0)-((b(4)||b(6))?1:0);
+}
+  return{mx,my,z,ed};}catch(e){return{mx:0,my:0,z:0,ed:{}};}}
+const takePicture=()=>{try{const g=document.getElementById('gl'),c=document.getElementById('cv'),h=document.getElementById('hud');if(!g)return;
+  const o=document.createElement('canvas'),up=Math.max(1,Math.round(1920/Math.max(1,g.width)));o.width=g.width*up;o.height=g.height*up;const x=o.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(g,0,0,o.width,o.height);
+  if(c)x.drawImage(c,0,0,o.width,o.height);if(h&&PC.hud)x.drawImage(h,0,0,o.width,o.height);
+  o.toBlob(bl=>{if(!bl)return;const a=document.createElement('a');a.href=URL.createObjectURL(bl);const d=new Date(),p=n=>String(n).padStart(2,'0');a.download=`hero-clash-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);},'image/png');
+  UT.lastPic=o.width+'x'+o.height;cnt('picture');if(flash){flash.style.transition='none';flash.style.opacity='.8';requestAnimationFrame(()=>{if(flash){flash.style.transition='opacity .35s';flash.style.opacity='0';}});}try{sfx('pop');}catch(e){}}catch(e){E(e);}};
+if(typeof renderScreen==='function'){const rs=renderScreen;renderScreen=function(){
+  if(!PC.on)return rs.apply(this,arguments);
+  try{if(!paused){leave(false);return rs.apply(this,arguments);}
+    const P=padRead();
+    const kx=(KD.ArrowRight||KD.KeyD?1:0)-(KD.ArrowLeft||KD.KeyA?1:0),ky=(KD.ArrowDown||KD.KeyS?1:0)-(KD.ArrowUp||KD.KeyW?1:0),kz=(KD.KeyE||KD.Equal||KD.NumpadAdd?1:0)-(KD.KeyQ||KD.Minus||KD.NumpadSubtract?1:0);
+    const sp=5/PC.z;PC.x+=(kx+P.mx)*sp;PC.y+=(ky+P.my)*sp;PC.z*=Math.pow(1.025,kz+P.z);clampC();
+    CAM.x=PC.x;CAM.y=PC.y;CAM.z=PC.z;if(CAM.ox!==undefined){CAM.ox=CAM.x;CAM.oy=CAM.y;CAM.oz=CAM.z;}}catch(e){E(e);}
+  const r=rs.apply(this,arguments);
+  if(PC.snap){PC.snap=false;takePicture();}
+  return r;};}
+
+/* How to Play */
+try{const dts=[...document.querySelectorAll('dt')];const wj=dts.find(d=>/^Wall jump/.test(d.textContent));if(wj&&!dts.some(d=>/Perfect pivot/.test(d.textContent))){const dl=wj.parentNode;
+  const add=(t,x)=>{const a=document.createElement('dt');a.textContent=t;const b=document.createElement('dd');b.textContent=x;dl.appendChild(a);dl.appendChild(b);};
+  add('Jump-cancel grab','Press Jump, then Grab straight away: a standing grab with no dash-grab slide, even out of a run');
+  add('Perfect pivot','Early in a dash, tap the other way and let go at once: you turn round and slide backward, ready to attack');
+  add('Pause camera','Pause, then CAMERA: move and zoom the view, hide the HUD and save a picture');}}catch(e){E(e);}
 })();
 
 </script>
