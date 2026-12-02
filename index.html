@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1202-1755';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1202-1818';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -16787,11 +16787,11 @@ if(typeof respawn==='function'){const r0=respawn;respawn=function(f){f.heat=0;re
 const S=CH.find(c=>c.id==='sato');if(S&&S.looks)for(const L of S.looks.concat([S.look])){if(!L)continue;if((L.hx||[]).includes('fullmask')){delete L.hairS;delete L.hairV;L._r=0;LF.n++;}}
 const R=CH.find(c=>c.id==='ryo');if(R&&R.looks)for(const L of R.looks.concat([R.look])){if(!L)continue;const hx=L.hx||[];if(hx.includes('helm')||hx.includes('visor')){L.hx=hx.filter(x=>x!=='helm'&&x!=='visor');if(!L.hx.includes('goggles'))L.hx.push('goggles');L.gogC=L.shiny?'#3af0ff':'#ffb020';delete L.helmC;delete L.visorC;L._r=0;LF.n++;}}
 })();
-/* di.js — Directional Influence, Smash style. The launch angle is now bent by the direction held on the LAST frame of hitlag (the freeze frames), not the moment the hit lands, so a player has the whole freeze to pick their DI. Holding perpendicular to the launch bends it the most: up to about 17 degrees. CPUs DI as before. */
+/* di.js — Directional Influence, Smash style. The launch angle is now bent by the direction held on the LAST frame of hitlag (the freeze frames), not the moment the hit lands, so a player has the whole freeze to pick their DI. Holding perpendicular to the launch bends it the most: up to about 11 degrees. CPUs DI as before. */
 (function(){if(typeof diApply!=='function'||typeof update!=='function')return;
-const MAX=.3;
+const MAXD={v:.2};window.DIMAX=MAXD;
 diApply=function(t,kb,eff){if(kb<4||eff==='yank'||eff==='relay')return;t._diP={kb};if(t.ctrl==='cpu'){t._diC=1;}};
-const bend=(t,sx,sy)=>{const m=Math.hypot(sx,sy);if(m<.3)return;sx/=m;sy/=m;const sp=Math.hypot(t.lx,t.ly);if(!sp)return;const a=clamp((t.lx*sy-t.ly*sx)/sp,-1,1)*MAX,c=Math.cos(a),s=Math.sin(a),nx=t.lx*c-t.ly*s,ny=t.lx*s+t.ly*c;t.lx=nx;t.ly=ny;};
+const bend=(t,sx,sy)=>{const m=Math.hypot(sx,sy);if(m<.3)return;sx/=m;sy/=m;const sp=Math.hypot(t.lx,t.ly);if(!sp)return;const a=clamp((t.lx*sy-t.ly*sx)/sp,-1,1)*MAXD.v,c=Math.cos(a),s=Math.sin(a),nx=t.lx*c-t.ly*s,ny=t.lx*s+t.ly*c;t.lx=nx;t.ly=ny;};
 const u0=update;update=function(f,I){try{if(f._diP&&!(f.hl>1)){const p=f._diP;f._diP=null;if(f.st==='hit'||f.tumble){if(f.ctrl==='cpu'){if(f.lvl>=2&&rnd()<(f.lvl-1)/8*.9)bend(f,Math.sign(STAGE.main.x+STAGE.main.w/2-f.x),-.8);}else{const r=I||f.raw||{};bend(f,r.x||0,r.y||0);}}}}catch(e){}return u0.apply(this,arguments);};
 })();
 /* twine.js — Twine's yarn arms, drawn properly.
@@ -21872,6 +21872,84 @@ const df=drawFighter;drawFighter=function(f){
   const r=df.apply(this,arguments);
   try{const m=f&&f.mv;if(SP.on&&m&&f.C&&!f.dead&&!f.gone&&!f.invis){const row=T[f.C.id],d=row&&row[m.k];if(d&&d[2]&&!(f.C.id==='aichan'&&f.form)){X.save();X.globalCompositeOperation='source-over';AC[d[2]](f,pos(f),m.t||0,fxc(f));X.restore();SP.n[d[2]]=(SP.n[d[2]]||0)+1;}}}catch(e){E(e);}
   return r;};
+})();
+
+/* mechfix.js — fight mechanics check-up.
+   1. Stale moves were counted twice: once by the Smash-style queue (kept) and again by a consecutive-use penalty that also counted whiffs.
+      The second penalty no longer weakens damage or knockback, so a move bottoms out where Smash puts it instead of at well under half.
+   2. Jabs, tilts and smashes started on the ground can no longer slide off the edge of a platform mid-swing: the fighter stops at the lip.
+   3. CPUs stop throwing themselves away: no dash attack or travelling special off the edge, and no plunging or long move offstage when they could not get back. */
+(function(){
+if(typeof CH==='undefined'||typeof step!=='function'||typeof startMove!=='function')return;
+const MF={err:null,on:true,n:{}};window.MECHFIX=MF;const E=e=>{MF.err=MF.err||String(e&&e.stack||e).slice(0,300);};const N=k=>{MF.n[k]=(MF.n[k]||0)+1;};
+/* 1 */
+try{if(typeof dmgMod==='function'){const d0=dmgMod;dmgMod=function(a,t,h,o){let m=d0.apply(this,arguments);try{if(MF.on&&a&&a.mv&&a.mv._sp>1&&!(o&&o.proj))m/=Math.max(.72,1-.07*(a.mv._sp-1));}catch(e){}return m;};}
+ if(typeof kbMod==='function'){const k0=kbMod;kbMod=function(a,t,h,o){let m=k0.apply(this,arguments);try{if(MF.on&&a&&a.mv&&a.mv._sp>1&&!(o&&o.proj))m/=Math.max(.8,1-.05*(a.mv._sp-1));}catch(e){}return m;};}}catch(e){E(e);}
+/* 2 */
+const NORM=/^(jab[0-9]?|ftilt|utilt|dtilt|fsmash|usmash|dsmash)$/;
+const onStage=g=>{try{return g===STAGE.main||STAGE.plats.indexOf(g)>=0||STAGE.temp.indexOf(g)>=0;}catch(e){return false;}};
+{const s0=step;step=function(){let pre=null;try{if(MF.on&&typeof GS!=='undefined'&&GS==='play'){pre=[];for(const f of F){if(f.ground&&typeof f.ground==='object'&&f.st==='move'&&f.mv&&(NORM.test(f.mv.k)||(f.mv.k==='dash'&&f.ctrl==='cpu')))pre.push([f,f.ground,f.mv]);}}}catch(e){E(e);}
+  const r=s0.apply(this,arguments);
+  try{if(pre)for(const[f,g,m]of pre){if(!f.ground&&f.mv===m&&f.st==='move'&&!(f.hitstun>0)&&!f.dead&&!f.gone&&!f.holder&&onStage(g)&&(f.x<g.x||f.x>g.x+g.w)&&Math.abs(f.y-g.y)<10){f.x=Math.max(g.x+1,Math.min(g.x+g.w-1,f.x));f.y=g.y;f.vy=0;f.vx=0;f.lx=0;f.ground=g;N('lip');}}}catch(e){E(e);}
+  return r;};}
+/* 3 */
+const RUN={"raion":{"sB":118},"akio":{"nB":154,"dB":202},"hikari":{"sB":132},"ryuko":{"sB":129},"aichan":{"sB":80},"aria":{"sB":102},"bisu":{"sB":139},"chris":{"sB":118},"conor":{"sB":235},"daiichi":{"sB":167},"ginko":{"sB":156},"hana":{"sB":124},"hazmat":{"sB":119},"homura":{"sB":161},"kal":{"sB":124},"kichi":{"sB":127},"kimiko":{"sB":166},"kitsu":{"sB":205},"koki":{"nB":100},"kuragari":{"sB":135},"mushi":{"nB":100,"sB":141},"okane":{"sB":97},"oro":{"sB":86},"riku":{"nB":120},"sanshou":{"dB":135},"sato":{"sB":170},"shiki":{"sB":93},"soran":{"sB":123},"sota":{"sB":90},"tamashi":{"sB":152},"twine":{"sB":148},"yado":{"sB":121},"zabu":{"sB":114}},AIR={"raion":{"sB":[185,40,0,74],"dB":[239,50,0,0],"fair":[207,44,0,0],"dair":[207,44,0,0]},"toguchi":{"nB":[150,36,0,0],"sB":[249,80,0,70],"dair":[160,38,0,0]},"akio":{"nB":[143,54,0,239],"sB":[-57,46,0,238],"dB":[164,37,1,163],"dair":[330,69,1,0]},"shuko":{"dB":[7,6,1,0],"nair":[7,6,1,0],"fair":[7,6,1,0],"bair":[7,6,1,0],"uair":[7,6,1,0],"dair":[7,6,1,0]},"minato":{"nB":[232,57,0,0],"sB":[186,47,0,0],"dB":[227,56,0,0]},"sai":{"sB":[185,43,0,0],"dB":[200,46,0,0]},"hikari":{"sB":[57,28,0,133],"dB":[247,48,0,0],"dair":[330,67,1,0]},"rei":{"nB":[185,43,0,0],"dB":[175,41,0,0]},"ryuko":{"sB":[129,35,0,126],"dB":[217,38,0,0],"nair":[224,39,0,0],"fair":[265,45,0,0],"bair":[251,43,0,0],"uair":[170,31,0,0],"dair":[330,66,1,0]},"aichan":{"nB":[157,33,0,0],"sB":[106,38,0,80],"dair":[169,35,0,0]},"akemi":{"sB":[93,27,0,86],"dB":[330,12,1,-100]},"ali":{"sB":[155,44,0,0]},"aria":{"sB":[155,37,0,113],"dB":[210,48,0,0],"dair":[306,72,1,0]},"ash":{"nB":[201,43,0,0],"dair":[330,71,1,0]},"aya":{"sB":[165,56,0,0],"dB":[173,92,0,0],"nair":[169,37,0,0],"fair":[174,38,0,0],"bair":[245,51,0,0],"uair":[196,42,0,0],"dair":[196,42,0,0]},"ayame":{"sB":[36,40,0,194]},"bastard":{"sB":[164,39,1,112],"dair":[169,39,0,0]},"bentou":{"nB":[150,36,0,0],"dB":[205,47,0,0]},"bisu":{"nB":[175,41,0,0],"sB":[164,39,1,133],"fair":[150,36,0,0],"dair":[190,44,0,0]},"hippo":{"nB":[160,38,0,0],"sB":[330,10,1,-200]},"bryson":{"sB":[65,34,0,81],"dB":[175,41,0,0],"dair":[160,38,0,0]},"chiyoki":{"nB":[223,47,0,0],"sB":[174,38,0,0],"dB":[229,48,0,0]},"chris":{"sB":[85,47,0,120],"dair":[185,40,0,0]},"chuckles":{"sB":[172,39,0,0],"dB":[151,35,0,0],"dair":[330,75,1,0]},"conor":{"sB":[73,60,0,236],"dB":[330,71,1,0],"fair":[170,40,0,0],"bair":[150,36,0,0]},"daiichi":{"sB":[126,50,0,165],"dB":[169,36,0,0],"dair":[163,35,0,0]},"daku":{"nB":[158,35,0,0],"sB":[164,37,1,129]},"dawson":{"sB":[51,33,0,150]},"emi":{"sB":[44,40,0,158],"dB":[153,48,0,0],"dair":[230,70,1,0]},"evona":{"sB":[8,11,1,34],"dB":[222,55,0,0],"dair":[292,72,1,0]},"ginko":{"nB":[200,46,0,0],"sB":[68,44,0,157],"dB":[200,46,0,0],"dair":[185,43,0,0]},"goiru":{"nB":[320,70,0,0],"sB":[180,42,0,0],"dB":[215,49,0,32],"dair":[330,75,1,0]},"gomi":{"nB":[150,36,0,0],"sB":[170,40,0,0],"fair":[170,40,0,0],"bair":[150,36,0,0],"uair":[155,37,0,0],"dair":[200,46,0,0]},"hana":{"sB":[81,43,0,126],"dB":[218,46,0,0]},"hari":{"dair":[330,76,1,0]},"hatsuko":{"nB":[242,47,0,0],"sB":[230,45,0,0],"dB":[230,45,0,0],"nair":[165,34,0,0],"fair":[177,36,0,0],"bair":[159,33,0,0],"uair":[153,32,0,0],"dair":[330,65,1,0]},"hazmat":{"sB":[75,39,0,121],"dair":[330,73,1,0]},"homura":{"nB":[174,38,0,0],"sB":[79,48,0,164],"dB":[158,35,0,0],"dair":[174,38,0,0]},"ichigo":{"dair":[155,37,0,0]},"ivan":{"nB":[185,40,0,0],"sB":[229,48,0,0],"dB":[278,57,0,0],"nair":[158,35,0,0],"fair":[179,39,0,0],"bair":[152,34,0,0],"dair":[245,51,0,0]},"jack":{"sB":[59,29,0,70]},"kairi":{"dB":[174,57,0,0]},"kal":{"nB":[212,45,0,0],"sB":[57,34,0,125]},"keanu":{"nB":[185,40,0,0],"sB":[196,42,0,0],"dB":[207,44,0,0],"nair":[152,34,0,0],"fair":[185,40,0,0],"bair":[169,37,0,0],"dair":[218,46,0,0]},"kichi":{"nB":[185,40,0,0],"sB":[72,38,0,129],"dB":[250,52,0,0],"dair":[196,42,0,0]},"kimiko":{"sB":[52,50,0,166],"dB":[163,42,0,0]},"kitsu":{"sB":[47,54,0,202],"dB":[177,45,0,0]},"koki":{"nB":[238,41,0,58],"sB":[231,40,0,0],"nair":[190,34,0,0],"fair":[224,39,0,0],"bair":[217,38,0,0],"uair":[170,31,0,0],"dair":[265,45,0,0]},"kongu":{"sB":[279,50,0,19],"dB":[330,52,1,0],"nair":[216,40,0,0],"fair":[279,50,0,0],"uair":[152,30,0,0],"dair":[212,47,1,0]},"kora":{"sB":[43,28,0,75],"dB":[184,51,0,0]},"kouji":{"dB":[200,46,0,0]},"kuragari":{"sB":[53,30,0,136],"dB":[163,36,0,0],"dair":[323,65,1,0]},"kurai":{"dB":[253,67,1,-216],"dair":[259,71,1,0]},"maho":{"sB":[150,36,0,0],"dB":[215,49,0,0]},"makiko":{"dB":[177,45,0,0],"dair":[154,40,0,0]},"marina":{"dair":[271,79,1,0]},"maya":{"nB":[185,40,0,0],"sB":[158,35,0,0]},"meisei":{"dair":[330,77,1,0]},"mia":{"sB":[180,42,0,0],"dB":[330,73,1,0]},"moya":{"sB":[34,34,0,135]},"mushi":{"nB":[192,41,0,54],"sB":[276,57,1,79],"dB":[330,71,1,0],"nair":[181,39,0,0],"fair":[170,37,0,0],"dair":[236,49,0,0]},"okane":{"nB":[245,50,1,0],"sB":[73,38,0,109],"dair":[311,75,1,0]},"oliver":{"sB":[160,38,0,0],"fair":[220,50,0,0],"dair":[150,36,0,0]},"oro":{"nB":[177,36,0,0],"sB":[87,34,0,89],"dB":[177,36,0,0]},"pitto":{"sB":[219,50,0,0],"dB":[214,49,0,0]},"ray":{"nB":[169,37,0,0],"sB":[174,38,0,0],"nair":[158,35,0,0],"dair":[201,43,0,0]},"riku":{"nB":[81,41,0,123],"dair":[274,66,1,0]},"ryo":{"nB":[158,35,0,0],"sB":[66,30,0,71],"fair":[152,34,0,0],"uair":[152,34,0,0],"dair":[330,70,1,0]},"sanshou":{"nB":[330,55,1,0],"sB":[299,50,0,41],"dB":[220,33,1,71],"nair":[224,39,0,0],"fair":[272,46,0,0],"bair":[224,39,0,0],"uair":[224,39,0,0],"dair":[330,63,1,0]},"sarah":{"dB":[159,45,0,0]},"sato":{"sB":[104,51,0,174],"dB":[168,43,0,0]},"shi":{"dB":[218,54,0,0]},"shiki":{"nB":[218,43,0,0],"sB":[99,46,0,102],"dB":[200,40,0,0],"fair":[171,35,0,0],"bair":[171,35,0,0],"dair":[206,41,0,0]},"sota":{"nB":[276,53,1,66],"sB":[91,34,0,96],"dair":[171,35,0,0]},"suze":{"dair":[251,74,1,0]},"suzume":{"nB":[190,41,0,0],"sB":[169,37,0,0],"dB":[218,46,0,0]},"takeshi":{"nB":[165,39,0,0],"sB":[180,42,0,0],"dB":[250,56,0,0],"dair":[301,71,1,0]},"tamashi":{"sB":[60,36,0,113],"dair":[330,79,1,0]},"taru":{"sB":[160,38,0,0],"dB":[180,42,0,0],"dair":[160,38,0,0]},"tatsuya":{"sB":[75,36,0,72],"dB":[330,73,1,0],"dair":[155,37,0,0]},"tenmetsu":{"dB":[160,38,0,0],"dair":[330,72,1,0]},"tiki":{"sB":[196,42,0,0],"dB":[223,47,0,0],"dair":[330,70,1,0]},"tomi":{"nB":[225,51,0,0],"sB":[235,53,0,0],"dB":[175,41,0,0],"dair":[175,41,0,0]},"torabi":{"nB":[288,59,0,0],"sB":[169,37,0,0],"nair":[169,37,0,0],"fair":[174,38,0,0],"bair":[152,34,0,0],"dair":[207,44,0,0]},"tori":{"dair":[323,65,1,0]},"trunks":{"sB":[60,58,0,319],"dB":[330,68,1,0],"nair":[182,40,0,0],"fair":[182,40,0,0],"bair":[166,37,0,0],"dair":[330,74,1,0]},"tsuki":{"nB":[169,37,0,0],"sB":[196,42,0,0],"dB":[185,40,0,0]},"twine":{"nB":[160,40,0,0],"sB":[56,36,0,149],"dair":[316,78,1,0]},"tyko":{"sB":[330,64,1,0],"dB":[218,44,0,0],"bair":[172,36,0,48],"uair":[166,35,0,0],"dair":[178,37,0,0]},"uzi":{"nB":[158,35,0,0],"sB":[174,38,0,0],"dB":[164,37,1,143],"dair":[330,72,1,0]},"yado":{"nB":[150,36,0,0],"sB":[73,36,0,132],"dB":[230,52,0,0]},"yoko":{"nB":[159,45,0,0],"dB":[168,47,0,0],"dair":[275,78,1,0]},"takayoshi":{"sB":[158,34,0,0],"dB":[236,48,0,0],"dair":[163,35,0,0]},"zabu":{"sB":[54,44,0,114],"dB":[71,42,0,99]}};
+const under=(f,ox)=>{try{const x=f.x+(ox||0),S=[STAGE.main].concat(STAGE.plats,STAGE.temp);for(const p of S)if(x>p.x-4&&x<p.x+p.w+4&&p.y>=f.y-4)return true;}catch(e){}return false;};
+MF.safe=function(f,key){const id=f.C.id,g=f.ground;
+  if(g&&typeof g==='object'){const dx=key==='dash'?70:(RUN[id]&&RUN[id][key]);if(dx){const edge=f.face>0?g.x+g.w-f.x:f.x-g.x;if(edge<dx+20){N('run');return false;}}return true;}
+  if(key==='uB')return true;const m=STAGE.main,e=AIR[id]&&AIR[id][key],ox=e&&Math.abs(e[3])>60?f.face*e[3]:0;if(under(f)&&(!ox||under(f,ox)))return true;if(key==='sB'&&!(e&&e[2]))return true;
+  let dy=e?e[0]:100;const n=e?e[1]:40;if(f.vy>6)dy=Math.max(dy,n*8.4);if(e&&e[2])dy=Math.max(dy,400);
+  if(f.y+dy<m.y+60)return true;N('plunge');return false;};
+{const s0=startMove;startMove=function(f,key){try{if(MF.on&&f&&f.ctrl==='cpu'&&f.C&&typeof GS!=='undefined'&&GS==='play'&&!window.__sim&&!(f.hitstun>0)&&f.st!=='ledge'&&!MF.safe(f,key))return false;}catch(e){E(e);}return s0.apply(this,arguments);};}
+})();
+
+/* cpuvar.js — CPUs fight with the whole move list and defend themselves. Level sets how often, not whether.
+   Variety: tilts (up, down, forward) at low damage instead of smashing every time, up tilt and up smash under a rival overhead, down smash and grabs mixed in,
+            never the same ground attack three times running, and up throws at low damage.
+   Defence: they shield, spot dodge or roll away from a swing they have had time to see, and tech when they are knocked into the floor.
+   Ledge:   when the rival is off the stage they walk out to that ledge, and jump out after them more readily. */
+(function(){
+if(typeof aiInput!=='function'||typeof startMove!=='function')return;
+const CV={err:null,on:true,n:{}};window.CPUVAR=CV;const E=e=>{CV.err=CV.err||String(e&&e.stack||e).slice(0,300);};const cnt=k=>{CV.n[k]=(CV.n[k]||0)+1;};
+const lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+const ledgeOf=x=>{let b=null,bd=1e9;for(const L of LEDGES){const d=Math.abs(L.x-x);if(d<bd){bd=d;b=L;}}return b;};
+const floorNear=f=>{try{const S=[STAGE.main].concat(STAGE.plats,STAGE.temp);for(const p of S)if(f.x>p.x&&f.x<p.x+p.w&&p.y>=f.y&&p.y-f.y<18)return true;}catch(e){}return false;};
+const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+ try{if(!CV.on||!f||f.ctrl!=='cpu'||f.dead||f.gone||GS!=='play')return I;
+  const o=opp(f);if(!o||o.dead||o.gone)return I;const t=lvl(f),g=STAGE.main,P=f.pi||{},mem=f.cv||(f.cv={q:[]});
+  const dx=o.x-f.x,dy=o.y-f.y,adx=Math.abs(dx),sd=Math.sign(dx)||1;
+  const free=!!f.ground&&!f.mv&&(f.st==='idle'||f.st==='walk'||f.st==='run'||f.st==='crouch');
+  /* tech */
+  if(f.st==='hit'&&!f.ground&&f.vy>3&&!P.S&&floorNear(f)&&rnd()<.25+.65*t){I.S=1;cnt('tech');return I;}
+  /* throws: up throw at low damage */
+  if(f.st==='hold'){if(f.holdT===9)mem.th=rnd();if(f.holdT>=10&&!f._dtGo&&mem.th<.3&&o.dmg<70&&f.C.mv.uthrow){I.x=0;I.y=-1;cnt('uthrow');}return I;}
+  /* carry out a defence already chosen */
+  if(mem.def){const D=mem.def,k=FR-D.t0;if(FR>=D.until||!f.ground||f.mv||f.st==='hit'||f.st==='dizzy')mem.def=null;
+    else{I.A=0;I.B=0;I.J=0;I.G=0;I.x=0;I.y=0;I.S=1;if(D.k==='spot'){if(k>=1)I.y=1;if(k>=2)mem.def=null;}else if(D.k==='roll'){if(k>=1)I.x=-D.sd;if(k>=2)mem.def=null;}return I;}}
+  /* see a swing coming */
+  if(free&&o.mv&&o.mv!==mem.seen){const m=o.mv,d=m.d||{},end=(d.s||0)+(d.a||0),react=Math.round(3+(1-t)*14);
+    if(m.t>=react&&m.t<end&&d.hits&&d.hits.length&&!/taunt|throw/.test(m.k||'')&&adx<78&&Math.abs(dy)<48&&o.face===Math.sign(f.x-o.x)){mem.seen=m;
+      if(rnd()<.25+.45*t){const r=rnd();mem.def={k:r<.62?'sh':r<.8?'spot':'roll',t0:FR,until:FR+Math.min(34,Math.max(6,end-m.t+4)),sd};cnt(mem.def.k);I.A=0;I.B=0;I.J=0;I.G=0;I.x=0;I.y=0;I.S=1;return I;}}}
+  /* which ground attack */
+  if(free&&I.A&&!P.A&&!I.S){const hasDir=Math.abs(I.x||0)>.6||Math.abs(I.y||0)>.6,above=dy<-26&&adx<36,kill=o.dmg>=95,close=adx<48;
+    if(close||above){const r=rnd(),q=mem.q;let key=null;
+      const base=hasDir?(Math.abs(I.y||0)>Math.abs(I.x||0)?(I.y<0?'usmash':'dsmash'):'fsmash'):'jab';
+      if(hasDir){if(above)key=(kill&&r<.6)?'usmash':'utilt';else if(!kill){if(r<.14)key='dtilt';else if(r<.6)key='ftilt';else if(r<.7&&o.ground)key='grab';}else{if(r<.2)key='dsmash';else if(r<.28&&o.dmg<130)key='ftilt';}}
+      else{if(above)key='utilt';else if(r<.12&&o.ground)key='grab';else if(r<.24)key='dtilt';else if(r<.34)key='ftilt';}
+      const pick=key||base;
+      if(q.length>=2&&q[q.length-1]===pick&&q[q.length-2]===pick){const alt=['ftilt','dtilt','utilt','grab','jab'].concat(kill?['dsmash','fsmash']:[]).filter(k=>k!==pick&&(k==='grab'||k==='jab'||f.C.mv[k]));key=alt[(rnd()*alt.length)|0];cnt('unrepeat');}
+      let done=base;
+      if(key==='grab'){I.A=0;I.G=1;I.x=0;I.y=0;done='grab';cnt('grab');}
+      else if(key==='jab'){I.x=0;I.y=0;done='jab';}
+      else if(key&&key!==base&&f.C.mv[key]){if(!above||key==='ftilt'||key==='dtilt')f.face=sd;if(startMove(f,key)){I.A=0;I.x=0;I.y=0;done=key;cnt(key);}}
+      q.push(done);if(q.length>5)q.shift();return I;}}
+  /* the rival is off the stage: go and stand at that ledge, and go out after them */
+  const oOff=!o.ground&&(o.x<g.x-6||o.x>g.x+g.w+6)&&o.st!=='ledge'&&o.st!=='respawn'&&o.y>g.y-140;
+  if(oOff&&free&&f.dmg<120&&t>=.2&&!I.A&&!I.B&&!I.S&&!I.J){const L=ledgeOf(o.x),want=L.x-L.side*22;
+    if(Math.abs(f.x-want)>12){I.x=Math.sign(want-f.x);I.y=0;cnt('egWalk');}
+    else{const dist=Math.abs(o.x-L.x),below=o.y-L.y;I.x=0;
+      if(dist<120&&below>-70&&below<60&&f.jumps>0&&!f.upUsed&&f.C.st&&(f.C.st.aj||0)>=1&&rnd()<.04+.1*t){I.x=L.side;if(!P.J)I.J=1;f._egT=FR;cnt('egJump');}}}
+  return I;}catch(e){E(e);return I;}};
 })();
 
 </script>
