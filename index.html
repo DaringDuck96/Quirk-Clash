@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1202-1841';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1202-1845';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -21888,7 +21888,7 @@ try{if(typeof dmgMod==='function'){const d0=dmgMod;dmgMod=function(a,t,h,o){let 
 /* 2 */
 const NORM=/^(jab[0-9]?|ftilt|utilt|dtilt|fsmash|usmash|dsmash)$/;
 const onStage=g=>{try{return g===STAGE.main||STAGE.plats.indexOf(g)>=0||STAGE.temp.indexOf(g)>=0;}catch(e){return false;}};
-{const s0=step;step=function(){let pre=null;try{if(MF.on&&typeof GS!=='undefined'&&GS==='play'){pre=[];for(const f of F){if(f.ground&&typeof f.ground==='object'&&f.st==='move'&&f.mv&&(NORM.test(f.mv.k)||(f.mv.k==='dash'&&f.ctrl==='cpu')))pre.push([f,f.ground,f.mv]);}}}catch(e){E(e);}
+{const s0=step;step=function(){let pre=null;try{if(MF.on&&typeof GS!=='undefined'&&GS==='play'){pre=[];for(const f of F){if(f.ground&&typeof f.ground==='object'&&f.st==='move'&&f.mv&&(NORM.test(f.mv.k)||(f.ctrl==='cpu'&&f.mv.k!=='uB')))pre.push([f,f.ground,f.mv]);}}}catch(e){E(e);}
   const r=s0.apply(this,arguments);
   try{if(pre)for(const[f,g,m]of pre){if(!f.ground&&f.mv===m&&f.st==='move'&&!(f.hitstun>0)&&!f.dead&&!f.gone&&!f.holder&&onStage(g)&&(f.x<g.x||f.x>g.x+g.w)&&Math.abs(f.y-g.y)<10){f.x=Math.max(g.x+1,Math.min(g.x+g.w-1,f.x));f.y=g.y;f.vy=0;f.vx=0;f.lx=0;f.ground=g;N('lip');}}}catch(e){E(e);}
   return r;};}
@@ -21903,25 +21903,18 @@ MF.safe=function(f,key){const id=f.C.id,g=f.ground;
 {const s0=startMove;startMove=function(f,key){try{if(MF.on&&f&&f.ctrl==='cpu'&&f.C&&typeof GS!=='undefined'&&GS==='play'&&!window.__sim&&!(f.hitstun>0)&&f.st!=='ledge'&&!MF.safe(f,key))return false;}catch(e){E(e);}return s0.apply(this,arguments);};}
 })();
 
-/* human.js — CPUs play more like people.
-   A personality each (from the fighter's own persona, shifted a little every match): how aggressive, how patient, how risky, how defensive, how quick to adapt,
-     and two go-to moves they lean on.
+/* human.js — CPUs play more like people, and how well is set by their level alone. No personalities, moods or favourite moves.
    Habits: they watch what the rival does under pressure (shield, roll, spot dodge, jump, swing back, grab) and how the rival comes in (dash attack, aerial, grab),
-     and start answering the habit: grab the shielder, wait out the roller, anti-air the jumper, shield the masher.
+     and answer the habit: grab the shielder, wait out the roller, anti-air the jumper, shield the masher. Higher levels read sooner and more often.
    Neutral: they sometimes hold their ground, step back or dash-dance to bait a swing, and punish a whiff.
-   Mood: losing a stock tilts them (more reckless, less careful, fewer reads) and it wears off; taking one makes them confident.
-   Mistakes: now and then an input is dropped, more often at low level or when tilted. */
+   Reaction time and dropped inputs scale with level. */
 (function(){
 if(typeof aiInput!=='function'||typeof startMove!=='function')return;
 const HM={err:null,on:true,n:{}};window.HUMAN=HM;const E=e=>{HM.err=HM.err||String(e&&e.stack||e).slice(0,300);};const cnt=k=>{HM.n[k]=(HM.n[k]||0)+1;};
 const lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
-/* [aggression, patience, risk, defence, adapting, showing off] */
-const PERS={bold:[.8,.2,.7,.3,.5,.3],calm:[.4,.8,.3,.6,.8,.1],joker:[.6,.4,.8,.3,.4,.9],shy:[.25,.7,.2,.8,.6,.05],proud:[.6,.5,.6,.4,.6,.8],kind:[.5,.5,.5,.5,.6,.3],grim:[.7,.6,.65,.5,.7,.1],nerd:[.45,.7,.35,.6,1,.15],cool:[.5,.7,.5,.5,.7,.5],wild:[.85,.15,.85,.2,.3,.6]};
-const FAVS=['ftilt','dtilt','utilt','grab','dsmash','jab','fsmash'];
-function mind(f){if(f.hm&&f.hm.C===f.C)return f.hm;const b=PERS[f.C.persona]||PERS.kind,c=v=>clamp(v+(rnd()-.5)*.3,.05,.95),fv=FAVS.filter(k=>k==='grab'||k==='jab'||(f.C.mv&&f.C.mv[k]));
-  return f.hm={C:f.C,agg:c(b[0]),pat:c(b[1]),risk:c(b[2]),def:c(b[3]),adapt:c(b[4]),style:c(b[5]),fav:[fv[(rnd()*fv.length)|0],fv[(rnd()*fv.length)|0]],tilt:0,conf:0,hab:{},seen:{},plan:null,stocks:f.stocks,ost:null};}
+function mind(f){if(f.hm&&f.hm.C===f.C)return f.hm;return f.hm={C:f.C,hab:{},seen:{},plan:null};}
 HM.mind=mind;
-HM.eff=f=>{const h=mind(f),nv=(f.stocks===1&&f.dmg>90)?.25:0;return{agg:clamp(h.agg+h.tilt*.3+h.conf*.1,0,1),pat:clamp(h.pat-h.tilt*.4,0,1),risk:clamp(h.risk+h.tilt*.3-nv*.5,0,1),def:clamp(h.def-h.tilt*.3+nv,0,1),adapt:clamp(h.adapt*(1-h.tilt*.5),0,1),style:h.style,fav:h.fav,tilt:h.tilt};};
+HM.eff=f=>{const t=lvl(f);return{agg:.5,pat:.5,risk:.5,def:.2+.6*t,adapt:t,style:0,fav:[],tilt:0};};
 const G1=['sh','roll','spot','jump','atk','grab'],G2=['a_dash','a_air','a_grab'];
 const habOf=(h,o)=>h.hab[o.id]||(h.hab[o.id]={sh:0,roll:0,spot:0,jump:0,atk:0,grab:0,n:0,a_dash:0,a_air:0,a_grab:0,an:0});
 HM.habOf=(f,o)=>habOf(mind(f),o);
@@ -21933,9 +21926,6 @@ const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
  try{if(!HM.on||!f||f.ctrl!=='cpu'||f.dead||f.gone||GS!=='play')return I;
   const o=opp(f);if(!o||o.dead||o.gone)return I;const h=mind(f),t=lvl(f),g=STAGE.main,P=f.pi||{};
   const dx=o.x-f.x,dy=o.y-f.y,adx=Math.abs(dx),sd=Math.sign(dx)||1;
-  /* mood */
-  if(f.stocks<h.stocks){h.tilt=clamp(h.tilt+((o.stocks>f.stocks)?.35:.2)*(1.3-h.pat),0,1);h.conf=0;cnt('tilt');}h.stocks=f.stocks;
-  if(h.ost!==null&&o.stocks<h.ost){h.conf=clamp(h.conf+.5,0,1);h.tilt*=.6;}h.ost=o.stocks;h.tilt*=.9993;h.conf*=.998;
   const e=HM.eff(f);
   /* watch the rival's habits */
   const hb=habOf(h,o),pv=h.seen[o.id]||(h.seen[o.id]={st:o.st,mv:o.mv});
@@ -21961,7 +21951,7 @@ const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
   if(o.mv&&o.ground&&o.st==='move'){const m=o.mv,d=m.d||{},act=(d.s||0)+(d.a||0),rem=act+(d.r||0)-m.t;
     if(m.t-act>=Math.max(1,react-6)&&rem>=6&&adx<100&&Math.abs(dy)<40&&!(f.hitstun>0)&&rem>=(adx-30)/5+4&&rnd()<.5+.4*t){
       if(adx>36){zero(I);I.x=sd;cnt('whiffRun');return I;}
-      zero(I);f.face=sd;const kill=o.dmg>=95;let k=kill?'fsmash':(rem<12?'grab':(e.fav[0]!=='jab'&&e.fav[0]!=='fsmash'?e.fav[0]:'ftilt'));
+      zero(I);f.face=sd;const kill=o.dmg>=95;let k=kill?'fsmash':(rem<12?'grab':'ftilt');
       if(k==='grab'){I.G=1;cnt('whiffPunish');return I;}if(f.C.mv[k]&&startMove(f,k)){cnt('whiffPunish');return I;}}}
   const oFree=o.ground&&!o.mv&&(o.st==='idle'||o.st==='walk'||o.st==='run'||o.st==='crouch'||o.st==='shield');
   /* read how they come in */
@@ -21977,9 +21967,9 @@ const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
       if(k==='atk'){h.plan={k:'sh',t0:FR,until:FR+14};return zero(I);}
       if(k==='grab'){I.x=0;I.y=0;return I;}}}
   /* neutral: bait */
-  if(oFree&&adx>60&&adx<150&&Math.abs(dy)<40&&!I.S&&rnd()<(.003+.012*e.pat)*(1-e.agg*.5)){const r=rnd();h.plan={k:r<.4?'hold':r<.75?'back':'dd',t0:FR,until:FR+16+((rnd()*22)|0)};cnt('bait_'+h.plan.k);return zero(I);}
+  if(oFree&&adx>60&&adx<150&&Math.abs(dy)<40&&!I.S&&rnd()<.002+.006*t){const r=rnd();h.plan={k:r<.4?'hold':r<.75?'back':'dd',t0:FR,until:FR+16+((rnd()*22)|0)};cnt('bait_'+h.plan.k);return zero(I);}
   /* a dropped input */
-  if(((I.A&&!P.A)||(I.B&&!P.B))&&rnd()<.01+.09*(1-t)+.06*e.tilt){I.A=0;I.B=0;cnt('flub');}
+  if(((I.A&&!P.A)||(I.B&&!P.B))&&rnd()<.01+.09*(1-t)){I.A=0;I.B=0;cnt('flub');}
   return I;}catch(er){E(er);return I;}};
 })();
 
