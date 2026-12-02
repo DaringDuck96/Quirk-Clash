@@ -131,3 +131,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Projectiles: colour trails, glow, muzzle flash and an end burst on every projectile
 - Akio curls into a spinning blue ball for his movement specials; Meisei's effects are paint (brush strokes, drops, splats) instead of rainbow bars.
 - Quirk-matching pass: Moya turns to mist, Hazmat to a toxic surge and gas cloud, Uzi to a slime puddle, Riku shrinks on Pinpoint Dash, Yurei rises as a ghost, Kairi floats under a jellyfish bell, Dawson's grapple line is drawn; smash props for Mushi, Takayoshi, Ai-Chan, Daiichi and Tyko.
+- Heroic Finales, taunts: Meisei pours paint, Tyko fires ten finger lasers, Chuckles laughs in sound waves, Hazmat floods a toxic cloud, Daiichi rains glitter, Twine winds yarn, Zabu whips his ringed tail; the eleven newest fighters get their own Finale glyphs and say their written taunt line; every taunt is circled by the fighter's ability glyphs.
