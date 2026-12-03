@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1203-1338';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1203-1447';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -18899,7 +18899,7 @@ if(SA){const BAG='#f4f0e0',ED='#b8ac94',RD='#d83a3a';
   tweak('bair',d=>{d.sato='backfire';});
   tweak('uair',d=>{for(const h of d.hits){h.ang=88;for(const b of h.b)b[2]*=1.2;}});
   /* per-move tricks */
-  {const up=update;update=function(f,I){const r=up.apply(this,arguments);try{if(f&&f.C===SA&&f.mv){const m=f.mv,d=m.d,k=d.sato;if(k&&m.t===d.s&&!(RW.off&&RW.off[k])){
+  {const up=update;update=function(f,I){const r=up.apply(this,arguments);try{if(f&&f.C===SA&&f.mv){const m=f.mv,d=m.d,k=d.sato;if(k&&m.t===d.s&&!m.v._satoT&&!(RW.off&&RW.off[k])){m.v._satoT=1;
       if(k==='recoil'){if(groundBelow(f.x-f.face*44,f.y-4)){f.vx=-f.face*(f.ground?4.2:2.6);cnt('recoil');}}
       else if(k==='backfire'){const g=STAGE.main,cx=g.x+g.w/2;if(Math.sign(cx-f.x)===f.face){f.vx+=f.face*4.6;f.vy=Math.min(f.vy,0);cnt('backfire');}}
       else if(k==='bumper'){for(const o of foesOf(f)){if(o.st!=='shield'&&o.st!=='shieldstun')continue;if(Math.abs(o.x-(f.x+f.face*26))<30&&Math.abs(o.y-f.y)<44){o.lx=(o.lx||0)+f.face*7;cnt('bumper');}}}}}}catch(e){E(e);}return r;};}
@@ -22039,14 +22039,29 @@ const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
 
 /* bal8.js — the fighters a 180-match sample showed winning well over 60%: one number each, no move added, removed or redesigned.
    Raion: forward tilt starts and recovers slower and does less, and he is launched about 7% further. Hari: Harpoon recovers slower and comes back later; up smash launches slightly less.
-   Raion's forward smash also recovers slower and launches a little less. Hana's Cross Cut recovers slower. Uchuujin: takes nearly normal knockback (0.9 to 0.95). (Tyko, Daiichi, Tenmetsu and Hana are adjusted in their own files.) */
-(function(){if(typeof CH==='undefined')return;const B={err:null,n:0};window.BAL8=B;
+   Raion's forward smash also recovers slower and launches a little less. Hana's Cross Cut recovers slower. Uchuujin: takes nearly normal knockback (0.9 to 0.95). (Tyko, Daiichi, Tenmetsu and Hana are adjusted in their own files.)
+   And the fighters it showed losing: Suzume and Evona finish with their smashes sooner, Pitto's forward smash is quicker, Shukoji hits a little harder,
+   Goiru steers Skyfall further, Kokiri's Fin Spinner climbs higher and he is launched a little less. */
+(function(){if(typeof CH==='undefined')return;const B={err:null,n:0},SUK=1.25,EVK=1.22;window.BAL8=B;
 try{const g=id=>CH.find(c=>c.id===id);
  const ra=g('raion');if(ra&&ra.mv.ftilt){ra.mv.ftilt.r+=6;for(const h of ra.mv.ftilt.hits)h.dmg=Math.round(h.dmg*.85*100)/100;ra.defKb=Math.round(ra.defKb*1.07*1000)/1000;B.n++;}
  const ha=g('hari');if(ha){if(ha.mv.sB){ha.mv.sB.r+=6;ha.mv.sB.cd=55;B.n++;}if(ha.mv.usmash){for(const h of ha.mv.usmash.hits)h.kbg*=.94;B.n++;}}
  const uc=g('uchuu');if(uc){uc.defKb=.92;B.n++;}
  const hn=g('hana');if(hn&&hn.mv.nB){hn.mv.nB.r+=6;B.n++;}
  if(ra&&ra.mv.fsmash){ra.mv.fsmash.r+=6;if(ra.mv.fsmash.fin)ra.mv.fsmash.fin.kbg*=.92;ra.mv.ftilt.s+=2;B.n++;}
+ /* the bottom of the sweep */
+ const kb=(c,k,m)=>{const d=c&&c.mv[k];if(!d)return;for(const h of d.hits)h.kbg*=m;if(d.fin)d.fin.kbg*=m;if(d.finisher)d.finisher.kbg*=m;B.n++;};
+ const dm=(c,k,m)=>{const d=c&&c.mv[k];if(!d)return;for(const h of d.hits)h.dmg=Math.round(h.dmg*m*100)/100;B.n++;};
+ const su=g('suzume');kb(su,'fsmash',SUK);kb(su,'usmash',SUK);
+ if(su){kb(su,'bair',1.12);su.defKb=Math.round(su.defKb*.94*1000)/1000;}
+ const sa=g('sato');if(sa){for(const k of['ftilt','fsmash','usmash','fair','bair','uair','nair','dair'])dm(sa,k,1.09);if(sa.mv.sB&&sa.mv.sB.r>12){sa.mv.sB.r-=5;B.n++;}}
+ const ev=g('evona');kb(ev,'fsmash',EVK);kb(ev,'usmash',EVK);
+ const pi=g('pitto');if(pi&&pi.mv.fsmash){pi.mv.fsmash.s-=3;pi.mv.fsmash.r-=7;B.n++;}
+ const sh=g('shuko');if(sh){dm(sh,'ftilt',1.12);if(sh.mv.ftilt)sh.mv.ftilt.s-=2;dm(sh,'fair',1.1);dm(sh,'nair',1.15);dm(sh,'uair',1.09);}
+ const ko=g('koki');if(ko){ko.defKb=Math.round(ko.defKb*.94*1000)/1000;B.n++;}
+ if(typeof BEH!=='undefined'){
+  if(BEH.skyfall&&BEH.skyfall.tick){const t0=BEH.skyfall.tick;BEH.skyfall.tick=function(f,m,I){const r=t0.apply(this,arguments);try{if(f.mv===m&&m.t>m.d.s&&!f.ground&&I&&!m.v.done)f.vx+=((I.x||0)*3.1-f.vx)*.08;}catch(e){}return r;};}
+  if(BEH.kprop&&BEH.kprop.tick){const t0=BEH.kprop.tick;BEH.kprop.tick=function(f,m,I){const r=t0.apply(this,arguments);try{const d=m.d;if(f.mv===m&&m.t>=d.s&&m.t<d.s+d.a&&f.vy===-2.9)f.vy=-3.4;}catch(e){}return r;};}}
 }catch(e){B.err=String(e);}})();
 
 </script>
