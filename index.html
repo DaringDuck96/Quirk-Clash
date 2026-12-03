@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1203-1550';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1203-1620';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -22216,6 +22216,23 @@ try{const g=id=>CH.find(c=>c.id===id);
  if(typeof BEH!=='undefined'){
   if(BEH.skyfall&&BEH.skyfall.tick){const t0=BEH.skyfall.tick;BEH.skyfall.tick=function(f,m,I){const r=t0.apply(this,arguments);try{if(f.mv===m&&m.t>m.d.s&&!f.ground&&I&&!m.v.done)f.vx+=((I.x||0)*3.1-f.vx)*.08;}catch(e){}return r;};}
   if(BEH.kprop&&BEH.kprop.tick){const t0=BEH.kprop.tick;BEH.kprop.tick=function(f,m,I){const r=t0.apply(this,arguments);try{const d=m.d;if(f.mv===m&&m.t>=d.s&&m.t<d.s+d.a&&f.vy===-2.9)f.vy=-3.4;}catch(e){}return r;};}}
+}catch(e){B.err=String(e);}})();
+
+
+/* bal9.js — after the 2,400-match sweep and a 165-match follow-up on its extremes: one or two numbers each, no move added, removed or redesigned.
+   Down a bit: Bastard is launched 5% further and his forward smash launches 5% less; Oro's forward smash starts and recovers slower; Tai's forward smash recovers slower and launches 5% less.
+   Up a bit: Sanshou is launched less (1.22 to 1.12) and his forward smash comes out sooner; Tomi's forward smash is quicker at both ends; Makiko's forward smash launches further;
+   Kichi's forward smash is quicker and stays out longer, and he is launched 4% less; Kuragari's forward smash launches a little further. */
+(function(){if(typeof CH==='undefined')return;const B={err:null,n:0};window.BAL9=B;
+try{const g=id=>CH.find(c=>c.id===id),fs=id=>{const c=g(id);return c&&c.mv.fsmash;},kb=(d,m)=>{if(!d)return;for(const h of d.hits)h.kbg*=m;const x=d.fin||d.finisher;if(x)x.kbg*=m;B.n++;};
+ const ba=g('bastard');if(ba){ba.defKb=Math.round(ba.defKb*1.05*1000)/1000;kb(ba.mv.fsmash,.95);}
+ let d=fs('oro');if(d){d.s+=1;d.r+=3;B.n++;}
+ d=fs('tai');if(d){d.r+=4;kb(d,.95);}
+ const sn=g('sanshou');if(sn){sn.defKb=1.12;if(sn.mv.fsmash){sn.mv.fsmash.s-=4;B.n++;}}
+ d=fs('tomi');if(d){d.s-=3;d.r-=7;B.n++;}
+ kb(fs('makiko'),1.15);
+ d=fs('kichi');if(d){d.s-=2;d.a+=2;B.n++;}const ki=g('kichi');if(ki){ki.defKb=Math.round(ki.defKb*.96*1000)/1000;B.n++;}
+ kb(fs('kuragari'),1.06);
 }catch(e){B.err=String(e);}})();
 
 </script>

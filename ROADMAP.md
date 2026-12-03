@@ -144,3 +144,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Masks follow the face: the LED faceplate, eye masks, half masks, the muzzle and the visor are contoured to the head with straps, instead of flat rectangles.
 - Dawson's smash attacks show a four-point throwing star instead of a buzz-saw.
 - Costume parts and props audit: Suzume's web whip is a web line (was a metal chain); beards follow the jaw and hair colour; scarves wrap the neck.
+- Balance pass 9 after a full sweep: Bastard, Oro, Tai down a little; Sanshou, Tomi, Makiko, Kichi, Kuragari up a little.
