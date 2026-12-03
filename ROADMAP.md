@@ -145,3 +145,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Dawson's smash attacks show a four-point throwing star instead of a buzz-saw.
 - Costume parts and props audit: Suzume's web whip is a web line (was a metal chain); beards follow the jaw and hair colour; scarves wrap the neck.
 - Balance pass 9 after a full sweep: Bastard, Oro, Tai down a little; Sanshou, Tomi, Makiko, Kichi, Kuragari up a little.
+- Battle music: longer song form (second verse, drum-roll breakdown, bigger final chorus), punchier drums, a limiter; a second song for every stage, picked at random each match.
