@@ -1145,7 +1145,7 @@ function drawHead(L,J,S){const R=L.R,h=L.h,H=J.Hd,t=S.t;const hs=HAIR[L.hairS];c
     polyH(H,h,[3.6,-11.6,5.6,-11.9,6.2,-9.4,4.6,-8,3.2,-9.2],gd,'g',0);dotH(H,h,4.6,-10.2,R.white[4]);
     polyH(H,h,[3.4,-5,12.6,-3.6,12.4,-2,4.2,-3.2],bk,'g',0);lineH(H,h,5.4,-4.3,11.6,-3.3,ramp('#8a8e9a')[3]);}
   if(ex.includes('tophat')){const b=ramp(L.hatC||'#2a48c8'),y=ramp('#f0c030');polyH(H,h,[-5.6,-9,2.4,-10.2,2.6,-8.6,-5.4,-7.4],b,'g');polyH(H,h,[-4,-15.6,1,-16.4,1.6,-9.8,-4.2,-8.8],b,'g');lineH(H,h,-4.1,-10.2,1.5,-11.2,y[3]);ell(H.x+1.6*h,H.y-10.6*h,1.5*h,1.5*h,0,ramp('#6a9aff'),0);sp(H.x-5*h,H.y-10*h,R.white[4]);sp(H.x-6*h,H.y-9*h,R.white[4]);}
-  if(ex.includes('hoodup')){const w=ramp(L.hoodC||'#2a2a32');polyH(H,h,[-8.6,6.4,-9.4,-3,-6.4,-9.8,-.4,-12,5,-10.8,7.6,-7,3,-7.4,-2,-6,-4.4,-1,-4.6,7.4],w,{cx:H.x-3,cy:H.y-4,r:10*h});lineH(H,h,7.4,-7,3,-7.2,w[1]);lineH(H,h,-4.4,-1,-4.6,7,w[1]);}
+  if(ex.includes('hoodup')){const w=ramp(L.hoodC||'#2a2a32');polyH(H,h,[-9.8,7,-10.2,-3,-7.2,-10.4,-.6,-12.8,5.4,-11.4,8.4,-7,6.2,-6.6,2.4,-6.6,-.8,-4,-1.4,0,-1,4.6,1,7.4,4.6,8.4,3,10.2,-6.4,10.2],w,{cx:H.x-3,cy:H.y-4,r:11*h});lineH(H,h,8.2,-7,2.4,-6.6,w[1]);lineH(H,h,2.4,-6.6,-.8,-4,w[1]);lineH(H,h,-.8,-4,-1.4,0,w[1]);lineH(H,h,-1.4,0,-1,4.6,w[1]);lineH(H,h,-1,4.6,1,7.4,w[1]);lineH(H,h,1,7.4,4.6,8.4,w[1]);lineH(H,h,-9,6.6,-2.4,8.6,w[1]);lineH(H,h,-7,-10,-.6,-12.4,w[4]);lineH(H,h,-9.6,-2.6,-9.2,5,w[4]);}
   if(ex.includes('ribbon')){const k=ramp('#16141a');polyH(H,h,[-1,-10,-7,-14,-6.4,-8.4],k,'g');polyH(H,h,[-1,-10,5,-14.4,4.6,-8.6],k,'g');ell(H.x-1*h,H.y-10*h,1.5*h,1.5*h,0,k);}
   if(ex.includes('ledmask')){const k=ramp('#16141a'),n=ramp(L.ledC||'#ff5a2a')[4];polyH(H,h,[-.4,-4.6,7.8,-4.2,7.6,6.4,.2,6.6],k,'g',0);[[1.6,-3],[4.8,-2.9]].forEach(([x,y])=>{lineH(H,h,x,y,x+1.8,y+1.8,n);lineH(H,h,x+1.8,y,x,y+1.8,n);});for(let i=0;i<5;i++)lineH(H,h,1.4+i*1.2,3+(i%2)*1.4,2.6+i*1.2,3+((i+1)%2)*1.4,n);}
   if(ex.includes('halfmask')){const k=ramp(L.maskC||'#16161c');polyH(H,h,[.6,1,7.8,1.2,7.2,6.6,1.6,6.8],k,'g',0);lineH(H,h,2.4,3.4,6.4,3.5,k[3]);}
@@ -1213,7 +1213,7 @@ function drawBack(L,J,S,p){const R=L.R,h=L.h,t=S.t,ex=L.ex||[];
   if(ex.includes('scarf')){const C=J.C,sx=clamp(SWX(S)*2.3,-9,15),sy=clamp(SWY(S)*1.6,-5,12)+Math.abs(sx)*.5,fl2=Math.min(2.4,.9+Math.abs(sx)*.2),sc=L.scarfC||'#c8202c';
     [[-13,8,1.7,.8,ramp(sc),0],[-16,13,1.5,.7,rampB(sc),1.3]].forEach(q=>{let px=C.x-2,py=C.y+2+q[5]*.8;const n=6;for(let i=1;i<=n;i++){const u=i/n,x=C.x-2+(q[0]-sx)*u+Math.sin(t*.15+u*2.4+q[5])*2*u,y=C.y+2+q[5]*.8+(q[1]-2)*u-sy*u*u+Math.sin(t*.42+u*5+q[5])*fl2*1.5*u;capsule(px,py,q[2]-(q[2]-q[3])*(u-1/n),x,y,q[2]-(q[2]-q[3])*u,q[4]);px=x;py=y;}});}
   if(ex.includes('pack')){const c=Math.cos(J.tl),s=Math.sin(J.tl),cx=J.Ch.x-7*h*c,cy=J.Ch.y-7*h*s;poly([cx-4,cy-7,cx+3,cy-8,cx+3,cy+6,cx-4,cy+6],R.white,'g');rectP(cx-3,cy-3,4,2,R.acc[2]);lineP(cx-2,cy-8,cx-4,cy-14,R.silver[2]);sp(cx-4,cy-15,ramp('#ff4060')[3]);}
-  if(L.hairS&&HAIR[L.hairS]){const hd=hairOf(L,S,t);hd.back.forEach(pp=>{polyH(J.Hd,h,pp,L.R.hairB||L.R.hair,'g');strands(J.Hd,h,pp,L.R.hairB||L.R.hair);});}}
+  if(L.hairS&&HAIR[L.hairS]&&!((L.hx||[]).includes('hoodup')||(L.ex||[]).includes('hoodup'))){const hd=hairOf(L,S,t);hd.back.forEach(pp=>{polyH(J.Hd,h,pp,L.R.hairB||L.R.hair,'g');strands(J.Hd,h,pp,L.R.hairB||L.R.hair);});}}
 
 /* ---- weapons ---- */
 function weaponTip(L,J,hand){const len=L.wlen||22,a=J.wa;return{x:hand.x+Math.cos(a)*len*L.h,y:hand.y+Math.sin(a)*len*L.h};}
@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1203-1447';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1203-1525';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -21884,6 +21884,145 @@ const df=drawFighter;drawFighter=function(f){
   return r;};
 })();
 
+/* shuko2.js — SHUKOJI rebuilt as an aerial sword-style fighter made of dust and sand: light, floaty, high jumps, three-hit air combos.
+   Neutral special DUST BOMB (a steered mote that bursts and hardens around rivals), side special SAND STRIKE (up to three aimed lunges as a stream of sand),
+   up special DUST DEVIL (a twister that carries him up, and can go straight into Sand Strike), down special SAND SPLITTER (a counter).
+   The cloak, the Frosted Lens passive and the daze and slow riders are gone. Smoke Hand stays as his down throw and Total Whiteout as his Finale. */
+(function(){
+if(typeof CH==='undefined'||typeof M!=='function'||typeof hit!=='function'||typeof BEH==='undefined')return;
+const C=CH.find(c=>c.id==='shuko');if(!C)return;
+const SK={err:null,use:{}};window.SHUKO=SK;const E=e=>{SK.err=SK.err||String(e&&e.stack||e).slice(0,400);};const use=k=>{SK.use[k]=(SK.use[k]||0)+1;};
+try{
+const SBR=.022,DU='#c8a878',DK='#8a6a44',LT='#f0e4c8',fx=[DU,LT],cl=(v,a,b)=>v<a?a:v>b?b:v;
+const foes=f=>F.filter(o=>o!==f&&!o.dead&&!o.gone&&o.st!=='respawn'&&!(f.team!==undefined&&f.team!==null&&o.team===f.team&&typeof SEL!=='undefined'&&SEL.teams));
+const near=(f,R)=>{let b=null,bd=R;for(const o of foes(f)){const d=Math.hypot(o.x-f.x,(o.y-30)-(f.y-30));if(d<bd){bd=d;b=o;}}return b;};
+Object.assign(C,{q:'Whiteout',d:'Telekinetic control of dust, sand and ash. He fights inside it: riding dust devils, striking as a stream of sand, and hardening dust around anyone he catches.',
+ na:'Jab, neutral air and forward air are three-hit combos: keep pressing Attack. Down air is a plunging spin that bounces off whatever it hits.',
+ role:'Aerial fighter',tip:'Stay in the air. String his three-hit aerials together, chase with Sand Strike, and catch landings with a Dust Bomb.',weak:'Light, so he is launched early, and a missed Sand Strike or Dust Devil leaves him wide open.',
+ trait:'DUST AND SAND: neutral air and forward air continue for three hits when Attack is pressed again. Sand Strike lunges up to three times, each one aimed. Dust Devil can go straight into Sand Strike.',
+ pas:null,impact:null,sig:null,sigT:null,qa:null,style:'trick',defKb:.97,atkM:1,kbM:1,hurt:[15,60],grabR:26});
+delete C.styleT;delete C.feel;delete C.nrm;
+C.st=Object.assign({},C.st,{w:.97,walk:2.1,run:4.5,air:3.0,jump:-9.5,sj:-5.8,dj:-9.3,g:.3,fall:4.0,ff:6.6,aj:1,acc:.3,trac:.72,dash:.72,jsq:3,aacc:.2});
+C.kit=Object.assign({},C.kit,{fx,el:'dust'});
+C.sp=['Dust Bomb (hold and steer it; it hardens around rivals)','Sand Strike (lunge up to three times; aim each one)','Dust Devil (a twister carries him up; B again for Sand Strike)','Sand Splitter (a counter)'];
+/* ---------- three-hit air combos ---------- */
+BEH.shchain={tick(f,m,I){const d=m.d;I=I||{};if(!d.nxk||f.ground||m.t<d.s+d.a-1||m.t>d.s+d.a+9)return;
+  const hitAny=Object.keys(m.hit||{}).length>0,want=f.ctrl==='cpu'?(hitAny&&rnd()<.92):(I.aP||(typeof buf==='function'&&buf(f,'A')));
+  if(want){try{consume(f,'A');}catch(x){}f.mv=null;f.st='air';window.__shc=1;try{startMove(f,d.nxk);}finally{window.__shc=0;}use(d.nxk);}}};
+/* down air: a plunging spin that bounces off what it hits */
+BEH.shdive={tick(f,m,I){const d=m.d;if(m.t<d.s){f.vy=Math.min(f.vy,1);f.vx*=.9;return;}if(m.v.b)return;
+  if(m.t<d.s+d.a){f.vy=7.6;f.vx*=.92;if(Object.keys(m.hit||{}).length>=2){m.v.b=1;f.vy=-6.4;m.t=d.s+d.a;use('diveBounce');}}}};
+const A=(an,s,a,r,h,o)=>M(an,s,a,r,h,Object.assign({lim:'none',fx},o||{}));
+const N={
+ ftilt:A('slashF',6,4,13,hit([[36,-36,14],[16,-36,10]],10.5,3.9,.064,38)),
+ utilt:A('spin',6,12,14,[hit([[0,-64,18],[0,-44,14]],1.1,1,0,90,{ri:3})],{finisher:hit([[0,-68,19]],4.5,4,.062,88)}),
+ dtilt:A('slashLow',5,3,13,hit([[28,-8,11],[14,-8,9]],6,3.4,.03,78)),
+ dash:A('lunge',7,5,18,hit([[30,-34,14],[12,-34,10]],10.5,4.3,.065,45),{imp:[[6,6,0]]}),
+ fsmash:A('slashF',13,4,30,hit([[42,-40,18],[20,-40,12]],16,4.7,.112,38),{charge:1,face:'atk',nm:'DUNE BREAKER'}),
+ usmash:A('slashUp',9,5,28,hit([[6,-78,16],[10,-54,12]],14,4.7,.102,88),{charge:1,face:'atk',nm:'SAND SPIRE'}),
+ dsmash:A('slashDown',14,4,30,[hit([[28,-8,15]],13.5,4.6,.096,58),hit([[-28,-8,15]],13.5,4.6,.096,122)],{charge:1,face:'atk',nm:'DUST SLAM'}),
+ nair:A('spin',4,5,14,hit([[0,-34,23]],4.5,3,.01,62),{ll:7,beh:'shchain',nxk:'nair2'}),
+ nair2:A('slashF',3,5,14,hit([[20,-34,18],[-10,-34,14]],3.5,3,.01,62),{ll:7,beh:'shchain',nxk:'nair3'}),
+ nair3:A('spin',4,6,18,hit([[0,-34,27]],7,4.3,.078,48),{ll:9}),
+ fair:A('slashF',6,4,14,hit([[28,-36,15],[12,-36,10]],5,3.2,.012,52),{ll:8,beh:'shchain',nxk:'fair2'}),
+ fair2:A('slashUp',4,4,14,hit([[28,-40,15],[12,-44,11]],4,3.2,.012,62),{ll:8,beh:'shchain',nxk:'fair3'}),
+ fair3:A('slashDown',5,5,20,hit([[30,-30,16],[12,-30,11]],8,4.6,.094,42),{ll:11}),
+ bair:A('slashF',8,4,18,hit([[-30,-34,15],[-12,-34,10]],12,4.6,.098,140),{ll:9}),
+ uair:A('slashUp',6,6,14,hit([[4,-66,16],[10,-48,12],[-10,-52,12]],8.5,3.8,.06,88),{ll:8}),
+ dair:A('spin',10,26,16,[hit([[0,-8,16],[0,-30,14]],1.4,1,0,270,{ri:4})],{ll:16,beh:'shdive'})};
+for(const k in N)C.mv[k]=N[k];
+for(const k of['jab1','jab2','jab3','fthrow','bthrow','uthrow'])if(C.mv[k]){const d=C.mv[k];d.fx=fx;for(const h of d.hits||[]){delete h.qk;if(k[0]==='j')h.dmg=Math.round(h.dmg*1.2*10)/10;}delete d.qn;}
+/* ---------- Neutral-B: DUST BOMB ---------- */
+function bombBurst(e,c){if(e.boom)return;e.boom=e.t;e.life=e.t+16;e.vx=0;e.vy=0;const f=e.owner,k=cl(c/80,0,1),R=24+k*26;e.R=R;
+  if(f)for(const o of foes(f)){if(intangible(o))continue;if(Math.hypot(o.x-e.x,(o.y-30)-e.y)>R+12)continue;
+    const r=applyHit(o,{dmg:8+k*10,bkb:3.4,kbg:.03+k*.062,ang:82,eff:'freeze',fx},Math.sign(o.x-e.x)||f.face,f,{proj:1});if(r!=='miss'&&o.frozen>0){o._dustEnc=FR+o.frozen+2;use('encase');}}
+  try{sfx(k>.6?'boom':'zap');}catch(x){}FXL.push({k:'ring',x:e.x,y:e.y,t:0,col:DU,r0:R*.5,life:14});use('bomb');}
+EK.shbomb={init(e,f){e.dmg=0;e.fx=fx;e.c=0;e.g=0;e.vx=f.face*2.4;e.vy=0;},
+  upd(e){const f=e.owner;if(e.boom){e.vx=0;e.vy=0;if(e.t-e.boom>14)e.alive=false;return;}
+    const live=f&&f.mv&&f.mv.k==='nB'&&f.mv.v.e===e&&!f.mv.v.rel;if(!live){if(f&&f.mv&&f.mv.k==='nB'&&f.mv.v.e===e)bombBurst(e,e.c);else{e.alive=false;for(let i=0;i<6;i++)part(e.x,e.y,(rnd()-.5)*3,(rnd()-.5)*3,12,DU,2,.1);}return;}
+    e.c=Math.min(80,e.c+1);e.r=5+e.c*.14;},
+  draw(e){if(e.boom){const k=(e.t-e.boom)/14,R=e.R||30;X.save();X.globalAlpha=1-k;wdisc(e.x,e.y,R*(.6+.5*k),DK);wdisc(e.x,e.y,R*(.5+.5*k),DU);wdisc(e.x,e.y,R*.3*(1-k),LT);X.restore();
+      for(let i=0;i<3;i++){const a=srnd(i+e.t)*TAU;part(e.x+Math.cos(a)*R*.6,e.y+Math.sin(a)*R*.6,Math.cos(a)*2,Math.sin(a)*2,10,i%2?DU:DK,2,.05);}return;}
+    const r=e.r||5;for(let i=0;i<7;i++){const a=e.t*.3+i*TAU/7,rr=r+3+Math.sin(e.t*.4+i)*2;wdisc(e.x+Math.cos(a)*rr,e.y+Math.sin(a)*rr*.8,1.6,i%2?DK:DU);}wdisc(e.x,e.y,r+1.2,DK);wdisc(e.x,e.y,r,DU);wdisc(e.x-r*.3,e.y-r*.3,r*.35,LT);}};
+BEH.shbomb={tick(f,m,I){const d=m.d,v=m.v;I=I||{};if(f.ground)f.vx*=.8;if(m.t<d.s)return;
+  if(!v.e&&!v.rel){v.e=spawnEnt(f,{k:'shbomb',life:140,r:5,dist:24,dy:-40});use('bombStart');}
+  const e=v.e;if(v.rel||!e||!e.alive||e.boom){if(m.t<d.s+d.a)m.t=d.s+d.a;return;}
+  let ix=I.x||0,iy=I.y||0,hold=!!I.B;
+  if(f.ctrl==='cpu'){const o=near({x:e.x,y:e.y+30},400);if(o){const dx=o.x-e.x,dy=(o.y-30)-e.y,R=24+cl(e.c/80,0,1)*26;iy=cl(dy/30,-1,1);ix=cl(dx/60,-1,1);hold=!(Math.hypot(dx,dy)<R*.8&&e.c>=10)&&e.c<78;}else hold=e.c<30;}
+  e.vx+=((f.face*2.4+ix*1.4)-e.vx)*.2;e.vy+=(iy*2.6-e.vy)*.2;
+  if(hold&&e.c<80){m.t=d.s;return;}
+  v.rel=1;bombBurst(e,e.c);m.t=d.s+d.a;}};
+C.mv.nB=A('cast',9,2,24,null,{beh:'shbomb',face:'atk',nm:'DUST BOMB'});
+/* ---------- Side-B: SAND STRIKE ---------- */
+BEH.shstrike={tick(f,m,I){const d=m.d,v=m.v;I=I||{};if(m.t<d.s){f.vx*=.7;if(!f.ground)f.vy=Math.min(f.vy,.6);return;}
+  if(v.ph===undefined){v.ph=0;v.n=0;}
+  const begin=()=>{let dx=Math.abs(I.x||0)>.4?Math.sign(I.x):0,dy=Math.abs(I.y||0)>.4?Math.sign(I.y):0;
+    if(!dx&&!dy||f.ctrl==='cpu'){const o=near(f,170);if(o&&(f.ctrl!=='cpu'||!f._shRec)){dx=o.x-f.x;dy=(o.y-30)-(f.y-30);}else if(!dx&&!dy){dx=f.face;dy=0;}}
+    if(f.ground&&dy>0)dy=0;const l=Math.hypot(dx,dy)||1;v.dx=dx/l;v.dy=dy/l;if(Math.abs(v.dx)>.2)f.face=Math.sign(v.dx);v.t0=m.t0=FR;v.k=0;v.hitL={};v.ph=1;if(v.dy<-.1)f.ground=null;try{sfx('swing');}catch(x){}use('strike'+(v.n+1));};
+  if(v.ph===0)begin();
+  if(v.ph===1){v.k++;const sp=11.5;f.vx=v.dx*sp;f.vy=f.ground?0:v.dy*sp;const last=v.n>=2;
+    for(const o of foes(f)){if(v.hitL[o.id]||intangible(o))continue;if(Math.hypot(o.x-f.x,(o.y-30)-(f.y-30))>30)continue;v.hitL[o.id]=1;v.any=1;
+      applyHit(o,last?{dmg:9,bkb:4.8,kbg:.108,ang:42,fx}:{dmg:5.6,bkb:2.6,kbg:0,ang:v.dy<-.3?70:35,fx},Math.sign(v.dx)||f.face,f,{});}
+    if(v.k>=9){v.ph=2;v.w=0;}m.t=d.s;return;}
+  if(v.ph===2){v.w++;f.vx*=.6;f.vy=f.ground?0:Math.min(f.vy*.6,.4);const more=v.n<2&&v.w>=2&&(f.ctrl==='cpu'?((v.any||f._shRec)&&v.w>=4):(I.bP||(typeof buf==='function'&&buf(f,'B'))));
+    if(more){try{consume(f,'B');}catch(x){}v.n++;v.any=0;begin();m.t=d.s;return;}
+    if(v.w>=13||v.n>=2){v.ph=3;m.t=d.s+d.a;return;}m.t=d.s;return;}}};
+C.mv.sB=A('lunge',5,2,14,null,{beh:'shstrike',helpless:1,face:'atk',nm:'SAND STRIKE'});
+/* ---------- Up-B: DUST DEVIL ---------- */
+BEH.shdevil={tick(f,m,I){const d=m.d,v=m.v;I=I||{};if(m.t<d.s){f.vx*=.8;return;}
+  if(m.t===d.s){f.vy=-11.4;f.ground=null;f.vx=(I.x||0)*2.4;use('devil');}
+  if(m.t>d.s&&m.t<d.s+14)f.vy=Math.min(f.vy,-6.2);f.vx+=((I.x||0)*2.6-f.vx)*.12;
+  if(m.t>=d.s+12&&m.t<d.s+d.a+d.r-2&&!f._shSS){const g=STAGE.main,cpuWant=f.ctrl==='cpu'&&(f.x<g.x-10||f.x>g.x+g.w+10||f.y>g.y+10);
+    if(cpuWant||((I.bP||(typeof buf==='function'&&buf(f,'B')))&&Math.abs(I.x||0)>.3)){try{consume(f,'B');}catch(x){}f._shSS=1;f._shRec=cpuWant?1:0;f.mv=null;f.st='air';
+      if(cpuWant){const cx=g.x+g.w/2;I.x=Math.sign(cx-f.x);I.y=f.y>g.y-20?-1:0;}window.__shc=1;try{startMove(f,'sB');}finally{window.__shc=0;}use('devilToStrike');}}}};
+C.mv.uB=A('spin',5,18,16,[hit([[0,-34,25]],1.5,1,0,88,{ri:3})],{beh:'shdevil',finisher:hit([[0,-46,27]],5,4.5,.078,80),helpless:1,nm:'DUST DEVIL'});
+/* ---------- Down-B: SAND SPLITTER ---------- */
+C.mv.dB=A('counter',4,24,22,null,{beh:'counter',bp:{f0:4,f1:26,mode:'dodge',mult:1.3},nm:'SAND SPLITTER'});
+/* the sand-strike chain is once per airtime; a CPU steering Sand Strike home aims at the stage, not at a rival */
+{const up=update;update=function(f,I){const r=up.apply(this,arguments);try{if(f&&f.C===C){if(f.ground||f.st==='ledge'){f._shSS=0;f._shRec=0;}
+    if(f.ctrl==='cpu'&&f.mv&&f.mv.k==='sB'&&f.mv.t<=1&&!f.ground){const g=STAGE.main;f._shRec=(f.x<g.x-10||f.x>g.x+g.w+10)?1:0;}}}catch(e){E(e);}return r;};}
+if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};try{if(!f||f.C!==C||f.ctrl!=='cpu'||f.dead)return I;const m=f.mv,g=STAGE.main;
+    if(m&&m.k==='sB'&&f._shRec){const cx=g.x+g.w/2;I.x=Math.sign(cx-f.x);I.y=f.y>g.y-10?-1:0;}
+    const o=typeof opp==='function'?opp(f):null;if(!o||m||o.st==='respawn'||o.dead)return I;const dx=o.x-f.x,dy=o.y-f.y,adx=Math.abs(dx),over=f.x>g.x+30&&f.x<g.x+g.w-30,oOn=o.x>g.x&&o.x<g.x+g.w;
+    const go=k=>{f.face=Math.sign(dx)||f.face;f.cds={};if(startMove(f,k)){I.A=0;I.B=0;I.J=0;I.S=0;I.x=0;I.y=0;use('cpu_'+k);return true;}return false;};
+    if(f.ground){
+      if(o.mv&&o.mv.d&&(o.mv.d.s||0)>=10&&o.mv.t>=4&&o.mv.t<o.mv.d.s-2&&adx<64&&Math.abs(dy)<40&&o.face===Math.sign(f.x-o.x)&&o.mv!==f._shSeen){f._shSeen=o.mv;if(rnd()<.12+.2*((f.lvl||1)/9)&&go('dB'))return I;}
+      if(adx<44&&dy<-28&&dy>-110&&rnd()<.05&&go('uB'))return I;
+      if(oOn&&adx>56&&adx<170&&Math.abs(dy)<46&&rnd()<SBR&&go('sB'))return I;
+      if(oOn&&adx>100&&adx<230&&Math.abs(dy)<60&&rnd()<.012&&go('nB'))return I;}
+    else if(over&&oOn&&f.y<g.y-12&&adx>40&&adx<150&&Math.abs(dy)<80&&rnd()<SBR*.8&&go('sB'))return I;
+  }catch(e){E(e);}return I;};}
+/* ---------- looks: dust on every swing, the twister, the sand stream, the hardened shell ---------- */
+const SW={ftilt:[0,-36,34,-.9,.9],fsmash:[0,-40,44,-1.1,1.1],dash:[0,-34,32,-.7,.7],dtilt:[0,-10,30,-.2,.5],usmash:[0,-44,40,-2.6,-.5],uair:[0,-44,34,-2.7,-.4],fair:[0,-36,32,-.9,.9],fair2:[0,-38,32,-1.6,.3],fair3:[0,-34,34,-.4,1.5],bair:[0,-34,34,2.2,4.1],nair2:[0,-34,30,-1,1]};
+const RING={nair:22,nair3:28,utilt:20,dair:18};
+if(typeof drawFighter==='function'){const df=drawFighter;drawFighter=function(f){
+  let hide=false;try{hide=f&&f.C===C&&f.mv&&f.mv.k==='sB'&&f.mv.v.ph===1;}catch(e){}
+  if(hide){try{const p=(typeof interpPos==='function'?interpPos(f):f)||f,v=f.mv.v,x=p.x,y=p.y-30;X.save();X.globalCompositeOperation='source-over';
+      for(let i=0;i<16;i++){const u=i/16,ox=-v.dx*u*70+(srnd(i+FR)-.5)*12*(1-u*.3),oy=-v.dy*u*70+(srnd(i*3+FR)-.5)*12;X.globalAlpha=(1-u)*.9;wdisc(x+ox,y+oy,(1-u)*7+1.5,i%3?DU:(i%2?DK:LT));}
+      X.globalAlpha=1;wdisc(x+v.dx*8,y+v.dy*8,8,DK);wdisc(x+v.dx*8,y+v.dy*8,6.5,DU);wl(LT,x-v.dx*10,y-v.dy*10,x+v.dx*26,y+v.dy*26,2.4);X.restore();if(typeof GS!=='undefined'&&GS==='play'&&FR%2===0)part(x,y,-v.dx*2+(rnd()-.5)*2,-v.dy*2+(rnd()-.5)*2,12,DU,2,.08);}catch(e){E(e);}return;}
+  const r=df.apply(this,arguments);
+  try{if(f&&!f.dead&&!f.gone&&typeof X!=='undefined'){
+    if(f._dustEnc&&f.frozen>0&&FR<f._dustEnc+4){const p=(typeof interpPos==='function'?interpPos(f):f)||f,x=p.x,y=p.y-30;X.save();X.globalCompositeOperation='source-over';X.globalAlpha=.92;
+      const pts=[];for(let i=0;i<9;i++){const a=i*TAU/9,rr=(i%2?24:29)+srnd(i+f.id*7)*4;pts.push(x+Math.cos(a)*rr*.72,y+Math.sin(a)*rr*1.22);}wpoly(DK,pts);
+      const p2=[];for(let i=0;i<9;i++){const a=i*TAU/9,rr=(i%2?21:26)+srnd(i+f.id*7)*4;p2.push(x+Math.cos(a)*rr*.72,y+Math.sin(a)*rr*1.22);}wpoly(DU,p2);
+      X.globalAlpha=.9;wl(DK,x-8,y-22,x-2,y-6,1.6);wl(DK,x-2,y-6,x-9,y+8,1.6);wl(DK,x+6,y-14,x+12,y+4,1.6);wl(LT,x-12,y-26,x-4,y-30,1.6);X.restore();}
+    if(f.C===C&&f.mv){const m=f.mv,d=m.d,k=m.k,p=(typeof interpPos==='function'?interpPos(f):f)||f,t=m.t;X.save();X.globalCompositeOperation='source-over';
+      if(k==='uB'&&t>=d.s){const a=Math.max(0,1-Math.max(0,t-d.s-d.a)/10);for(let i=0;i<9;i++){const u=i/8,yy=p.y+6-u*78,w=6+u*22+Math.sin(t*.5+i)*3,ph=t*.6+i*.9;X.globalAlpha=a*(.75-u*.35);X.strokeStyle=i%2?DU:DK;X.lineWidth=3.2-u*1.4;X.beginPath();X.ellipse(p.x+Math.sin(ph)*4,yy,w,w*.28,0,0,TAU);X.stroke();
+          X.globalAlpha=a;wdisc(p.x+Math.cos(ph)*w,yy+Math.sin(ph)*w*.28,1.8,LT);}if(typeof GS!=='undefined'&&GS==='play'&&t%2===0)part(p.x+(rnd()-.5)*30,p.y,(rnd()-.5)*3,-2-rnd()*2,14,DU,2,.05);}
+      const s=SW[k];if(s&&t>=d.s-1&&t<=d.s+d.a+3){const u=cl((t-d.s+1)/(d.a+1),0,1),a0=s[3],a1=s[3]+(s[4]-s[3])*u,cx=p.x+f.face*s[0],cy=p.y+s[1],R=s[2],al=t>d.s+d.a?Math.max(0,1-(t-d.s-d.a)/3):1;
+        for(let j=0;j<3;j++){X.globalAlpha=al*(.85-j*.25);X.strokeStyle=j===0?LT:j===1?DU:DK;X.lineWidth=5-j*1.2;X.lineCap='round';X.beginPath();const st=Math.max(a0,a1-(1.1-j*.2));for(let q=0;q<=8;q++){const an=st+(a1-st)*q/8,px=cx+f.face*Math.cos(an)*(R-j*3),py=cy+Math.sin(an)*(R-j*3);q?X.lineTo(px,py):X.moveTo(px,py);}X.stroke();}
+        if(typeof GS!=='undefined'&&GS==='play'&&t%2===0)part(cx+f.face*Math.cos(a1)*R,cy+Math.sin(a1)*R,f.face*(rnd()*2),-rnd()*2,10,DU,1.8,.12);}
+      const rg=RING[k];if(rg&&t>=d.s&&t<=d.s+d.a+2){for(let i=0;i<10;i++){const an=t*.7+i*TAU/10;X.globalAlpha=.8;wdisc(p.x+Math.cos(an)*rg*1.15,p.y-34+(k==='utilt'?-26:0)+Math.sin(an)*rg*(k==='dair'?.9:.55),2.4,i%3?DU:(i%2?DK:LT));}}
+      if(k==='dB'&&t>=4&&t<=26){for(let i=0;i<12;i++){const yy=p.y-((t*3+i*11)%60);X.globalAlpha=.7;wdisc(p.x+Math.sin(i*2.1+t*.2)*14,yy,1.8,i%2?DU:DK);}}
+      X.restore();}}}catch(e){E(e);}
+  return r;};}
+if(typeof spriteState==='function'){const ss=spriteState;spriteState=function(f){const S=ss.apply(this,arguments);try{if(f&&f._dustEnc&&f.frozen>0&&FR<f._dustEnc+4)S.tint=['#b89868',.6];}catch(e){}return S;};}
+/* ---------- text ---------- */
+if(typeof GTXT!=='undefined')GTXT.shuko=['Dust Bomb: hold B to send out a mote of dust and steer it up or down as it drifts forward; it grows as you hold. Let go and it bursts, hardening around anyone it catches and holding them before it cracks and launches them. He cannot move while steering it.','Sand Strike: he dissolves into a stream of sand and lunges. Press B again for a second and a third lunge, and hold a direction to aim each one; with no direction held it goes for the nearest rival. The third lunge launches. In the air it leaves him helpless.','Dust Devil: a twister carries him upward, dragging rivals with it and throwing them off the top. Press B with a direction near the top to go straight into Sand Strike, once per airtime.','Sand Splitter: a counter. If he is struck while braced he scatters into sand, lets the hit pass, and re-forms behind the attacker with a blow that is harder the stronger the hit he took.',(GTXT.shuko&&GTXT.shuko[4])||''];
+try{if(typeof TUNE!=='undefined'&&TUNE.shuko){TUNE.shuko.role=C.role;TUNE.shuko.tip=C.tip;}}catch(e){}
+}catch(e){E(e);}
+})();
+
 /* mechfix.js — fight mechanics check-up.
    1. Stale moves were counted twice: once by the Smash-style queue (kept) and again by a consecutive-use penalty that also counted whiffs.
       The second penalty no longer weakens damage or knockback, so a move bottoms out where Smash puts it instead of at well under half.
@@ -21903,7 +22042,7 @@ const onStage=g=>!!g&&typeof g.x==='number'&&typeof g.w==='number'&&typeof g.y==
   try{if(pre)for(const[f,g,m]of pre){if(!f.ground&&f.mv&&(f.mv===m||(m===null&&f.mv.t<=2&&f.mv.k!=='uB'&&!/^(nair|fair|bair|uair|dair)$/.test(f.mv.k)))&&f.st==='move'&&!(f.hitstun>0)&&!f.dead&&!f.gone&&!f.holder&&onStage(g)&&(f.x<g.x||f.x>g.x+g.w)&&Math.abs(f.y-g.y)<10){f.x=Math.max(g.x+1,Math.min(g.x+g.w-1,f.x));f.y=g.y;f.vy=0;f.vx=0;f.lx=0;f.ground=g;N('lip');}}}catch(e){E(e);}
   return r;};}
 /* 3 */
-const RUN={"raion":{"sB":118},"akio":{"nB":154,"dB":202},"hikari":{"sB":132},"ryuko":{"sB":129},"aichan":{"sB":80},"aria":{"sB":102},"bisu":{"sB":139},"chris":{"sB":118},"conor":{"sB":235},"daiichi":{"sB":167},"ginko":{"sB":156},"hana":{"sB":124},"hazmat":{"sB":119},"homura":{"sB":161},"kal":{"sB":124},"kichi":{"sB":127},"kimiko":{"sB":166},"kitsu":{"sB":205},"koki":{"nB":100},"kuragari":{"sB":135},"mushi":{"nB":100,"sB":141},"okane":{"sB":97},"oro":{"sB":86},"riku":{"nB":120},"sanshou":{"dB":135},"sato":{"sB":170},"shiki":{"sB":93},"soran":{"sB":123},"sota":{"sB":90},"tamashi":{"sB":152},"twine":{"sB":148},"yado":{"sB":121},"zabu":{"sB":114}},AIR={"raion":{"sB":[185,40,0,74],"dB":[239,50,0,0],"fair":[207,44,0,0],"dair":[207,44,0,0]},"toguchi":{"nB":[150,36,0,0],"sB":[249,80,0,70],"dair":[160,38,0,0]},"akio":{"nB":[143,54,0,239],"sB":[-57,46,0,238],"dB":[164,37,1,163],"dair":[330,69,1,0]},"shuko":{"dB":[7,6,1,0],"nair":[7,6,1,0],"fair":[7,6,1,0],"bair":[7,6,1,0],"uair":[7,6,1,0],"dair":[7,6,1,0]},"minato":{"nB":[232,57,0,0],"sB":[186,47,0,0],"dB":[227,56,0,0]},"sai":{"sB":[185,43,0,0],"dB":[200,46,0,0]},"hikari":{"sB":[57,28,0,133],"dB":[247,48,0,0],"dair":[330,67,1,0]},"rei":{"nB":[185,43,0,0],"dB":[175,41,0,0]},"ryuko":{"sB":[129,35,0,126],"dB":[217,38,0,0],"nair":[224,39,0,0],"fair":[265,45,0,0],"bair":[251,43,0,0],"uair":[170,31,0,0],"dair":[330,66,1,0]},"aichan":{"nB":[157,33,0,0],"sB":[106,38,0,80],"dair":[169,35,0,0]},"akemi":{"sB":[93,27,0,86],"dB":[330,12,1,-100]},"ali":{"sB":[155,44,0,0]},"aria":{"sB":[155,37,0,113],"dB":[210,48,0,0],"dair":[306,72,1,0]},"ash":{"nB":[201,43,0,0],"dair":[330,71,1,0]},"aya":{"sB":[165,56,0,0],"dB":[173,92,0,0],"nair":[169,37,0,0],"fair":[174,38,0,0],"bair":[245,51,0,0],"uair":[196,42,0,0],"dair":[196,42,0,0]},"ayame":{"sB":[36,40,0,194]},"bastard":{"sB":[164,39,1,112],"dair":[169,39,0,0]},"bentou":{"nB":[150,36,0,0],"dB":[205,47,0,0]},"bisu":{"nB":[175,41,0,0],"sB":[164,39,1,133],"fair":[150,36,0,0],"dair":[190,44,0,0]},"hippo":{"nB":[160,38,0,0],"sB":[330,10,1,-200]},"bryson":{"sB":[65,34,0,81],"dB":[175,41,0,0],"dair":[160,38,0,0]},"chiyoki":{"nB":[223,47,0,0],"sB":[174,38,0,0],"dB":[229,48,0,0]},"chris":{"sB":[85,47,0,120],"dair":[185,40,0,0]},"chuckles":{"sB":[172,39,0,0],"dB":[151,35,0,0],"dair":[330,75,1,0]},"conor":{"sB":[73,60,0,236],"dB":[330,71,1,0],"fair":[170,40,0,0],"bair":[150,36,0,0]},"daiichi":{"sB":[126,50,0,165],"dB":[169,36,0,0],"dair":[163,35,0,0]},"daku":{"nB":[158,35,0,0],"sB":[164,37,1,129]},"dawson":{"sB":[51,33,0,150]},"emi":{"sB":[44,40,0,158],"dB":[153,48,0,0],"dair":[230,70,1,0]},"evona":{"sB":[8,11,1,34],"dB":[222,55,0,0],"dair":[292,72,1,0]},"ginko":{"nB":[200,46,0,0],"sB":[68,44,0,157],"dB":[200,46,0,0],"dair":[185,43,0,0]},"goiru":{"nB":[320,70,0,0],"sB":[180,42,0,0],"dB":[215,49,0,32],"dair":[330,75,1,0]},"gomi":{"nB":[150,36,0,0],"sB":[170,40,0,0],"fair":[170,40,0,0],"bair":[150,36,0,0],"uair":[155,37,0,0],"dair":[200,46,0,0]},"hana":{"sB":[81,43,0,126],"dB":[218,46,0,0]},"hari":{"dair":[330,76,1,0]},"hatsuko":{"nB":[242,47,0,0],"sB":[230,45,0,0],"dB":[230,45,0,0],"nair":[165,34,0,0],"fair":[177,36,0,0],"bair":[159,33,0,0],"uair":[153,32,0,0],"dair":[330,65,1,0]},"hazmat":{"sB":[75,39,0,121],"dair":[330,73,1,0]},"homura":{"nB":[174,38,0,0],"sB":[79,48,0,164],"dB":[158,35,0,0],"dair":[174,38,0,0]},"ichigo":{"dair":[155,37,0,0]},"ivan":{"nB":[185,40,0,0],"sB":[229,48,0,0],"dB":[278,57,0,0],"nair":[158,35,0,0],"fair":[179,39,0,0],"bair":[152,34,0,0],"dair":[245,51,0,0]},"jack":{"sB":[59,29,0,70]},"kairi":{"dB":[174,57,0,0]},"kal":{"nB":[212,45,0,0],"sB":[57,34,0,125]},"keanu":{"nB":[185,40,0,0],"sB":[196,42,0,0],"dB":[207,44,0,0],"nair":[152,34,0,0],"fair":[185,40,0,0],"bair":[169,37,0,0],"dair":[218,46,0,0]},"kichi":{"nB":[185,40,0,0],"sB":[72,38,0,129],"dB":[250,52,0,0],"dair":[196,42,0,0]},"kimiko":{"sB":[52,50,0,166],"dB":[163,42,0,0]},"kitsu":{"sB":[47,54,0,202],"dB":[177,45,0,0]},"koki":{"nB":[238,41,0,58],"sB":[231,40,0,0],"nair":[190,34,0,0],"fair":[224,39,0,0],"bair":[217,38,0,0],"uair":[170,31,0,0],"dair":[265,45,0,0]},"kongu":{"sB":[279,50,0,19],"dB":[330,52,1,0],"nair":[216,40,0,0],"fair":[279,50,0,0],"uair":[152,30,0,0],"dair":[212,47,1,0]},"kora":{"sB":[43,28,0,75],"dB":[184,51,0,0]},"kouji":{"dB":[200,46,0,0]},"kuragari":{"sB":[53,30,0,136],"dB":[163,36,0,0],"dair":[323,65,1,0]},"kurai":{"dB":[253,67,1,-216],"dair":[259,71,1,0]},"maho":{"sB":[150,36,0,0],"dB":[215,49,0,0]},"makiko":{"dB":[177,45,0,0],"dair":[154,40,0,0]},"marina":{"dair":[271,79,1,0]},"maya":{"nB":[185,40,0,0],"sB":[158,35,0,0]},"meisei":{"dair":[330,77,1,0]},"mia":{"sB":[180,42,0,0],"dB":[330,73,1,0]},"moya":{"sB":[34,34,0,135]},"mushi":{"nB":[192,41,0,54],"sB":[276,57,1,79],"dB":[330,71,1,0],"nair":[181,39,0,0],"fair":[170,37,0,0],"dair":[236,49,0,0]},"okane":{"nB":[245,50,1,0],"sB":[73,38,0,109],"dair":[311,75,1,0]},"oliver":{"sB":[160,38,0,0],"fair":[220,50,0,0],"dair":[150,36,0,0]},"oro":{"nB":[177,36,0,0],"sB":[87,34,0,89],"dB":[177,36,0,0]},"pitto":{"sB":[219,50,0,0],"dB":[214,49,0,0]},"ray":{"nB":[169,37,0,0],"sB":[174,38,0,0],"nair":[158,35,0,0],"dair":[201,43,0,0]},"riku":{"nB":[81,41,0,123],"dair":[274,66,1,0]},"ryo":{"nB":[158,35,0,0],"sB":[66,30,0,71],"fair":[152,34,0,0],"uair":[152,34,0,0],"dair":[330,70,1,0]},"sanshou":{"nB":[330,55,1,0],"sB":[299,50,0,41],"dB":[220,33,1,71],"nair":[224,39,0,0],"fair":[272,46,0,0],"bair":[224,39,0,0],"uair":[224,39,0,0],"dair":[330,63,1,0]},"sarah":{"dB":[159,45,0,0]},"sato":{"sB":[104,51,0,174],"dB":[168,43,0,0]},"shi":{"dB":[218,54,0,0]},"shiki":{"nB":[218,43,0,0],"sB":[99,46,0,102],"dB":[200,40,0,0],"fair":[171,35,0,0],"bair":[171,35,0,0],"dair":[206,41,0,0]},"sota":{"nB":[276,53,1,66],"sB":[91,34,0,96],"dair":[171,35,0,0]},"suze":{"dair":[251,74,1,0]},"suzume":{"nB":[190,41,0,0],"sB":[169,37,0,0],"dB":[218,46,0,0]},"takeshi":{"nB":[165,39,0,0],"sB":[180,42,0,0],"dB":[250,56,0,0],"dair":[301,71,1,0]},"tamashi":{"sB":[60,36,0,113],"dair":[330,79,1,0]},"taru":{"sB":[160,38,0,0],"dB":[180,42,0,0],"dair":[160,38,0,0]},"tatsuya":{"sB":[75,36,0,72],"dB":[330,73,1,0],"dair":[155,37,0,0]},"tenmetsu":{"dB":[160,38,0,0],"dair":[330,72,1,0]},"tiki":{"sB":[196,42,0,0],"dB":[223,47,0,0],"dair":[330,70,1,0]},"tomi":{"nB":[225,51,0,0],"sB":[235,53,0,0],"dB":[175,41,0,0],"dair":[175,41,0,0]},"torabi":{"nB":[288,59,0,0],"sB":[169,37,0,0],"nair":[169,37,0,0],"fair":[174,38,0,0],"bair":[152,34,0,0],"dair":[207,44,0,0]},"tori":{"dair":[323,65,1,0]},"trunks":{"sB":[60,58,0,319],"dB":[330,68,1,0],"nair":[182,40,0,0],"fair":[182,40,0,0],"bair":[166,37,0,0],"dair":[330,74,1,0]},"tsuki":{"nB":[169,37,0,0],"sB":[196,42,0,0],"dB":[185,40,0,0]},"twine":{"nB":[160,40,0,0],"sB":[56,36,0,149],"dair":[316,78,1,0]},"tyko":{"sB":[206,42,0,0],"dB":[218,44,0,0]},"uzi":{"nB":[158,35,0,0],"sB":[174,38,0,0],"dB":[164,37,1,143],"dair":[330,72,1,0]},"yado":{"nB":[150,36,0,0],"sB":[73,36,0,132],"dB":[230,52,0,0]},"yoko":{"nB":[159,45,0,0],"dB":[168,47,0,0],"dair":[275,78,1,0]},"takayoshi":{"sB":[158,34,0,0],"dB":[236,48,0,0],"dair":[163,35,0,0]},"zabu":{"sB":[54,44,0,114],"dB":[71,42,0,99]}};
+const RUN={"raion":{"sB":118},"akio":{"nB":154,"dB":202},"hikari":{"sB":132},"ryuko":{"sB":129},"aichan":{"sB":80},"aria":{"sB":102},"bisu":{"sB":139},"chris":{"sB":118},"conor":{"sB":235},"daiichi":{"sB":167},"ginko":{"sB":156},"hana":{"sB":124},"hazmat":{"sB":119},"homura":{"sB":161},"kal":{"sB":124},"kichi":{"sB":127},"kimiko":{"sB":166},"kitsu":{"sB":205},"koki":{"nB":100},"kuragari":{"sB":135},"mushi":{"nB":100,"sB":141},"okane":{"sB":97},"oro":{"sB":86},"riku":{"nB":120},"sanshou":{"dB":135},"sato":{"sB":170},"shiki":{"sB":93},"soran":{"sB":123},"sota":{"sB":90},"tamashi":{"sB":152},"twine":{"sB":148},"yado":{"sB":121},"zabu":{"sB":114}},AIR={"raion":{"sB":[185,40,0,74],"dB":[239,50,0,0],"fair":[207,44,0,0],"dair":[207,44,0,0]},"toguchi":{"nB":[150,36,0,0],"sB":[249,80,0,70],"dair":[160,38,0,0]},"akio":{"nB":[143,54,0,239],"sB":[-57,46,0,238],"dB":[164,37,1,163],"dair":[330,69,1,0]},"minato":{"nB":[232,57,0,0],"sB":[186,47,0,0],"dB":[227,56,0,0]},"sai":{"sB":[185,43,0,0],"dB":[200,46,0,0]},"hikari":{"sB":[57,28,0,133],"dB":[247,48,0,0],"dair":[330,67,1,0]},"rei":{"nB":[185,43,0,0],"dB":[175,41,0,0]},"ryuko":{"sB":[129,35,0,126],"dB":[217,38,0,0],"nair":[224,39,0,0],"fair":[265,45,0,0],"bair":[251,43,0,0],"uair":[170,31,0,0],"dair":[330,66,1,0]},"aichan":{"nB":[157,33,0,0],"sB":[106,38,0,80],"dair":[169,35,0,0]},"akemi":{"sB":[93,27,0,86],"dB":[330,12,1,-100]},"ali":{"sB":[155,44,0,0]},"aria":{"sB":[155,37,0,113],"dB":[210,48,0,0],"dair":[306,72,1,0]},"ash":{"nB":[201,43,0,0],"dair":[330,71,1,0]},"aya":{"sB":[165,56,0,0],"dB":[173,92,0,0],"nair":[169,37,0,0],"fair":[174,38,0,0],"bair":[245,51,0,0],"uair":[196,42,0,0],"dair":[196,42,0,0]},"ayame":{"sB":[36,40,0,194]},"bastard":{"sB":[164,39,1,112],"dair":[169,39,0,0]},"bentou":{"nB":[150,36,0,0],"dB":[205,47,0,0]},"bisu":{"nB":[175,41,0,0],"sB":[164,39,1,133],"fair":[150,36,0,0],"dair":[190,44,0,0]},"hippo":{"nB":[160,38,0,0],"sB":[330,10,1,-200]},"bryson":{"sB":[65,34,0,81],"dB":[175,41,0,0],"dair":[160,38,0,0]},"chiyoki":{"nB":[223,47,0,0],"sB":[174,38,0,0],"dB":[229,48,0,0]},"chris":{"sB":[85,47,0,120],"dair":[185,40,0,0]},"chuckles":{"sB":[172,39,0,0],"dB":[151,35,0,0],"dair":[330,75,1,0]},"conor":{"sB":[73,60,0,236],"dB":[330,71,1,0],"fair":[170,40,0,0],"bair":[150,36,0,0]},"daiichi":{"sB":[126,50,0,165],"dB":[169,36,0,0],"dair":[163,35,0,0]},"daku":{"nB":[158,35,0,0],"sB":[164,37,1,129]},"dawson":{"sB":[51,33,0,150]},"emi":{"sB":[44,40,0,158],"dB":[153,48,0,0],"dair":[230,70,1,0]},"evona":{"sB":[8,11,1,34],"dB":[222,55,0,0],"dair":[292,72,1,0]},"ginko":{"nB":[200,46,0,0],"sB":[68,44,0,157],"dB":[200,46,0,0],"dair":[185,43,0,0]},"goiru":{"nB":[320,70,0,0],"sB":[180,42,0,0],"dB":[215,49,0,32],"dair":[330,75,1,0]},"gomi":{"nB":[150,36,0,0],"sB":[170,40,0,0],"fair":[170,40,0,0],"bair":[150,36,0,0],"uair":[155,37,0,0],"dair":[200,46,0,0]},"hana":{"sB":[81,43,0,126],"dB":[218,46,0,0]},"hari":{"dair":[330,76,1,0]},"hatsuko":{"nB":[242,47,0,0],"sB":[230,45,0,0],"dB":[230,45,0,0],"nair":[165,34,0,0],"fair":[177,36,0,0],"bair":[159,33,0,0],"uair":[153,32,0,0],"dair":[330,65,1,0]},"hazmat":{"sB":[75,39,0,121],"dair":[330,73,1,0]},"homura":{"nB":[174,38,0,0],"sB":[79,48,0,164],"dB":[158,35,0,0],"dair":[174,38,0,0]},"ichigo":{"dair":[155,37,0,0]},"ivan":{"nB":[185,40,0,0],"sB":[229,48,0,0],"dB":[278,57,0,0],"nair":[158,35,0,0],"fair":[179,39,0,0],"bair":[152,34,0,0],"dair":[245,51,0,0]},"jack":{"sB":[59,29,0,70]},"kairi":{"dB":[174,57,0,0]},"kal":{"nB":[212,45,0,0],"sB":[57,34,0,125]},"keanu":{"nB":[185,40,0,0],"sB":[196,42,0,0],"dB":[207,44,0,0],"nair":[152,34,0,0],"fair":[185,40,0,0],"bair":[169,37,0,0],"dair":[218,46,0,0]},"kichi":{"nB":[185,40,0,0],"sB":[72,38,0,129],"dB":[250,52,0,0],"dair":[196,42,0,0]},"kimiko":{"sB":[52,50,0,166],"dB":[163,42,0,0]},"kitsu":{"sB":[47,54,0,202],"dB":[177,45,0,0]},"koki":{"nB":[238,41,0,58],"sB":[231,40,0,0],"nair":[190,34,0,0],"fair":[224,39,0,0],"bair":[217,38,0,0],"uair":[170,31,0,0],"dair":[265,45,0,0]},"kongu":{"sB":[279,50,0,19],"dB":[330,52,1,0],"nair":[216,40,0,0],"fair":[279,50,0,0],"uair":[152,30,0,0],"dair":[212,47,1,0]},"kora":{"sB":[43,28,0,75],"dB":[184,51,0,0]},"kouji":{"dB":[200,46,0,0]},"kuragari":{"sB":[53,30,0,136],"dB":[163,36,0,0],"dair":[323,65,1,0]},"kurai":{"dB":[253,67,1,-216],"dair":[259,71,1,0]},"maho":{"sB":[150,36,0,0],"dB":[215,49,0,0]},"makiko":{"dB":[177,45,0,0],"dair":[154,40,0,0]},"marina":{"dair":[271,79,1,0]},"maya":{"nB":[185,40,0,0],"sB":[158,35,0,0]},"meisei":{"dair":[330,77,1,0]},"mia":{"sB":[180,42,0,0],"dB":[330,73,1,0]},"moya":{"sB":[34,34,0,135]},"mushi":{"nB":[192,41,0,54],"sB":[276,57,1,79],"dB":[330,71,1,0],"nair":[181,39,0,0],"fair":[170,37,0,0],"dair":[236,49,0,0]},"okane":{"nB":[245,50,1,0],"sB":[73,38,0,109],"dair":[311,75,1,0]},"oliver":{"sB":[160,38,0,0],"fair":[220,50,0,0],"dair":[150,36,0,0]},"oro":{"nB":[177,36,0,0],"sB":[87,34,0,89],"dB":[177,36,0,0]},"pitto":{"sB":[219,50,0,0],"dB":[214,49,0,0]},"ray":{"nB":[169,37,0,0],"sB":[174,38,0,0],"nair":[158,35,0,0],"dair":[201,43,0,0]},"riku":{"nB":[81,41,0,123],"dair":[274,66,1,0]},"ryo":{"nB":[158,35,0,0],"sB":[66,30,0,71],"fair":[152,34,0,0],"uair":[152,34,0,0],"dair":[330,70,1,0]},"sanshou":{"nB":[330,55,1,0],"sB":[299,50,0,41],"dB":[220,33,1,71],"nair":[224,39,0,0],"fair":[272,46,0,0],"bair":[224,39,0,0],"uair":[224,39,0,0],"dair":[330,63,1,0]},"sarah":{"dB":[159,45,0,0]},"sato":{"sB":[104,51,0,174],"dB":[168,43,0,0]},"shi":{"dB":[218,54,0,0]},"shiki":{"nB":[218,43,0,0],"sB":[99,46,0,102],"dB":[200,40,0,0],"fair":[171,35,0,0],"bair":[171,35,0,0],"dair":[206,41,0,0]},"sota":{"nB":[276,53,1,66],"sB":[91,34,0,96],"dair":[171,35,0,0]},"suze":{"dair":[251,74,1,0]},"suzume":{"nB":[190,41,0,0],"sB":[169,37,0,0],"dB":[218,46,0,0]},"takeshi":{"nB":[165,39,0,0],"sB":[180,42,0,0],"dB":[250,56,0,0],"dair":[301,71,1,0]},"tamashi":{"sB":[60,36,0,113],"dair":[330,79,1,0]},"taru":{"sB":[160,38,0,0],"dB":[180,42,0,0],"dair":[160,38,0,0]},"tatsuya":{"sB":[75,36,0,72],"dB":[330,73,1,0],"dair":[155,37,0,0]},"tenmetsu":{"dB":[160,38,0,0],"dair":[330,72,1,0]},"tiki":{"sB":[196,42,0,0],"dB":[223,47,0,0],"dair":[330,70,1,0]},"tomi":{"nB":[225,51,0,0],"sB":[235,53,0,0],"dB":[175,41,0,0],"dair":[175,41,0,0]},"torabi":{"nB":[288,59,0,0],"sB":[169,37,0,0],"nair":[169,37,0,0],"fair":[174,38,0,0],"bair":[152,34,0,0],"dair":[207,44,0,0]},"tori":{"dair":[323,65,1,0]},"trunks":{"sB":[60,58,0,319],"dB":[330,68,1,0],"nair":[182,40,0,0],"fair":[182,40,0,0],"bair":[166,37,0,0],"dair":[330,74,1,0]},"tsuki":{"nB":[169,37,0,0],"sB":[196,42,0,0],"dB":[185,40,0,0]},"twine":{"nB":[160,40,0,0],"sB":[56,36,0,149],"dair":[316,78,1,0]},"tyko":{"sB":[206,42,0,0],"dB":[218,44,0,0]},"uzi":{"nB":[158,35,0,0],"sB":[174,38,0,0],"dB":[164,37,1,143],"dair":[330,72,1,0]},"yado":{"nB":[150,36,0,0],"sB":[73,36,0,132],"dB":[230,52,0,0]},"yoko":{"nB":[159,45,0,0],"dB":[168,47,0,0],"dair":[275,78,1,0]},"takayoshi":{"sB":[158,34,0,0],"dB":[236,48,0,0],"dair":[163,35,0,0]},"zabu":{"sB":[54,44,0,114],"dB":[71,42,0,99]},"shuko":{"dair":[330,40,1,0]}};
 const under=(f,ox)=>{try{const x=f.x+(ox||0),S=[STAGE.main].concat(STAGE.plats,STAGE.temp);for(const p of S)if(x>p.x-4&&x<p.x+p.w+4&&p.y>=f.y-4)return true;}catch(e){}return false;};
 MF.safe=function(f,key){const id=f.C.id,g=f.ground;
   if(g&&typeof g==='object'){const dx=key==='dash'?70:(RUN[id]&&RUN[id][key]);if(dx){const edge=f.face>0?g.x+g.w-f.x:f.x-g.x;if(edge<dx+20){N('run');return false;}}return true;}
@@ -22040,7 +22179,7 @@ const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
 /* bal8.js — the fighters a 180-match sample showed winning well over 60%: one number each, no move added, removed or redesigned.
    Raion: forward tilt starts and recovers slower and does less, and he is launched about 7% further. Hari: Harpoon recovers slower and comes back later; up smash launches slightly less.
    Raion's forward smash also recovers slower and launches a little less. Hana's Cross Cut recovers slower. Uchuujin: takes nearly normal knockback (0.9 to 0.95). (Tyko, Daiichi, Tenmetsu and Hana are adjusted in their own files.)
-   And the fighters it showed losing: Suzume and Evona finish with their smashes sooner, Pitto's forward smash is quicker, Shukoji hits a little harder,
+   And the fighters it showed losing: Suzume and Evona finish with their smashes sooner, Pitto's forward smash is quicker, 
    Goiru steers Skyfall further, Kokiri's Fin Spinner climbs higher and he is launched a little less. */
 (function(){if(typeof CH==='undefined')return;const B={err:null,n:0},SUK=1.25,EVK=1.22;window.BAL8=B;
 try{const g=id=>CH.find(c=>c.id===id);
@@ -22057,7 +22196,6 @@ try{const g=id=>CH.find(c=>c.id===id);
  const sa=g('sato');if(sa){for(const k of['ftilt','fsmash','usmash','fair','bair','uair','nair','dair'])dm(sa,k,1.09);if(sa.mv.sB&&sa.mv.sB.r>12){sa.mv.sB.r-=5;B.n++;}}
  const ev=g('evona');kb(ev,'fsmash',EVK);kb(ev,'usmash',EVK);
  const pi=g('pitto');if(pi&&pi.mv.fsmash){pi.mv.fsmash.s-=3;pi.mv.fsmash.r-=7;B.n++;}
- const sh=g('shuko');if(sh){dm(sh,'ftilt',1.12);if(sh.mv.ftilt)sh.mv.ftilt.s-=2;dm(sh,'fair',1.1);dm(sh,'nair',1.15);dm(sh,'uair',1.09);}
  const ko=g('koki');if(ko){ko.defKb=Math.round(ko.defKb*.94*1000)/1000;B.n++;}
  if(typeof BEH!=='undefined'){
   if(BEH.skyfall&&BEH.skyfall.tick){const t0=BEH.skyfall.tick;BEH.skyfall.tick=function(f,m,I){const r=t0.apply(this,arguments);try{if(f.mv===m&&m.t>m.d.s&&!f.ground&&I&&!m.v.done)f.vx+=((I.x||0)*3.1-f.vx)*.08;}catch(e){}return r;};}
