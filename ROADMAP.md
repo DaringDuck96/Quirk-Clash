@@ -142,3 +142,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Shukoji rebuilt as a light, floaty aerial fighter of dust and sand: three-hit neutral and forward air, plunging down air, Dust Bomb (steered, hardens around rivals), Sand Strike (three aimed lunges), Dust Devil (rising twister that chains into Sand Strike), Sand Splitter (counter). The cloak, Frosted Lens and daze and slow riders are gone.
 - Hoods now wrap the head and frame the face instead of hanging down the back like long hair; long hair tucks inside a raised hood.
 - Masks follow the face: the LED faceplate, eye masks, half masks, the muzzle and the visor are contoured to the head with straps, instead of flat rectangles.
+- Dawson's smash attacks show a four-point throwing star instead of a buzz-saw.

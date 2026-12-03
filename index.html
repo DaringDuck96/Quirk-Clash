@@ -10645,7 +10645,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1203-1529';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1203-1531';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -21733,7 +21733,14 @@ if(typeof PROPS!=='undefined'){try{const P=PROPS.P,T=PROPS.T;
     X.save();X.lineCap='round';X.strokeStyle=c2||'#a24aff';X.lineWidth=Math.max(3,Rr*.3);X.globalAlpha=.6;X.beginPath();X.moveTo(x0,y0);X.lineTo(x1,y1);X.stroke();X.globalAlpha=1;
     for(let i=0;i<9;i++){const a=i*2.4+t*.15,rr=Rr*(.3+((i*37)%10)/9),tw=.5+.5*Math.sin(t*.9+i*2);star(x1+Math.cos(a)*rr,y1+Math.sin(a)*rr,(2+(i%3)*1.6)*(.6+tw*.6),i%3===0?'#ffffff':i%3===1?(c||'#ff5ad8'):'#ffe14a');}
     star(x1,y1,Rr*.75,'#ffffff');star(x1,y1,Rr*.5,c||'#ff5ad8');X.restore();};
-  const ROWS={mushi:['fist','#f4f4f4','#1c1c22'],takayoshi:['flash','#fff6c8','#ffe98a'],aichan:['jaws','#ff3aa8','#ffffff'],daiichi:['glitter','#ff5ad8','#a24aff'],tyko:['blast','#ff7a2a','#ffd060']};
+  /* a four-point throwing star held at the fingertips: Dawson's gadget, where he used to show a buzz-saw */
+  P.shuriken=function(x0,y0,x1,y1,r,t,c,c2){const Rr=Math.max(11,r*1.05);X.save();X.translate(x1,y1);X.rotate(t*.75);
+    for(let i=0;i<4;i++){X.rotate(Math.PI/2);X.fillStyle='#14161c';X.beginPath();X.moveTo(0,-Rr-1.5);X.lineTo(Rr*.36+1,-Rr*.2);X.lineTo(Rr*.2,Rr*.2);X.lineTo(-Rr*.2,Rr*.2);X.lineTo(-Rr*.36-1,-Rr*.2);X.closePath();X.fill();
+      X.fillStyle=c||'#c8d8f0';X.beginPath();X.moveTo(0,-Rr);X.lineTo(Rr*.3,-Rr*.2);X.lineTo(0,0);X.closePath();X.fill();X.fillStyle=c2||'#3a5a9a';X.beginPath();X.moveTo(0,-Rr);X.lineTo(-Rr*.3,-Rr*.2);X.lineTo(0,0);X.closePath();X.fill();}
+    X.fillStyle='#14161c';X.beginPath();X.arc(0,0,Rr*.24,0,TAU);X.fill();X.fillStyle='#e8f0ff';X.beginPath();X.arc(0,0,Rr*.1,0,TAU);X.fill();X.restore();
+    X.save();X.globalAlpha=.35;X.strokeStyle=c||'#c8d8f0';X.lineWidth=1.6;X.beginPath();X.arc(x1,y1,Rr+3,t*.75,t*.75+1.6);X.stroke();X.beginPath();X.arc(x1,y1,Rr+3,t*.75+Math.PI,t*.75+Math.PI+1.6);X.stroke();X.restore();};
+  const ROWS={mushi:['fist','#f4f4f4','#1c1c22'],takayoshi:['flash','#fff6c8','#ffe98a'],aichan:['jaws','#ff3aa8','#ffffff'],daiichi:['glitter','#ff5ad8','#a24aff'],dawson:['shuriken','#c8d8f0','#3a5a9a'],tyko:['blast','#ff7a2a','#ffd060']};
+  if(P.shuriken&&T.dawson&&T.dawson[0]==='saw')T.dawson=ROWS.dawson;
   for(const id in ROWS){if(T[id])continue;const C=CH.find(c=>c.id===id);if(!C||!P[ROWS[id][0]])continue;T[id]=ROWS[id];for(const k of['fsmash','usmash','dsmash']){const d=C.mv[k];if(d&&d.hits&&d.hits.length&&!d.beh){d._pr=1;d.vfx=null;}}}
 }catch(e){E(e);}}
 })();
