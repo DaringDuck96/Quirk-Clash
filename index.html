@@ -1041,6 +1041,7 @@ function strands(H,h,pp,P){const n=pp.length>>1;if(n<6)return;const ax=H.x-1*h,a
   for(let i=0;i<n;i++){const a=dd[(i+n-1)%n],b=dd[(i+1)%n];if(dd[i]>a&&dd[i]>b&&dd[i]>4*h){const q=pts[i];lineP(lerp(ax,q[0],.46),lerp(ay,q[1],.46),lerp(ax,q[0],.86),lerp(ay,q[1],.86),P[1]);}}}
 function drawHead(L,J,S){const R=L.R,h=L.h,H=J.Hd,t=S.t;const hs=HAIR[L.hairS];const hd=hs?hairOf(L,S,t):null;
   const hp=R.hair,hp2=R.hair2;
+  if((L.ex||[]).includes('scarf')){const sw=ramp(L.scarfC||'#c8202c');polyH(H,h,[-5.6,5.4,6,6,6.6,8.6,3,10.4,-5.4,9.6,-6.6,7.4],sw,'g');lineH(H,h,-4.6,8.2,5,8.8,sw[1]);}
   switch(L.head){
   case 'mask':{const k=ramp('#16161c');poly(headShape(H,h,6.6),k,{cx:H.x-1,cy:H.y-2,r:7.4*h});lineH(H,h,-1,-6,3,-6.4,k[4]);lineH(H,h,3,-6.4,5,-4.6,k[3]);dotH(H,h,5.6,-2,k[3]);
     lineH(H,h,1,1,6,0,ramp('#2a2a34')[3]);lineH(H,h,-4,-5,-1.5,-7.4,k[3]);lineH(H,h,2,-2,6.2,-2.6,ramp('#3a3a48')[2]);lineH(H,h,0,4,5,3.4,ramp('#2a2a34')[2]);break;}
@@ -1155,7 +1156,7 @@ function drawHead(L,J,S){const R=L.R,h=L.h,H=J.Hd,t=S.t;const hs=HAIR[L.hairS];c
     polyH(H,h,[.6,-3,7.7,-2.6,7.5,-.2,.8,-.4],R.skin,'g',0);sp(H.x+3*h,H.y-1.6*h,R.eye[1]);sp(H.x+5.8*h,H.y-1.5*h,R.eye[1]);polyH(H,h,[-7.2,-6.2,7.7,-5.8,7.7,-3.8,-7.2,-4.2],R.red,'g');lineH(H,h,.8,1.4,7.4,1.6,w[1]);}
   if(ex.includes('twigs')){const b=ramp(L.skin||'#7a5230'),lf=ramp(L.leafC||L.hair||'#5aa838');polyH(H,h,[1.2,-7,3.4,-15,5.6,-19,6.4,-18.4,4.6,-14.4,3.2,-6.6],b,'g');polyH(H,h,[3.6,-13,7.8,-14.6,8,-13.6,4.2,-11.8],b,'g');polyH(H,h,[-3.2,-7.4,-6.4,-14,-8.6,-17,-7.6,-17.6,-5,-14,-1.8,-8],b,'g');polyH(H,h,[-5.6,-12.6,-9.6,-12.4,-9.4,-11.4,-5.4,-11.2],b,'g');
     for(const[x,y]of[[6,-19.4],[8.4,-14.4],[-8.4,-17.8],[-10,-12]])ell(H.x+x*h,H.y+y*h,1.7*h,1.1*h,.5,lf,0);}
-  if(ex.includes('beard')){const b=ramp(L.beardC||'#e87a20');polyH(H,h,[-.6,1.4,7.2,1.8,6.6,5,3.2,7.4,-.4,4.8],b,'g');}
+  if(ex.includes('beard')){const cb=L.beardC||(ex.some(k=>k==='elfhat'||k==='witchhat'||k==='officer')?'#f2f0ea':(L.hair||'#e87a20')),b=ramp(cb);polyH(H,h,[-4.8,-.6,-3.2,1.2,.6,2.6,3.4,2.2,7.4,2.6,7.2,5,5.8,7.6,3.6,10.2,1.4,8.6,-1.6,7.4,-4,4.6],b,'g');lineH(H,h,3.6,3.4,6.4,3.6,b[1]);lineH(H,h,1,6,2.4,8,b[1]);lineH(H,h,4.2,6.4,3.8,8.6,b[1]);}
   if(ex.includes('band')){const bc=ramp(L.bandC||'#f2f2f6'),bt=ramp(L.bandT||L.bandC||'#f2f2f6'),f=Math.sin(S.t*.13)*1.4-clamp(SWX(S)*.9,-5,5);polyH(H,h,[-6.9,-5.9,7.3,-5.5,7.3,-3.7,-6.9,-4.1],bc,'g');
     capsule(H.x-6.6*h,H.y-4.8*h,1.5*h,H.x+(-13+f)*h,H.y+0*h,1*h,bt);capsule(H.x-6.6*h,H.y-4.2*h,1.4*h,H.x+(-12+f*1.4)*h,H.y+5*h,.9*h,bc);}
   if(ex.includes('eyemask')){const k=ramp(L.maskC||'#c8282e');polyH(H,h,[-.6,-3.2,1.2,-4.3,4,-3.7,6.2,-4.3,8,-3.2,8,-.4,6.6,1,4.4,.2,3.6,-.6,2.6,.5,.8,1,-.6,-.2],k,'g',0);lineH(H,h,1.2,-4.1,4,-3.6,k[4]);lineH(H,h,4,-3.6,6.2,-4.1,k[4]);lineH(H,h,.8,.9,2.6,.4,k[1]);lineH(H,h,4.6,.2,6.6,.9,k[1]);if(!ex.includes('hoodup')&&!ex.includes('ninjahood')){lineH(H,h,-.6,-1.8,-7.6,-2.6,k[3]);lineH(H,h,-.6,-1.2,-7.4,-1.8,k[1]);}sp(H.x+3*h,H.y-1.5*h,R.white[4]);sp(H.x+3.8*h,H.y-1.5*h,R.white[4]);sp(H.x+6*h,H.y-1.4*h,R.white[4]);}
@@ -10645,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1203-1531';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1203-1550';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -21739,6 +21740,14 @@ if(typeof PROPS!=='undefined'){try{const P=PROPS.P,T=PROPS.T;
       X.fillStyle=c||'#c8d8f0';X.beginPath();X.moveTo(0,-Rr);X.lineTo(Rr*.3,-Rr*.2);X.lineTo(0,0);X.closePath();X.fill();X.fillStyle=c2||'#3a5a9a';X.beginPath();X.moveTo(0,-Rr);X.lineTo(-Rr*.3,-Rr*.2);X.lineTo(0,0);X.closePath();X.fill();}
     X.fillStyle='#14161c';X.beginPath();X.arc(0,0,Rr*.24,0,TAU);X.fill();X.fillStyle='#e8f0ff';X.beginPath();X.arc(0,0,Rr*.1,0,TAU);X.fill();X.restore();
     X.save();X.globalAlpha=.35;X.strokeStyle=c||'#c8d8f0';X.lineWidth=1.6;X.beginPath();X.arc(x1,y1,Rr+3,t*.75,t*.75+1.6);X.stroke();X.beginPath();X.arc(x1,y1,Rr+3,t*.75+Math.PI,t*.75+Math.PI+1.6);X.stroke();X.restore();};
+  /* a silk line with a sticky weighted blob on the end: Suzume's web whip, where she used to show a metal chain */
+  P.web=function(x0,y0,x1,y1,r,t,c,c2){const Rr=Math.max(8,r*.8),dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,sag=Math.sin(t*.5)*4;X.save();X.lineCap='round';
+    for(const[w,col]of[[4.5,'#14161c'],[2.2,c||'#f4f4fa']]){X.strokeStyle=col;X.lineWidth=w;X.beginPath();X.moveTo(x0,y0);X.quadraticCurveTo(x0+dx*.5+nx*sag,y0+dy*.5+ny*sag+5,x1,y1);X.stroke();}
+    X.translate(x1,y1);X.fillStyle='#14161c';X.beginPath();X.arc(0,0,Rr+1.5,0,TAU);X.fill();X.fillStyle=c||'#f4f4fa';X.beginPath();X.arc(0,0,Rr,0,TAU);X.fill();
+    X.strokeStyle=c2||'#9aa4c8';X.lineWidth=1.2;for(let i=0;i<4;i++){const a=i*Math.PI/4;X.beginPath();X.moveTo(Math.cos(a)*Rr,Math.sin(a)*Rr);X.lineTo(-Math.cos(a)*Rr,-Math.sin(a)*Rr);X.stroke();}
+    X.beginPath();X.arc(0,0,Rr*.55,0,TAU);X.stroke();X.beginPath();X.arc(0,0,Rr*.25,0,TAU);X.stroke();
+    X.strokeStyle=c||'#f4f4fa';X.lineWidth=1.5;for(let i=0;i<5;i++){const a=i*1.26+.4;X.beginPath();X.moveTo(Math.cos(a)*Rr,Math.sin(a)*Rr);X.lineTo(Math.cos(a)*(Rr+4+(i%2)*3),Math.sin(a)*(Rr+4+(i%2)*3));X.stroke();}X.restore();};
+  if(T.suzume&&T.suzume[0]==='chain')T.suzume=['web','#f4f4fa','#9aa4c8'];
   const ROWS={mushi:['fist','#f4f4f4','#1c1c22'],takayoshi:['flash','#fff6c8','#ffe98a'],aichan:['jaws','#ff3aa8','#ffffff'],daiichi:['glitter','#ff5ad8','#a24aff'],dawson:['shuriken','#c8d8f0','#3a5a9a'],tyko:['blast','#ff7a2a','#ffd060']};
   if(P.shuriken&&T.dawson&&T.dawson[0]==='saw')T.dawson=ROWS.dawson;
   for(const id in ROWS){if(T[id])continue;const C=CH.find(c=>c.id===id);if(!C||!P[ROWS[id][0]])continue;T[id]=ROWS[id];for(const k of['fsmash','usmash','dsmash']){const d=C.mv[k];if(d&&d.hits&&d.hits.length&&!d.beh){d._pr=1;d.vfx=null;}}}
