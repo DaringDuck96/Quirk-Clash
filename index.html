@@ -8848,9 +8848,9 @@ const d0=dmgMod;dmgMod=function(a,t,h,o){let m=d0(a,t,h,o);if(a){if(a.sapT>FR)m*
  C.d='A genius who builds things that should not fit in a backpack, and very fond of explosions. She fights by setting the stage up first: a charge here, a live grenade there, and a drone to herd you into both.';
  C.na='Normals: she keeps her hands in her pockets. The robotic arm on her backpack does every jab, smash and grab, so her strikes reach well past her body. Up smash fires a mortar shell that drops back down a second later. She is heavier and slower than she looks.';
  try{if(typeof GTXT!=='undefined'&&GTXT.ichigo){GTXT.ichigo[0]='Pulls the pin on a grenade and keeps it in the arm: she can walk, jump and attack while carrying it. Press B again to throw: forward on the stick throws far, back or down just drops it. Shield drops it at her feet. It explodes about three seconds after the pin was pulled, in her hand if she is still holding it.';
-   GTXT.ichigo[1]='Launches a drone and flies it herself: the stick steers, and it speeds up the longer it is out. It explodes on whatever it hits for 14%. She cannot move while steering; Shield lets go of it and it drops.';
+   GTXT.ichigo[1]='Launches a drone and flies it herself: the stick steers, and it speeds up the longer it is out. It explodes on whatever it hits for 12%. She cannot move while steering; Shield lets go of it and it drops.';
    GTXT.ichigo[2]='Her robotic arm grabs a lift drone, which carries her in any direction. The rotors cut anyone above her, and she can attack or dodge when she lets go.';
-   GTXT.ichigo[3]='Sticks a charge to the floor, or straight onto a rival if one is within arm’s reach. Press Down-B again, from anywhere, to set it off: 17% and a big launch. One at a time; it goes dead after twenty-five seconds.';}}catch(e){}
+   GTXT.ichigo[3]='Sticks a charge to the floor, or straight onto a rival if one is within arm’s reach. Press Down-B again, from anywhere, to set it off: 14% and a strong launch. One at a time; it goes dead after twenty-five seconds.';}}catch(e){}
  const ok=f=>f&&f.C===C&&!f.form&&!(f.copyT>0);const isCpu=f=>f.ctrl==='cpu'||/^\d$/.test(String(f.ctrl));
  function blastAt(f,x,y,r,dmg,bkb,kbg){ENT.push({k:'blast',owner:f,face:f.face,t:0,alive:true,life:12,x,y,vx:0,vy:0,g:0,r,dmg,bkb,kbg,ang:70,ri:0,hits:{},fx:[OR,'#ffd060']});burst(x,y,22,['#ffd060',OR,'#ffffff'],3,20);sfx('boom');if(typeof shakeA!=='undefined')shakeA=Math.max(shakeA,5);}
  const sm0=startMove;startMove=function(f,key){if(ok(f)){
@@ -8868,7 +8868,7 @@ const d0=dmgMod;dmgMod=function(a,t,h,o){let m=d0(a,t,h,o);if(a){if(a.sapT>FR)m*
      else if(m&&m.k==='gthrow'&&m.t===m.d.s){const v=m._thr||[3.4,-4.4];f.gren=null;spawnEnt(f,{k:'gp',sh:'grenade',c:OR,vx:v[0],vy:v[1],g:.26,life:Math.max(8,FUSE-age),r:7,dmg:11,bkb:4.6,kbg:.08,ang:60,ex:1});f._grCd=FR+46;sfx('pop');}
      else if(cpu&&!m&&f._gRel!==undefined&&f.st!=='hit'){f._gRel=true;let go=age>105;for(const o of F){if(o===f||o.dead||o.gone||(f.team!==undefined&&o.team===f.team))continue;const dx=(o.x-f.x)*f.face;if(age>24&&dx>50&&dx<190&&Math.abs(o.y-f.y)<70)go=true;}if(go){f.pi=Object.assign({},I,{x:f.face});startMove(f,'nB');}}}
    /* the guided drone */
-   if(m&&m.k==='sB'){const d=m.d;if(m.t===d.s&&!m._e){const e=spawnEnt(f,{k:'gp',sh:'drone',c:'#b8c860',vx:2.4,life:175,r:7,dmg:14,bkb:5,kbg:.085,ang:55,ex:1,dy:-44});if(e){e.g=0;e._age=0;e._sp=2.4;e._a=f.face>0?0:Math.PI;m._e=e;}}
+   if(m&&m.k==='sB'){const d=m.d;if(m.t===d.s&&!m._e){const e=spawnEnt(f,{k:'gp',sh:'drone',c:'#b8c860',vx:2.4,life:175,r:7,dmg:12,bkb:4.6,kbg:.074,ang:55,ex:1,dy:-44});if(e){e.g=0;e._age=0;e._sp=2.4;e._a=f.face>0?0:Math.PI;m._e=e;}}
      const e=m._e;if(e&&e.alive){e._age++;let ax=I.x||0,ay=I.y||0;if(cpu){let best=null,bd=1e9;for(const o of F){if(o===f||o.dead||o.gone||(f.team!==undefined&&o.team===f.team))continue;const dd=Math.hypot(o.x-e.x,o.y-34-e.y);if(dd<bd){bd=dd;best=o;}}if(best){ax=best.x-e.x;ay=best.y-34-e.y;}}
        if(Math.hypot(ax,ay)>.3){const want=Math.atan2(ay,ax);let df=want-e._a;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;e._a+=clamp(df,-.085,.085);}
        e._sp=Math.min(5.2,e._sp+.03);e.vx=Math.cos(e._a)*e._sp;e.vy=Math.sin(e._a)*e._sp;e.face=e.vx>=0?1:-1;if(e._age%3===0)part(e.x-e.vx*2,e.y-e.vy*2,0,0,10,'#c8d0e0',2,0);
@@ -8879,7 +8879,7 @@ const d0=dmgMod;dmgMod=function(a,t,h,o){let m=d0(a,t,h,o);if(a){if(a.sapT>FR)m*
    if(f.c4){const c=f.c4;if(c.on){if(c.on.dead||c.on.gone){c.on=null;c.land=false;}else{c.x=c.on.x+c.ox;c.y=c.on.y-34;}}
      if(!c.on&&!c.land){c.vy=Math.min(8,c.vy+.4);c.y+=c.vy;try{for(const s of surfaces()){if(c.x>=s.x&&c.x<=s.x+s.w&&c.y>=s.y-2&&c.y-c.vy<=s.y+2){c.y=s.y-2;c.land=true;break;}}}catch(e){}if(c.y>(typeof BLAST!=='undefined'?BLAST.b:900))f.c4=null;}
      if(f.c4&&FR-c.t0>C4LIFE){f.c4=null;say(f,'DEAD CHARGE','#9aa0b0');}
-     if(f.c4&&m&&m.k==='det'&&m.t===m.d.s){f.c4=null;blastAt(f,c.x,c.y-6,32,17,6.2,.1);say(f,'BOOM');}
+     if(f.c4&&m&&m.k==='det'&&m.t===m.d.s){f.c4=null;blastAt(f,c.x,c.y-6,32,14,5.4,.08);say(f,'BOOM');}
      if(f.c4&&cpu&&!m&&FR%5===0&&FR-c.t0>30&&f.st!=='hit'){for(const o of F){if(o===f||o.dead||o.gone||(f.team!==undefined&&o.team===f.team))continue;if(Math.hypot(o.x-c.x,(o.y-30)-(c.y-6))<30&&rnd()<.3){startMove(f,'dB');break;}}}}
    else if(cpu&&!m&&f.ground&&GS==='play'&&FR%30===0&&rnd()<.07&&(f.st==='idle'||f.st==='walk'||f.st==='run'))startMove(f,'dB');
   }}catch(e){}};
@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1204-1609';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1204-1616';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -14113,13 +14113,13 @@ const itemsLive=()=>ITM.on&&typeof MODE!=='undefined'&&MODE==='versus'&&!(typeof
   C.sp[0]='Pouch Surprise (pulls one random item out of the pouch and into his hands)';
   try{if(typeof GTXT!=='undefined'&&GTXT.pitto)GTXT.pitto[0]='Pulls one random item out of his pouch and straight into his hands, ready to use, whether or not items are switched on. While he is holding something the pouch stays shut: use it up, throw it or drop it and he can pull another.';}catch(e){}}}
 
-/* ---------- Ichigo: Down-B opens the backpack. Four random items; pick one and it is in her hand ---------- */
+/* ---------- Ichigo: Shield + B opens the backpack (it was on Down-B, which is her Sticky Charge again). Four random items; pick one and it is in her hand ---------- */
 {const C=CH.find(q=>q.id==='ichigo');if(C){const ok=f=>f&&f.C===C&&!f.form&&!(f.copyT>0);ITM.ichigo=ok;
-  const s1=startMove;startMove=function(f,key){if(key==='dB'&&ok(f)){
+  const s1=startMove;startMove=function(f,key){if(key==='qa'&&ok(f)){
      if(f.imenu)return false;
      if(f.item){if((f._imT||0)<FR){f._imT=FR+40;say(f,'HANDS FULL','#9aa0b0');}return false;}
      if((f._imCD||0)>FR){if((f._imT||0)<FR){f._imT=FR+40;say(f,'BACKPACK: '+Math.ceil((f._imCD-FR)/60)+'s','#9aa0b0');}return false;}
-     const opts=[];while(opts.length<4){const d=pick();if(opts.indexOf(d)<0)opts.push(d);}f.imenu={opts,sel:0,t:0};act(f,'castDown',4,2,10);sfx('pop');return true;}
+     const opts=[];while(opts.length<4){const d=pick();if(opts.indexOf(d)<0)opts.push(d);}f.imenu={opts,sel:0,t:0};act(f,'castDown',4,2,10);sfx('pop');return false;}
     return s1(f,key);};
   ITM.menuStep=function(f,r){const m=f.imenu;if(!m)return r;m.t++;const cpu=f.ctrl!=='human';
     if(!ok(f)||f.dead||f.gone||f.st==='hit'||f.st==='dizzy'||f.st==='held'||f.st==='respawn'||f.st==='ledge'||(f.frozen>0)||m.t>300){f.imenu=null;return r;}
@@ -14132,8 +14132,8 @@ const itemsLive=()=>ITM.on&&typeof MODE!=='undefined'&&MODE==='versus'&&!(typeof
   const n1=ninjaFX;ninjaFX=function(f){const r=n1.apply(this,arguments);try{const m=f&&f.imenu;if(m&&!f.dead&&X){const w=118,h=4*13+5,x=Math.round(clamp(f.x-w/2,CAM.x-WW/CAM.z/2+3,CAM.x+WW/CAM.z/2-w-3)),y=Math.round(Math.max(CAM.y-WH/CAM.z/2+3,f.y-78-h));
       wr(DK,x-1,y-1,w+2,h+2);wr('#1e1b2e',x,y,w,h);wr('#b8c860',x,y,w,2);X.font='5px "Press Start 2P", monospace';X.textAlign='left';X.textBaseline='middle';
       m.opts.forEach((d,i)=>{const ry=y+4+i*13;if(i===m.sel){wr('#b8c860',x+1,ry,w-2,12);}X.save();X.translate(x+9,ry+6);X.scale(.6,.6);icon(d,0,0,FR);X.restore();X.fillStyle=i===m.sel?DK:(d.rare?'#ffe060':'#ffffff');let nm=d.n.toUpperCase();if(nm.length>19)nm=nm.slice(0,18)+'.';X.fillText(nm,x+18,ry+6.5);});X.textBaseline='alphabetic';}}catch(e){}return r;};
-  try{if(C.sp&&C.sp[3])C.sp[3]='Backpack (opens a list of four random items; Up and Down choose, B or Attack takes one and it is in her hand)';
-    if(typeof GTXT!=='undefined'&&GTXT.ichigo)GTXT.ichigo[3]='Opens her backpack and shows four random items from the full list of fifty. Up and Down move the cursor, B or Attack takes the item, Shield closes the list. Whatever she picks is in her hand ready to use, or takes effect at once if it is not something you hold. She stands still while choosing, a hit closes the list, and the backpack needs eight seconds before it opens again. Works whether or not items are switched on.';}catch(e){}}}
+  try{const BP='BACKPACK — Opens her backpack: four random items from the full list. Up and Down choose, B or Attack takes one, Shield closes it. Eight seconds before it opens again.';
+    for(const T of[C.mv,C.hmv])if(T&&T.qa)T.qa.qn=BP;if(C.trait)C.trait=C.trait.replace(/ABILITY ACTION \(Shield \+ B\): EMP[^.]*\.[^.]*\./,'ABILITY ACTION (Shield + B): '+BP);}catch(e){}}}
 
 /* ---------- CPUs pick items up and use them ---------- */
 {const a0=aiInput;aiInput=function(f){const I=a0(f);try{if(GS!=='play'||f.dead||f.gone)return I;const o=opp(f),pulse=(FR>>2)%2?1:0,m=STAGE.main,off=f.x<m.x-6||f.x>m.x+m.w+6||f.y>m.y+12;
@@ -22529,6 +22529,29 @@ try{
    if(key!=='dB')f.face=sd;if(startMove(f,key)!==false&&f.mv&&f.mv.k===key){f._raT=FR+(key==='dB'?50:36);use('cpu_'+key);return {x:key==='nB'?sd:0,y:0};}
   }catch(e){E(e);}return I;};}
 }catch(e){E(e);}
+})();
+
+
+/* ichigo2.js — Ichigo plays her own game. Down-B is her Sticky Charge again (the backpack had taken its place; it now opens on
+   Shield + B, where the pocket EMP used to be). CPUs play her as the zoner she is: pin out and throw from range, fly the drone when the
+   rival is far away, leave a charge behind when there is room to. */
+(function(){if(typeof CH==='undefined'||typeof aiInput!=='function')return;const C=CH.find(c=>c.id==='ichigo');if(!C)return;const I2={err:null,use:{}};window.ICHIGO2=I2;
+const E=e=>{I2.err=I2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{I2.use[k]=(I2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+try{C.defKb=.98;C.tip='Charge the floor, drone the air, grenade the rest, and let the arm swat anyone who gets through.';
+ if(C.sp)C.sp[3]='Sticky Charge (plants on the floor, or on a rival within reach; Down-B again sets it off from anywhere)';
+ if(typeof GTXT!=='undefined'&&GTXT.ichigo)GTXT.ichigo[3]='Sticks a charge to the floor, or straight onto a rival if one is within arm’s reach. Press Down-B again, from anywhere, to set it off: 14% and a strong launch. One at a time; it goes dead after twenty-five seconds.';
+}catch(e){E(e);}
+const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+ try{if(I2.cpu===false||!f||f.C!==C||f.ctrl!=='cpu'||f.dead||f.gone||GS!=='play'||f.form||f.imenu)return I;
+  if(!f.ground||f.mv||!(f.st==='idle'||f.st==='walk'||f.st==='run')||FR<(f._icT||0))return I;
+  const o=opp(f);if(!o||o.dead||o.gone)return I;const t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=Math.abs(o.y-f.y),away=o.st==='respawn'||o.st==='ledge'||(o.st==='hit'&&adx>120);
+  let key=null;
+  if(!f.c4&&(away||adx>170)&&rnd()<.015*t)key='dB';
+  else if(!f.gren&&adx>95&&adx<300&&dy<100&&o.st!=='respawn'&&rnd()<.022*t)key='nB';
+  else if(adx>190&&dy<140&&o.st!=='respawn'&&!(f.gren&&f.c4)&&!(f.cds&&f.cds.sB>FR)&&rnd()<.012*t)key='sB';
+  if(!key)return I;
+  f.face=sd;const r=startMove(f,key);if(key==='nB'?!!f.gren:(r!==false&&f.mv&&f.mv.k===key)){f._icT=FR+(key==='sB'?90:40);use(key);return{x:0,y:0};}
+ }catch(e){E(e);}return I;};
 })();
 
 
