@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1204-1700';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1204-1709';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -11288,7 +11288,7 @@ if(typeof kbMod==='function'){const k0=kbMod;kbMod=function(a,t,h,o){let m=k0(a,
   return res;};}
 {const sm=startMove;startMove=function(f,key){try{if(ok(f)){const id=f.C.id;
     if(id==='hippo'&&/smash/.test(key)&&f._pbT>FR)return false;
-    if(id==='shi'&&key==='sB'&&!f.ground&&f._gs){txt(f,'ONE GRAVE STEP PER JUMP');return false;}}}catch(e){}
+    if(false&&id==='shi'&&key==='sB'&&!f.ground&&f._gs){txt(f,'ONE GRAVE STEP PER JUMP');return false;}}}catch(e){}
   const r=sm.apply(this,arguments);
   try{if(r!==false&&ok(f)&&f.mv){const id=f.C.id,d=f.mv.d;
     if(id==='hippo'&&key==='uB'&&f.mv.k==='uB')f._pbT=FR+d.s+d.a+d.r+70;
@@ -22623,7 +22623,7 @@ try{
    return r;};}
  /* ---- drawing: the gatling stream and the bent arm ---- */
  const df=drawFighter;drawFighter=function(f){const r=df.apply(this,arguments);
-  try{if(!f||f.C!==C||f.dead||f.gone||f.invis||!f.mv||typeof X==='undefined'||!X)return r;const m=f.mv,d=m.d,skin=(f.L&&f.L.skin)||'#f3d4ba',ink='#1a1028';
+  try{if(!f||f.dead||f.gone||f.invis||!f.mv||typeof X==='undefined'||!X||!(f.mv.d.beh==='mngat'||f.mv.d.beh==='mnfist'))return r;const m=f.mv,d=m.d,skin=(f.L&&f.L.skin)||'#f3d4ba',ink='#1a1028';
    const ip=(typeof interpPos==='function')?interpPos(f):f,ox=ip.x-f.x,oy=ip.y-f.y;
    if(d.beh==='mngat'&&m.t>=d.s&&m.t<d.s+d.a){const a=m.v.aim||0,ca=Math.cos(a)*f.face,sa=Math.sin(a),sx=f.x+f.face*6+ox,sy=f.y-40+oy;
      for(let i=0;i<4;i++){const L=26+((FR*7+i*19)%52),w=((FR+i*3)%5)-2,x=sx+ca*L-sa*w,y=sy+sa*L+ca*w*f.face;wl(ink,sx,sy,x,y,4.4);wl(skin,sx,sy,x,y,2.6);wdisc(x,y,4.8,ink);wdisc(x,y,3.6,skin);wl('rgba(255,255,255,.75)',x-ca*8,y-sa*8,x-ca*15,y-sa*15,1.2);}}
@@ -22694,7 +22694,7 @@ try{
     if(js.length){try{sfx('zap');}catch(x){}}}}catch(e){E(e);}return r;};}
  /* drawing: the tentacle */
  const df=drawFighter;drawFighter=function(f){const r=df.apply(this,arguments);
-  try{if(!f||f.C!==C||f.dead||f.gone||f.invis||!f.mv||f.mv.d.beh!=='kalash'||typeof X==='undefined'||!X)return r;const m=f.mv,d=m.d,v=m.v;
+  try{if(!f||f.dead||f.gone||f.invis||!f.mv||f.mv.d.beh!=='kalash'||typeof X==='undefined'||!X)return r;const m=f.mv,d=m.d,v=m.v;
    const ip=(typeof interpPos==='function')?interpPos(f):f,sx=ip.x+f.face*8,sy=ip.y-38;
    if(m.t<d.s){const q=(v.ch||0)/36;if(v.ch>0){wdisc(sx+f.face*4,sy,3+q*5+((FR>>1)%2),'rgba(255,138,200,.45)');wdisc(sx+f.face*4,sy,2+q*3,LT);}return r;}
    const k=m.t-d.s,R=v.R||62,out=k<d.a?Math.min(1,(k+1)/3):Math.max(0,1-(k-d.a)/6);if(out<=0)return r;const L=R*out,N=Math.max(6,Math.round(L/9));
@@ -22763,7 +22763,7 @@ try{
      v.o=null;f.mv=null;f.st=f.ground?'land':'air';f.stT=0;f.landLen=16;}}catch(x){E(x);}}};
  /* drawing: the hand and the finger */
  const df=drawFighter;drawFighter=function(f){const r=df.apply(this,arguments);
-  try{if(!f||f.C!==C||f.dead||f.gone||f.invis||!f.mv||typeof X==='undefined'||!X)return r;const m=f.mv,d=m.d,skin=(f.L&&f.L.skin)||'#e8b890',ink='#1a1028',B=big(f);
+  try{if(!f||f.dead||f.gone||f.invis||!f.mv||typeof X==='undefined'||!X||!(f.mv.d.beh==='tmgrab'||f.mv.d._flick))return r;const m=f.mv,d=m.d,skin=(f.L&&f.L.skin)||'#e8b890',ink='#1a1028',B=big(f);
    const ip=(typeof interpPos==='function')?interpPos(f):f,sx=ip.x+f.face*8,sy=ip.y-44*(f.big>0?1.3:1);
    if(d.beh==='tmgrab'&&m.t>=d.s){const v=m.v;let hx,hy,open=1;
      if(v.o){hx=v.o.x-f.face*4;hy=v.o.y-32;open=0;}else{const e=v.ext||0;if(e<=0)return r;hx=sx+f.face*(14+76*B*e);hy=sy+8;}
@@ -22784,6 +22784,96 @@ try{
    else if(Math.abs(dy)<24&&adx>44&&adx<92*B&&rnd()<.021*t)key='sB';
    if(!key||(T2.only&&T2.only.indexOf(key)<0))return I;
    f.face=sd;if(startMove(f,key)!==false&&f.mv&&f.mv.k===key){f._tmT=FR+40;use('cpu_'+key);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};}
+}catch(e){E(e);}
+})();
+
+
+/* shi2.js — Shi, the Reaper. Scythe first: long, slow, deadly reach.
+   DEATH TOUCH (neutral): the Neutral B of anyone he has dealt damage to this match, at 90% power. With several victims it cycles through
+     them in the order he first hurt them. Before he has hurt anyone it is a short lunging touch.
+   REAPER'S WHEEL (side): throws the scythe spinning; it flies out, turns, and comes back to his hand, cutting on both passes.
+   GRAVE STEP (up): the teleport-and-cut that used to be on Side B, further, as his recovery.
+   SOUL CHAIN (down): a chain that hooks the first rival it reaches and drags them to his feet, stunned, ready for the scythe.
+   Gone: Borrowed Wings, Last Rites, and the fire and ice shots. Death Marks, the reaping smash and knockout strength are unchanged. */
+(function(){if(typeof CH==='undefined'||typeof BEH==='undefined'||typeof EK==='undefined'||typeof startMove!=='function'||typeof resolveDef!=='function'||typeof M!=='function'||typeof hit!=='function'||typeof drawFighter!=='function')return;
+const SH=CH.find(c=>c.id==='shi');if(!SH||!SH.mv||!SH.mv.sB)return;
+const S2={err:null,use:{},bad:{}};window.SHI2=S2;const E=e=>{S2.err=S2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{S2.use[k]=(S2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+const foes=f=>F.filter(o=>o!==f&&!o.dead&&!o.gone&&o.st!=='respawn'&&!(f.team!==undefined&&f.team!==null&&o.team===f.team&&typeof TEAMS_ON==='function'&&TEAMS_ON()));
+const mine=f=>f&&f.C===SH&&!f.form&&!(f.copyT>0);
+const RD='#8a2a3a',BN='#d8d0c0',GH='#c8a0ff',INK='#16081c',fx=[RD,BN];
+const usable=d=>!!d&&((d.hits&&d.hits.length)||d.spawn||d.beh);
+const borrowable=ci=>{const B=CH[ci];return !!B&&B!==SH&&!S2.bad[B.id]&&usable(B.mv&&B.mv.nB);};
+const nextCi=f=>{const L=f._shiL;if(!L||!L.length)return -1;return L[(f._shiI||0)%L.length];};
+try{
+ /* ---- the kit ---- */
+ for(const T of[SH.mv,SH.hmv]){if(!T||!T.sB)continue;
+  const gs=T.sB;T.uB=Object.assign({},gs,{bp:Object.assign({},gs.bp,{dist:104}),helpless:1,nm:'GRAVE STEP'});
+  T.nB=M('lunge',7,4,17,hit([[26,-36,12]],5,3,.03,50),{fx,lim:'none',nm:'DEATH TOUCH',face:'atk'});
+  T.sB=M('throwF',11,2,20,null,{beh:'shiwheel',fx,lim:'none',nm:"REAPER'S WHEEL",face:'atk'});
+  T.dB=M('cast',11,22,14,null,{beh:'shichain',fx,lim:'none',nm:'SOUL CHAIN',face:'atk'});
+  /* long reach on the scythe */
+  for(const k of['ftilt','dtilt','fsmash','dsmash','fair','bair','dash']){const d=T[k];if(d&&d.hits&&!d._r2){d._r2=1;for(const h of d.hits)for(const b of(h.b||[]))b[0]*=1.16;}}}
+ SH.sp=["Death Touch (uses the Neutral B of anyone he has dealt damage to this match; with several, it cycles through them in order)","Reaper's Wheel (throws the scythe spinning; it comes back, cutting both ways)",'Grave Step (teleports in any direction and ends in a cut)','Soul Chain (hooks the first rival it reaches and drags them to his feet)'];
+ SH.tip='Hurt them once and their own power is yours. Chain them in, then swing the scythe.';SH.weak='Every swing is slow: miss, and he is wide open.';
+ if(SH.trait)SH.trait=SH.trait.replace(/Grave Step can be used once per trip into the air\.\s*/,'').replace(/He holds two borrowed abilities at a time\.\s*/,'').replace(/Borrowed-ability shots hit at 90%\./,'Borrowed abilities hit at 90%.');
+ SH.d='Can use the ability of anyone he has touched. One hit in a match is enough: after that their power answers to him.';
+ if(typeof GTXT!=='undefined'){const G=GTXT.shi||(GTXT.shi=[]);
+  G[0]='Uses the Neutral B of a rival he has dealt damage to in this match, at 90% power. Their colour floats over his head. If he has hurt several rivals it moves on to the next one each time he uses it, in the order he first hurt them. Until he has hurt someone it is a short lunging touch.';
+  G[1]='Throws his scythe spinning. It flies out, turns and comes back to his hand, cutting anyone in its path on the way out and again on the way back. One at a time.';
+  G[2]='Steps through the grave: a teleport in any direction that ends in a cut. He cannot act afterwards until he lands.';
+  G[3]='Throws a chain that hooks the first rival it reaches and drags them to his feet, stunned for a moment: time for one swing of the scythe. A shield stops it. Aim it a little up or down with the stick.';}
+ /* ---- who he has hurt ---- */
+ {const ah=applyHit;applyHit=function(t,h,dirX,a,o){const d0=t?t.dmg:0;const r=ah.apply(this,arguments);
+   try{if(a&&a.C===SH&&t&&t!==a&&t.C&&t.dmg>d0&&!(a.team!==undefined&&a.team===t.team)){a._borrow=null;const L=a._shiL||(a._shiL=[]);if(L.indexOf(t.ci)<0&&borrowable(t.ci)){L.push(t.ci);use('learn');
+        FXL.push({k:'ring',x:a.x,y:a.y-40,t:0,col:GH,r0:14,life:20});FXL.push({k:'txt',s:(t.C.sn||'')+' TAKEN',x:a.x,y:a.y-96,t:0,life:44,col:t.col||t.C.col||GH});}}}catch(e){E(e);}return r;};}
+ {const rd=resolveDef;resolveDef=function(f,key){try{if(key==='nB'&&mine(f)){const ci=nextCi(f);if(ci>=0){const B=CH[ci],d=B&&B.mv&&B.mv.nB;if(usable(d))return{d:scaled(d,.9),mc:-1};}}}catch(e){E(e);}return rd.apply(this,arguments);};}
+ {const sm=startMove;startMove=function(f,key){const had=key==='nB'&&mine(f)&&nextCi(f)>=0;const r=sm.apply(this,arguments);try{if(had&&r!==false&&f.mv&&f.mv.k==='nB'){f._shiI=(f._shiI||0)+1;use('borrowUse');}}catch(e){E(e);}return r;};}
+ /* ---- reaper's wheel ---- */
+ EK.shiwheel={init(e,f){e.dmg=0;e.g=0;e.vx=f.face*8.2;e.vy=0;e.ph=0;e.hitL={};e.dir=f.face;},
+  upd(e){const f=e.owner;if(!f||f.dead||f.gone){e.alive=false;return;}
+   if(e.ph===0){e.vx*=.935;if(Math.abs(e.vx)<1.1||e.t>26){e.ph=1;e.hitL={};}}
+   else{const tx=f.x,ty=f.y-38,dx=tx-e.x,dy=ty-e.y,L=Math.hypot(dx,dy)||1,sp=Math.min(9.5,3+(e.t-20)*.3);e.vx=dx/L*sp;e.vy=dy/L*sp;if(L<20||e.t>120){e.alive=false;try{sfx('tick');}catch(x){}return;}}
+   for(const o of foes(f)){if(e.hitL[o.id]||intangible(o))continue;if(Math.hypot(o.x-e.x,(o.y-32)-e.y)>24)continue;e.hitL[o.id]=1;
+     applyHit(o,{dmg:e.ph?4.5:6,bkb:3.2,kbg:.032,ang:e.ph?110:60,fx},e.ph?Math.sign(e.vx)||1:e.dir,f,{proj:1});use('wheelHit');}},
+  draw(e){const a=e.t*.55*(e.dir||1),R=15;X.save();X.translate(e.x,e.y);X.rotate(a);X.lineCap='round';
+   X.strokeStyle=INK;X.lineWidth=5;X.beginPath();X.moveTo(-R,0);X.lineTo(R,0);X.stroke();X.strokeStyle='#6a4a34';X.lineWidth=2.6;X.beginPath();X.moveTo(-R,0);X.lineTo(R,0);X.stroke();
+   for(const[w,c]of[[6,INK],[3.4,BN]]){X.strokeStyle=c;X.lineWidth=w;X.beginPath();X.arc(R-3,9,13,-2.3,-.5);X.stroke();}
+   X.restore();X.save();X.globalAlpha=.3;X.strokeStyle=GH;X.lineWidth=2;X.beginPath();X.arc(e.x,e.y,R+3,a,a+2.2);X.stroke();X.restore();}};
+ BEH.shiwheel={tick(f,m,I){const d=m.d;if(f.ground)f.vx*=.75;else f.vy=Math.min(f.vy,1.8);
+   if(m.t===d.s&&!m.v.done){m.v.done=1;if(!ENT.some(e=>e.alive&&e.k==='shiwheel'&&e.owner===f)){spawnEnt(f,{k:'shiwheel',life:130,r:12,dist:18,dy:-38});use('wheel');try{sfx('swing');}catch(x){}}}}};
+ /* ---- soul chain ---- */
+ BEH.shichain={tick(f,m,I){try{const d=m.d,v=m.v,t=m.t;I=I||{};if(f.ground)f.vx*=.7;else f.vy=Math.min(f.vy,1.6);
+   if(t<d.s)return;
+   if(!v.ph){v.ph='out';v.k=0;let iy=I.y||0;if(f.ctrl==='cpu'){const o=opp(f);if(o)iy=clamp(((o.y-30)-(f.y-38))/60,-1,1);}v.a=clamp(iy,-1,1)*.42;v.x=f.x+f.face*10;v.y=f.y-38;v.dir=f.face;use('chain');try{sfx('swing');}catch(x){}}
+   const sx=f.x+f.face*8,sy=f.y-38;
+   if(v.ph==='out'){v.k++;v.x+=Math.cos(v.a)*12*v.dir;v.y+=Math.sin(v.a)*12;
+     for(const o of foes(f)){if(intangible(o)||o.st==='ledge'||o.holder)continue;if(Math.hypot(o.x-v.x,(o.y-32)-v.y)>19)continue;
+       const r=applyHit(o,{dmg:4,bkb:.5,kbg:0,ang:80,fx},v.dir,f,{});if(r==='hit'){o.hitstun=Math.max(o.hitstun||0,30);o.lx=o.ly=0;o.vx=o.vy=0;v.o=o;v.ph='drag';v.k=0;use('hook');try{sfx('grab');}catch(x){}}else{v.ph='back';v.k=0;}break;}
+     if(v.ph==='out'&&v.k>=11){v.ph='back';v.k=0;}return;}
+   if(v.ph==='drag'){const o=v.o;v.k++;if(!o||o.dead||o.gone){v.ph='back';v.k=0;return;}const tx=f.x+f.face*30,ty=f.y;o.x+=(tx-o.x)*.3;o.y+=(ty-o.y)*.3;o.lx=o.ly=0;o.vx=o.vy=0;o.hitstun=Math.max(o.hitstun||0,18);v.x=o.x-v.dir*6;v.y=o.y-32;
+     if(Math.abs(o.x-tx)<5||v.k>14){o.x=tx;if(f.ground){o.y=f.y;o.ground=f.ground;}o.hitstun=Math.max(o.hitstun||0,17);v.ph='done';f.mv=null;f.st=f.ground?'idle':'air';f.stT=0;use('dragged');}return;}
+   if(v.ph==='back'){v.k++;v.x+=(sx-v.x)*.4;v.y+=(sy-v.y)*.4;if(v.k>=8){v.ph='done';m.t=Math.max(m.t,d.s+d.a);}}}catch(x){E(x);}}};
+ /* ---- drawing: the chain, and whose power is next ---- */
+ const df=drawFighter;drawFighter=function(f){const r=df.apply(this,arguments);
+  try{if(!f||f.dead||f.gone||f.invis||typeof X==='undefined'||!X)return r;const ip=(typeof interpPos==='function')?interpPos(f):f;
+   if(f.mv&&f.mv.d.beh==='shichain'&&f.mv.v.ph&&f.mv.v.ph!=='done'){const v=f.mv.v,sx=ip.x+f.face*8,sy=ip.y-38,L=Math.hypot(v.x-sx,v.y-sy),n=Math.max(2,Math.round(L/7));
+     for(let i=0;i<=n;i++){const q=i/n,x=sx+(v.x-sx)*q,y=sy+(v.y-sy)*q+Math.sin(q*Math.PI)*4;wdisc(x,y,2.6,INK);wdisc(x,y,1.6,i%2?BN:'#8a8698');}
+     X.save();X.translate(v.x,v.y);X.rotate(v.a*v.dir+(v.dir<0?Math.PI:0));for(const[w,c]of[[5,INK],[2.6,BN]]){X.strokeStyle=c;X.lineWidth=w;X.lineCap='round';X.beginPath();X.arc(3,0,6,-1.9,1.9);X.stroke();}X.restore();
+     if(v.ph==='drag')wring(v.x,v.y,9+(FR%6),GH,1.2);}
+   if(f.C===SH&&!f.form&&!(f.copyT>0)){const ci=nextCi(f);if(ci>=0){const B=CH[ci],y=ip.y-90,n=(f._shiL||[]).length;wdisc(ip.x,y,6.4,INK);wdisc(ip.x,y,4.8,B.col||GH);wdisc(ip.x-1.6,y-1.6,1.5,'rgba(255,255,255,.6)');
+       if(n>1)for(let i=0;i<Math.min(n,6);i++)wdisc(ip.x-(Math.min(n,6)-1)*2.5+i*5,y+10,1.5,i===((f._shiI||0)%n)?'#ffffff':'#6a6478');}}}catch(e){E(e);}
+  return r;};
+ /* ---- CPU ---- */
+ if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+  try{if(S2.cpu===false||!f||f.C!==SH||f.ctrl!=='cpu'||f.dead||f.gone||GS!=='play'||f.form)return I;
+   if(!f.ground||f.mv||!(f.st==='idle'||f.st==='walk'||f.st==='run')||FR<(f._s2T||0))return I;const o=opp(f);if(!o||o.dead||o.gone||o.st==='respawn'||o.st==='ledge'||intangible(o))return I;
+   const t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,has=nextCi(f)>=0;let key=null;
+   if(Math.abs(dy)<26&&adx>46&&adx<128&&rnd()<.024*t)key='dB';
+   else if(Math.abs(dy)<44&&adx>70&&adx<170&&!ENT.some(e=>e.alive&&e.k==='shiwheel'&&e.owner===f)&&rnd()<.02*t)key='sB';
+   else if(has?(adx>40&&adx<230&&Math.abs(dy)<70&&rnd()<.02*t):(adx<40&&Math.abs(dy)<30&&rnd()<.05*t))key='nB';
+   if(!key||(S2.only&&S2.only.indexOf(key)<0))return I;
+   f.face=sd;if(startMove(f,key)!==false&&f.mv&&f.mv.k===key){f._s2T=FR+44;use('cpu_'+key);return{x:0,y:0};}
   }catch(e){E(e);}return I;};}
 }catch(e){E(e);}
 })();
