@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1204-1535';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1204-1540';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -16455,7 +16455,7 @@ try{Object.assign(STAGE_TRK,{carnival:'clash',bamboo:'japan',tunnels:'clash',hel
 /* ---------------- Battlefield and Omega forms: nothing but the fight ---------------- */
 {const ss0=setStage;setStage=function(i){const r=ss0.apply(this,arguments);try{const B0=STAGES[i];if(B0&&!B0.hidden&&STFORM!=='normal'&&STGD!==B0){STGD.mech=null;STGD.grav=1;STGD.wx='none';for(const p of STAGE.plats){delete p.mv;delete p.orb;delete p.crumble;}if(typeof hazReset==='function')hazReset();WX.length=0;}}catch(e){}return r;};}
 if(typeof refreshStage==='function'){const rs0=refreshStage;refreshStage=function(){const r=rs0.apply(this,arguments);try{const i=SEL.hov,D=i<0?null:STAGES[i],tg=document.getElementById('sstags');
-  if(D&&tg&&STFORM!=='normal'){tg.innerHTML='';[STFORM==='omega'?'Omega form':'Battlefield form','No hazards',STFORM==='omega'?'No platforms':'3 fixed platforms'].forEach(t=>{const s=document.createElement('span');s.textContent=t;tg.appendChild(s);});}
+  if(D&&tg&&STFORM!=='normal'){tg.innerHTML='';[STFORM==='omega'?'Omega form':STFORM==='custom'?'Custom form':'Battlefield form','No hazards',STFORM==='omega'?'No platforms':STFORM==='custom'?((window.CUSTPL||[]).length+' of your platforms'):'3 fixed platforms'].forEach(t=>{const s=document.createElement('span');s.textContent=t;tg.appendChild(s);});}
   if(typeof SL!=='undefined'){SL.apply();SL.info(i);}}catch(e){}return r;};}
 
 /* ---------------- stages you have to earn ---------------- */
@@ -22358,6 +22358,13 @@ const ah=applyHit;applyHit=function(t,h,dirX,a,o){let lock=false,g=null,y=0,d0=0
     if(res==='hit'&&t.dmg>d0){const d=t.dmg-d0;rum(t,Math.min(320,70+d*9),.25+d/20,.2+d/30);if(a&&a!==t)rum(a,45,0,.3+d/40);}
     else if(sh&&res!=='miss')rum(t,50,0,.35);}}catch(e){E(e);}
   return res;};
+/* How to Play */
+try{const dts=[...document.querySelectorAll('dt')];const wj=dts.find(d=>/^Wall jump/.test(d.textContent));if(wj&&!dts.some(d=>/^Jab lock/.test(d.textContent))){const dl=wj.parentNode;
+  const add=(t,x)=>{const a=document.createElement('dt');a.textContent=t;const b=document.createElement('dd');b.textContent=x;dl.appendChild(a);dl.appendChild(b);};
+  add('Jab lock','A weak hit on a rival lying down after a missed tech bounces them in place and keeps them down for a follow-up. Twice at most');
+  add('Team attack','More rules, Team attack: teammates can hit each other');
+  add('Stage builder','Stage Select, BUILD: drag up to six platforms, then pick CUSTOM form. It works on every stage');
+  add('Save a match','More rules, Record matches: the results screen gets a SAVE VIDEO button');}}catch(e){E(e);}
 const k0=ko;ko=function(f){let s0=f?f.stocks:0,by=null;try{by=f&&f.lastBy;}catch(e){}const r=k0.apply(this,arguments);
   try{if(S5.on&&f&&f.stocks<s0){rum(f,480,1,.8);if(by&&by!==f)rum(by,220,.5,.6);}}catch(e){E(e);}return r;};
 })();
