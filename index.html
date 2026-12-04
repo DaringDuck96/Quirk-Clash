@@ -8299,7 +8299,7 @@ const d0=dmgMod;dmgMod=function(a,t,h,o){let m=d0(a,t,h,o);if(a){if(a.sapT>FR)m*
  const st0=step;step=function(){st0();try{for(const f of F){if(f.C!==C||f.gone)continue;if(f.rocks===undefined)f.rocks=0;if(f.dead||f.st==='respawn'){f.rocks=0;continue;}if(f.form||f.copyT>0)continue;const m=f.mv;if(!m||f.hl>0)continue;const d=m.d,I=f.pi||{};
    if(m._lift&&m.t===d.s&&!m._done){m._done=1;f.rocks=Math.min(2,f.rocks+1);f._rkUp=FR;burst(f.x+f.face*14,f.y-2,12,[ST1,ST2,'#5a544a'],2.2,18);FXL.push({k:'ring',x:f.x+f.face*14,y:f.y-4,t:0,col:BL,r0:6,life:16});sfx('thud');}
    if(m.k==='nB'&&m.t>=d.s&&!m._br){m._br=1;const held=!!I.B,can=!(f.cds&&f.cds.nBm>FR);f.mv=null;f.st=f.ground?'idle':'air';
-     if(held&&can)sm0(f,'nBm');else if(f.rocks>0){if(sm0(f,'nBh')){f.rocks--;let ax=I.x||0,ay=I.y||0;if(Math.hypot(ax,ay)<.3){ax=f.face;ay=0;}const n=Math.hypot(ax,ay);ax/=n;ay/=n;if(Math.abs(ax)>.2)f.face=Math.sign(ax);
+     if(f.rocks>0){if(sm0(f,'nBh')){f.rocks--;let ax=I.x||0,ay=I.y||0;if(Math.hypot(ax,ay)<.3){ax=f.face;ay=0;}const n=Math.hypot(ax,ay);ax/=n;ay/=n;if(Math.abs(ax)>.2)f.face=Math.sign(ax);
        const e=spawnEnt(f,{k:'gp',sh:'rubble',c:ST1,vx:9,life:58,r:9,dmg:11,bkb:5,kbg:.078,ang:42,dy:-40,dx:10});if(e){e.vx=ax*9;e.vy=ay*9;e.face=Math.sign(ax)||f.face;}sfx('swing');FXL.push({k:'ring',x:f.x+f.face*12,y:f.y-40,t:0,col:BL,r0:6,life:12});}}
      else sm0(f,'nBp');}
   }}catch(e){}};
@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1204-1717';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1204-1727';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -22880,6 +22880,63 @@ try{
    else if(has?(adx>40&&adx<230&&Math.abs(dy)<70&&rnd()<.02*t):(adx<40&&Math.abs(dy)<30&&rnd()<.05*t))key='nB';
    if(!key||(S2.only&&S2.only.indexOf(key)<0))return I;
    f.face=sd;if(startMove(f,key)!==false&&f.mv&&f.mv.k===key){f._s2T=FR+44;use('cpu_'+key);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};}
+}catch(e){E(e);}
+})();
+
+
+/* ali2.js — Ali's kit, one job per button.
+   HURL (neutral) always throws a rock: at once if she is holding one, or ripped out of the floor and thrown in one slower motion if not.
+   TELEKINETIC THROW (side) throws the rival the way the stick is held (behind her if it is not held).
+   MIND CONTROL moves from a held B to Shield + B, where the Telekinesis drag used to be (Side B does that job).
+   Lift and Levitate are unchanged. CPUs lift, hurl and seize. */
+(function(){if(typeof CH==='undefined'||typeof BEH==='undefined'||typeof startMove!=='function'||typeof M!=='function'||typeof drawFighter!=='function')return;const C=CH.find(c=>c.id==='ali');if(!C||!C.mv||!C.mv.nBh||!C.mv.nBm)return;
+const A2={err:null,use:{}};window.ALI2=A2;const E=e=>{A2.err=A2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{A2.use[k]=(A2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+const mine=f=>f&&f.C===C&&!f.form&&!(f.copyT>0);const fx=(C.kit&&C.kit.fx)||['#4a8aff','#c8e0ff'],BL='#4a8aff',ST1='#8a8478',ST2='#b8b0a0',INK='#0c0820';
+try{
+ for(const T of[C.mv,C.hmv]){if(!T)continue;T.nBr=M('castUp',20,2,19,null,{beh:'alrip',fx,lim:'none',nm:'HURL'});
+  if(T.qa)T.qa.qn='MIND CONTROL — Sends out an orb she steers; a rival it hits has left and right swapped for 3 seconds.';}
+ C._aik=Object.assign({},C._aik||{},{nBr:null});
+ C.sp=['Hurl (throws a rock the way you hold the stick: at once if she is holding one, ripped from the floor first if not)','Telekinetic Throw (seizes a rival at range and throws them the way you hold the stick; behind her if you hold nothing)','Levitate (slow, precise; she can still act)','Lift (pulls a chunk out of the floor and holds it floating beside her, up to two; each one blocks a projectile)'];
+ C.defKb=.95;
+ C.tip='Lift two rocks, hurl from range, and seize anyone who gets close.';
+ if(C.trait)C.trait=C.trait.replace(/ABILITY ACTION \(Shield \+ B\): TELEKINESIS[^.]*\./,'ABILITY ACTION (Shield + B): MIND CONTROL — an orb she steers; a rival it hits has left and right swapped for 3 seconds.');
+ if(typeof GTXT!=='undefined'&&GTXT.ali){GTXT.ali[0]='Throws a rock the way you hold the stick (straight ahead if you hold nothing), hard enough to knock out at high damage. If she is holding a rock it flies at once. If she is not, she rips one out of the floor and throws it in one slower motion. In the air with no rock it is a weak push.';
+  GTXT.ali[1]='Seizes a rival at a distance with her mind and throws them the way you are holding the stick: forward, straight up, or down into the floor. Hold nothing and they go back over her head.';}
+ /* rip and throw */
+ BEH.alrip={tick(f,m,I){try{const d=m.d,v=m.v,t=m.t;I=I||{};f.vx*=.7;
+   if(t===3){burst(f.x+f.face*14,f.y-2,12,[ST1,ST2,'#5a544a'],2.2,18);try{sfx('thud');}catch(x){}use('rip');}
+   if(t===d.s&&!v.done){v.done=1;let ax=I.x||0,ay=I.y||0;if(f.ctrl==='cpu'){const o=opp(f);if(o){ax=o.x-f.x;ay=(o.y-30)-(f.y-40);}}if(Math.hypot(ax,ay)<.3){ax=f.face;ay=0;}const n=Math.hypot(ax,ay);ax/=n;ay/=n;if(ay>.5&&f.ground){ay=.2;ax=Math.sign(ax||f.face)*.98;}if(Math.abs(ax)>.2)f.face=Math.sign(ax);
+     const e=spawnEnt(f,{k:'gp',sh:'rubble',c:ST1,vx:9,life:58,r:9,dmg:8,bkb:4.6,kbg:.06,ang:42,dy:-40,dx:10});if(e){e.vx=ax*9;e.vy=ay*9;e.face=Math.sign(ax)||f.face;}try{sfx('swing');}catch(x){}FXL.push({k:'ring',x:f.x+f.face*12,y:f.y-40,t:0,col:BL,r0:6,life:12});}}catch(x){E(x);}}};
+ /* buttons */
+ const sm=startMove;startMove=function(f,key){try{if(mine(f)){
+    if(key==='qa'){if(!(f.cds&&f.cds.nBm>FR)&&sm(f,'nBm')){use('mind');}return false;}
+    if(key==='nB'&&!(f.rocks>0)&&f.ground&&typeof GS!=='undefined'){const r=sm(f,'nBr');if(r!==false)return r;}}}catch(e){E(e);}
+   return sm.apply(this,arguments);};
+ /* aimed telekinetic throw */
+ const ah=applyHit;applyHit=function(t,h,dirX,a,o){try{if(a&&mine(a)&&a!==t&&a.mv&&a.mv.k==='sB'&&h&&h.ang>100&&!(o&&o.proj)){let ix=(a.pi&&a.pi.x)||0,iy=(a.pi&&a.pi.y)||0;
+     if(a.ctrl==='cpu'){const g=STAGE.main,toR=g.x+g.w-a.x,toL=a.x-g.x,want=toR<toL?1:-1;ix=want;iy=0;if(t.dmg<40){ix=0;iy=1;}}
+     let ang=null,dir=dirX;if(Math.abs(iy)>Math.abs(ix)&&iy<-.4)ang=88;else if(Math.abs(iy)>Math.abs(ix)&&iy>.4)ang=76;else if(Math.abs(ix)>.4){if(Math.sign(ix)===a.face)ang=40;else ang=null;}
+     if(ang!==null){const slam=ang===76;h=Object.assign({},h,{ang,kbg:slam?(h.kbg||.07)*.6:h.kbg});dir=a.face;use(slam?'tkDown':ang===88?'tkUp':'tkFwd');return ah.call(this,t,h,dir,a,o);}use('tkBack');}}catch(e){E(e);}
+   return ah.apply(this,arguments);};
+ /* drawing: the rock coming out of the floor */
+ const df=drawFighter;drawFighter=function(f){const r=df.apply(this,arguments);
+  try{if(!f||f.dead||f.gone||f.invis||!f.mv||f.mv.d.beh!=='alrip'||typeof X==='undefined'||!X)return r;const m=f.mv,d=m.d;if(m.t<3||m.t>=d.s)return r;
+   const ip=(typeof interpPos==='function')?interpPos(f):f,q=Math.min(1,(m.t-3)/(d.s-4)),x=ip.x+f.face*14,y=ip.y-2-(40*q*q+2);X.save();X.globalAlpha=.35;wdisc(x,y,12,BL);X.restore();
+   wdisc(x,y,9.6,INK);wdisc(x,y,8,ST1);wdisc(x-2.5,y-2.5,3.2,ST2);wdisc(x+2.6,y+2.8,2.4,'#5a544a');wring(x,y,12+Math.sin(FR*.3),BL,1);}catch(e){E(e);}
+  return r;};
+ /* CPU */
+ if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+  try{if(A2.cpu===false||!f||f.C!==C||f.ctrl!=='cpu'||f.dead||f.gone||GS!=='play'||f.form)return I;const o=opp(f);if(!o||o.dead||o.gone)return I;
+   /* aim a hurl that is already winding up */
+   if(f.mv&&f.mv.k==='nB'){const ax=o.x-f.x,ay=(o.y-30)-(f.y-40),n=Math.hypot(ax,ay)||1;I.x=ax/n;I.y=ay/n;I.B=0;return I;}
+   if(!f.ground||f.mv||!(f.st==='idle'||f.st==='walk'||f.st==='run')||FR<(f._alT||0))return I;
+   const t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,live=o.st!=='respawn'&&o.st!=='ledge'&&!intangible(o);let key=null;
+   if((f.rocks||0)<2&&(adx>150||!live)&&rnd()<.02*t)key='dB';
+   else if(live&&adx>44&&adx<96&&Math.abs(dy)<30&&rnd()<.014*t)key='sB';
+   else if(live&&adx>80&&adx<300&&Math.abs(dy)<110&&rnd()<((f.rocks||0)>0?.026:.009)*t)key='nB';
+   if(!key||(A2.only&&A2.only.indexOf(key)<0))return I;
+   f.face=sd;if(startMove(f,key)!==false&&f.mv){f._alT=FR+(key==='dB'?34:44);use('cpu_'+key);return{x:0,y:0};}
   }catch(e){E(e);}return I;};}
 }catch(e){E(e);}
 })();

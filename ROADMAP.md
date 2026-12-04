@@ -154,3 +154,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Tomi: Giant Grab (ranged command grab with directional throws) replaces Giant Fist, Flick replaces Giant Stomp, Down-B renamed Twelve Feet Tall; CPUs use them.
 - Shi reworked as the Reaper: Death Touch uses the Neutral B of anyone he has damaged this match (cycling), Reaper's Wheel, Grave Step on Up-B, Soul Chain; longer scythe reach.
 - Shi: from rivals whose Neutral B cannot be taken he takes Side B instead (still on his B).
+- Ali: Hurl always throws a rock (rips one if none held), aimed Telekinetic Throw, Mind Control on Shield+B (replaces Telekinesis); CPUs lift, hurl and seize.
