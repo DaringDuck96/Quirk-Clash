@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1204-1649';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1204-1700';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -22714,6 +22714,77 @@ try{
    if(key!=='dB')f.face=sd;if(startMove(f,key)!==false&&f.mv&&f.mv.k===key){f._kaT=FR+(key==='sB'?46:40);use('cpu_'+key);return{x:0,y:0};}
   }catch(e){E(e);}return I;};}
  var M2only=null;Object.defineProperty(K2,'only',{get(){return M2only;},set(v){M2only=v;}});
+}catch(e){E(e);}
+})();
+
+
+/* tomi2.js — Tomi does what a giant does: he picks people up, and he flicks them away.
+   GIANT GRAB (neutral) replaces Giant Fist, which was a slower copy of his forward smash: a giant hand closes on the first rival in
+   reach, through a shield, squeezes, and throws them the way the stick is held (forward, back, up, or slammed down).
+   FLICK (side) replaces Giant Stomp (Quake Stomp on Shield + B is his stomp): one giant finger, quick and long, little damage, a low flat launch.
+   Down-B is renamed TWELVE FEET TALL (his Final Smash is Sixty Feet Tall). While giant, the grab and the flick reach further. CPUs use both. */
+(function(){if(typeof CH==='undefined'||typeof BEH==='undefined'||typeof startMove!=='function'||typeof drawFighter!=='function'||typeof M!=='function'||typeof hit!=='function')return;
+const C=CH.find(c=>c.id==='tomi');if(!C||!C.mv||!C.mv.sB||!C.mv.nB)return;
+const T2={err:null,use:{}};window.TOMI2=T2;const E=e=>{T2.err=T2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{T2.use[k]=(T2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+const foes=f=>F.filter(o=>o!==f&&!o.dead&&!o.gone&&o.st!=='respawn'&&!(f.team!==undefined&&f.team!==null&&o.team===f.team&&typeof TEAMS_ON==='function'&&TEAMS_ON()));
+const big=f=>f.big>0?1.35:1,fx=(C.kit&&C.kit.fx)||['#ffd04a','#ffffff'];
+try{
+ for(const T of[C.mv,C.hmv]){if(!T||!T.nB||!T.sB)continue;
+  T.nB=M('cast',15,9,26,null,{beh:'tmgrab',fx,lim:'none',nm:'GIANT GRAB',face:'atk'});
+  T.sB=M('cast',9,4,21,hit([[88,-36,9],[64,-36,9],[40,-36,9]],5.5,5.2,.082,20),{fx,lim:'none',nm:'FLICK',face:'atk',_flick:1});
+  if(T.dB)T.dB.nm='TWELVE FEET TALL';}
+ C.sp=['Giant Grab (a giant hand closes on the first rival in reach, through a shield, squeezes and throws them the way you hold the stick)','Flick (one giant finger: quick, long, little damage, and a low flat launch)','Growth Spurt (rising giant uppercut)','Twelve Feet Tall (6 seconds as a giant: bigger hits, bigger target; the grab and the flick reach further)'];
+ C.tip='Grab the ones who shield, flick the ones who crowd you, and grow when you have earned it.';
+ if(C.weak)C.weak=C.weak.replace('it has a long cooldown','it has to be earned');
+ if(typeof GTXT!=='undefined'&&GTXT.tomi){GTXT.tomi[0]='A giant hand reaches out and closes on the first rival in range. A shield does not stop it. He lifts them, squeezes, and throws them the way you are holding the stick: forward, back, straight up, or slammed into the floor. Slow to start.';
+  GTXT.tomi[1]='Cocks one giant finger and lets go. Quick and long, it does little damage but sends rivals flying low and flat: room to breathe at low damage, a shove off the stage at high damage.';
+  if(GTXT.tomi[3])GTXT.tomi[3]=GTXT.tomi[3].replace('Grows to nearly twice his size for 6 seconds:','Twelve feet tall for 6 seconds, nearly twice his size:');}
+ const hand=(f)=>[f.x+f.face*8,f.y-44*(f.big>0?1.3:1)];
+ BEH.tmgrab={tick(f,m,I){try{const d=m.d,v=m.v,t=m.t;I=I||{};
+   if(t<d.s){f.vx*=.7;if(!f.ground)f.vy=Math.min(f.vy,1.6);return;}
+   if(t===d.s){use('grab');try{sfx('swing');}catch(x){}}
+   f.vx*=.6;if(!f.ground)f.vy=Math.min(f.vy,1.6);
+   const R=76*big(f);
+   if(!v.o){if(t<d.s+d.a){const ext=Math.min(1,(t-d.s+1)/5),[hx,hy]=hand(f);v.ext=ext;
+       for(const o of foes(f)){if(intangible(o)||o.holder||o.st==='ledge')continue;const ax=(o.x-f.x)*f.face;if(ax<6||ax>10+R*ext||Math.abs((o.y-30)-(hy+10))>36*big(f))continue;
+         releaseHolds(o);v.o=o;v.ht=0;o.holder=f;o.st='held';o.mv=null;o.vx=o.vy=o.lx=o.ly=0;v.gx=o.x;v.gy=o.y;try{sfx('grab');}catch(x){}use('caught');break;}}
+     else v.ext=Math.max(0,1-(t-d.s-d.a)/8);
+     return;}
+   const o=v.o;if(!o||o.dead||o.gone||o.holder!==f){v.o=null;m.t=d.s+d.a;return;}
+   v.ht++;m.t=Math.min(m.t,d.s+d.a-1);const q=Math.min(1,v.ht/10),tx=f.x+f.face*32*big(f),ty=f.y-26*big(f);o.x=v.gx+(tx-v.gx)*q;o.y=v.gy+(ty-v.gy)*q;o.vx=o.vy=o.lx=o.ly=0;o.ground=null;
+   if(v.ht===12||v.ht===20){o.dmg=Math.min(999,o.dmg+2);o.hl=Math.max(o.hl||0,3);burst(o.x,o.y-30,7,fx,2,12);try{sfx('hit');}catch(x){}use('squeeze');}
+   if(v.ht>=27){let ix=I.x||0,iy=I.y||0;if(f.ctrl==='cpu'){const g=STAGE.main,toR=g.x+g.w-f.x,toL=f.x-g.x;ix=(toR<toL?1:-1);iy=0;if(o.dmg<45&&rnd()<.5){ix=0;iy=1;}else if(o.dmg>110&&Math.min(toR,toL)>150&&rnd()<.5){ix=0;iy=-1;}}
+     let h,dir=f.face,nm='fthrow';
+     if(Math.abs(iy)>Math.abs(ix)&&iy<-.4){h={dmg:6,bkb:5.2,kbg:.066,ang:88};nm='uthrow';}
+     else if(Math.abs(iy)>Math.abs(ix)&&iy>.4){h={dmg:8,bkb:4.2,kbg:.04,ang:76};nm='slam';o.y=f.y;}
+     else if(ix*f.face<-.4){h={dmg:7,bkb:5.2,kbg:.07,ang:40};dir=-f.face;f.face=-f.face;nm='bthrow';}
+     else h={dmg:7,bkb:5,kbg:.068,ang:38};
+     releaseHolds(o);o.holder=null;o.st='hit';h.fx=fx;applyHit(o,h,dir,f,{force:1});if(nm==='slam'){burst(o.x,f.y-2,14,fx,2.6,16);if(typeof shakeA!=='undefined'&&!RM)shakeA=Math.max(shakeA,5);}use(nm);
+     v.o=null;f.mv=null;f.st=f.ground?'land':'air';f.stT=0;f.landLen=16;}}catch(x){E(x);}}};
+ /* drawing: the hand and the finger */
+ const df=drawFighter;drawFighter=function(f){const r=df.apply(this,arguments);
+  try{if(!f||f.C!==C||f.dead||f.gone||f.invis||!f.mv||typeof X==='undefined'||!X)return r;const m=f.mv,d=m.d,skin=(f.L&&f.L.skin)||'#e8b890',ink='#1a1028',B=big(f);
+   const ip=(typeof interpPos==='function')?interpPos(f):f,sx=ip.x+f.face*8,sy=ip.y-44*(f.big>0?1.3:1);
+   if(d.beh==='tmgrab'&&m.t>=d.s){const v=m.v;let hx,hy,open=1;
+     if(v.o){hx=v.o.x-f.face*4;hy=v.o.y-32;open=0;}else{const e=v.ext||0;if(e<=0)return r;hx=sx+f.face*(14+76*B*e);hy=sy+8;}
+     const R=13*B;wl(ink,sx,sy,hx,hy,9*B);wl(skin,sx,sy,hx,hy,6.4*B);
+     wdisc(hx,hy,R+1.6,ink);wdisc(hx,hy,R,skin);
+     for(let i=0;i<4;i++){const a=(open?(-.9+i*.6):(-.5+i*.34)),fl2=open?R+9*B:R+3*B,fxx=hx+f.face*Math.cos(a)*fl2,fy=hy+Math.sin(a)*fl2;wl(ink,hx+f.face*Math.cos(a)*R*.7,hy+Math.sin(a)*R*.7,fxx,fy,6.4*B);wl(skin,hx+f.face*Math.cos(a)*R*.7,hy+Math.sin(a)*R*.7,fxx,fy,4.2*B);}
+     wdisc(hx-f.face*R*.3,hy-R*.35,R*.28,'rgba(255,255,255,.35)');}
+   if(d._flick&&m.t>=d.s-3&&m.t<d.s+d.a+5){const k=m.t-d.s,e=k<0?.25:k<d.a?Math.min(1,.4+(k+1)/2.5):Math.max(0,1-(k-d.a)/5);if(e<=0)return r;const L=92*B*e,y=ip.y-36*(f.big>0?1.25:1),x0=sx+f.face*6,x1=sx+f.face*L;
+     wl(ink,sx,sy,x0,y,8*B);wl(skin,sx,sy,x0,y,5.6*B);wl(ink,x0,y,x1,y,10*B);wl(skin,x0,y,x1,y,7.4*B);wdisc(x1,y,3.6*B,'#fff4e8');
+     if(k>=0&&k<d.a){for(let i=0;i<3;i++)wl('rgba(255,255,255,.7)',x1+f.face*(6+i*7),y-6+i*6,x1+f.face*(16+i*7),y-6+i*6,1.4);}}}catch(e){E(e);}
+  return r;};
+ /* CPU */
+ if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+  try{if(T2.cpu===false||!f||f.C!==C||f.ctrl!=='cpu'||f.dead||f.gone||GS!=='play'||f.form)return I;
+   if(!f.ground||f.mv||!(f.st==='idle'||f.st==='walk'||f.st==='run')||FR<(f._tmT||0))return I;const o=opp(f);if(!o||o.dead||o.gone||o.st==='respawn'||o.st==='ledge'||intangible(o))return I;
+   const t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,B=big(f);let key=null;
+   if(Math.abs(dy)<30&&adx>26&&adx<70*B&&rnd()<((o.st==='shield'||o.st==='shieldstun')?.12:.022)*t)key='nB';
+   else if(Math.abs(dy)<24&&adx>44&&adx<92*B&&rnd()<.021*t)key='sB';
+   if(!key||(T2.only&&T2.only.indexOf(key)<0))return I;
+   f.face=sd;if(startMove(f,key)!==false&&f.mv&&f.mv.k===key){f._tmT=FR+40;use('cpu_'+key);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};}
 }catch(e){E(e);}
 })();
 

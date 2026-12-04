@@ -151,3 +151,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Ichigo: Sticky Charge back on Down-B, Backpack on Shield+B (replaces EMP), CPUs zone with grenades, drone and charge; charge 14%, drone 12%, normal launch resistance.
 - Minato: aimed Rubber Gatling, curving Slingshot Fist with a hold-to-reel grab, bouncing Balloon Body; CPUs use them; launched 13% further to balance.
 - Kairi: up to three drifting jellyfish, Biolume Flash fires through them and pops them, Sting Lash charges for reach; CPUs use them.
+- Tomi: Giant Grab (ranged command grab with directional throws) replaces Giant Fist, Flick replaces Giant Stomp, Down-B renamed Twelve Feet Tall; CPUs use them.
