@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1204-1616';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1204-1638';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -22552,6 +22552,101 @@ const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
   if(!key)return I;
   f.face=sd;const r=startMove(f,key);if(key==='nB'?!!f.gren:(r!==false&&f.mv&&f.mv.k===key)){f._icT=FR+(key==='sB'?90:40);use(key);return{x:0,y:0};}
  }catch(e){E(e);}return I;};
+})();
+
+
+/* minato2.js — Minato's specials get jobs his long normals cannot do.
+   RUBBER GATLING is aimed: tilt it up or down while it runs, and walk slowly behind it.
+   SLINGSHOT FIST curves: bend it up or down in flight. Hold B and it grabs what it reaches and reels him in to them, free to act.
+   BALLOON BODY bounces: in the air he drops as a balloon and bounces off the floor, or off a rival he lands on.
+   Spring Launch is unchanged. CPUs use all of them. */
+(function(){if(typeof CH==='undefined'||typeof BEH==='undefined'||typeof startMove!=='function'||typeof drawFighter!=='function')return;const C=CH.find(c=>c.id==='minato');if(!C||!C.mv||!C.mv.sB||!C.mv.nB)return;
+const M2={err:null,use:{}};window.MINATO2=M2;const E=e=>{M2.err=M2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{M2.use[k]=(M2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+const foes=f=>F.filter(o=>o!==f&&!o.dead&&!o.gone&&o.st!=='respawn'&&!(f.team!==undefined&&f.team!==null&&o.team===f.team&&typeof TEAMS_ON==='function'&&TEAMS_ON()));
+const near=f=>{let b=null,bd=1e9;for(const o of foes(f)){const d=Math.hypot(o.x-f.x,o.y-f.y);if(d<bd){bd=d;b=o;}}return b;};
+const mine=f=>f&&f.C===C&&!f.form&&!(f.copyT>0);
+try{
+ const fxc=C.mv.sB.fx||(C.kit&&C.kit.fx)||['#f3d4ba','#ffffff'];
+ for(const T of[C.mv,C.hmv]){if(!T||!T.nB||!T.sB)continue;
+  const n0=T.nB,h0=(n0.hits&&n0.hits[0])||{dmg:1.5,bkb:1.2,kbg:0,ang:60},f0=n0.finisher||n0.fin||{dmg:5,bkb:5,kbg:.08,ang:40};
+  T.nB=Object.assign({},n0,{hits:[],finisher:null,fin:null,gatling:false,beh:'mngat',s:7,a:34,r:22,nm:'RUBBER GATLING',_h:{dmg:Math.round(h0.dmg*.7*10)/10,bkb:h0.bkb,kbg:h0.kbg||0,ang:h0.ang||60},_f:{dmg:f0.dmg,bkb:f0.bkb,kbg:f0.kbg,ang:f0.ang||40}});delete T.nB.ph;delete T.nB.vfx;
+  const s0=T.sB,sh=(s0.hits&&s0.hits[0])||{dmg:12.9,bkb:4.8,kbg:.08,ang:38};
+  T.sB=Object.assign({},s0,{hits:[],beh:'mnfist',s:12,a:44,r:13,nm:'SLINGSHOT FIST',_h:{dmg:Math.round(sh.dmg*.78*10)/10,bkb:sh.bkb*.92,kbg:sh.kbg*.84,ang:sh.ang||38}});delete T.sB.ph;delete T.sB.vfx;delete T.sB.imp;
+  if(T.dB)T.dB.nm=T.dB.nm||'BALLOON BODY';}
+ C.sp=['Rubber Gatling (a stream of stretching punches, then a finisher; tilt it up or down as it runs and walk behind it)','Slingshot Fist (fires a fist a long way; bend it up or down in flight; hold B and it grabs what it reaches and reels him in to them)','Spring Launch (springs off anyone below)','Balloon Body (shrugs off hits and reflects; in the air he drops and bounces off the floor or a rival)'];
+ C.defKb=Math.round((C.defKb||1)*1.13*1000)/1000;
+ C.tip='Bend the fist round their guard, reel in for a combo, and wall them out with the gatling.';
+ if(typeof GTXT!=='undefined'&&GTXT.minato){GTXT.minato[0]='A rapid stream of stretching punches ending in a big finisher. Hold Up or Down to tilt the stream while it runs, and Left or Right to walk slowly behind it.';
+  GTXT.minato[1]='Winds up, then fires a fist a long way across the stage. Hold Up or Down to bend its path in flight. If you are still holding B when it reaches a rival, it grabs them and reels him in to them, free to attack as he arrives; let go of B before then and it is a hard punch.';
+  GTXT.minato[3]='Inflates into a balloon: shrugs off hits, bounces rivals away and reflects projectiles. In the air he drops as a balloon and bounces high off the floor, or off a rival he lands on.';}
+ const sh=f=>[f.x+f.face*6,f.y-40];
+ /* ---- gatling ---- */
+ BEH.mngat={tick(f,m,I){try{const d=m.d,v=m.v,t=m.t;I=I||{};if(v.aim===undefined)v.aim=0;
+   if(t<d.s){f.vx*=.7;return;}
+   if(t>=d.s+d.a){f.vx*=.7;return;}
+   let iy=I.y||0,ix=I.x||0;if(f.ctrl==='cpu'){const o=near(f);if(o){const [sx,sy]=sh(f);iy=clamp(Math.atan2((o.y-30)-sy,Math.abs(o.x-sx)+1)/.55,-1,1);ix=0;}}
+   v.aim+=(clamp(iy,-1,1)*.55-v.aim)*.16;
+   if(f.ground)f.vx=clamp(ix,-1,1)*1.25;else{f.vx+=(clamp(ix,-1,1)*1.6-f.vx)*.1;f.vy=Math.min(f.vy,1.8);}
+   const k=t-d.s,[sx,sy]=sh(f),ca=Math.cos(v.aim)*f.face,sa=Math.sin(v.aim),R=78,last=k>=d.a-3;
+   if(k%4===0){try{sfx('jab');}catch(x){}}
+   if(k%6===0||last&&!v.fin){const h=last?d._f:d._h;if(last)v.fin=1;
+     for(const o of foes(f)){if(intangible(o))continue;const px=o.x-sx,py=(o.y-30)-sy,al=clamp(px*ca+py*sa,0,R),qx=sx+ca*al-o.x,qy=sy+sa*al-(o.y-30);if(Math.hypot(qx,qy*.8)>(last?26:20))continue;
+       const r=applyHit(o,{dmg:h.dmg,bkb:h.bkb,kbg:h.kbg,ang:last?h.ang:(v.aim<-.2?74:v.aim>.2?20:60),fx:fxc},f.face,f,{});
+       if(r==='hit'&&!last){o.hitstun=Math.max(o.hitstun||0,9);o.lx*=.3;o.ly*=.3;const tx=sx+ca*Math.min(R-14,Math.max(34,al));o.x+=(tx-o.x)*.12;}use(last?'gatFin':'gatHit');}}}catch(x){E(x);}}};
+ /* ---- slingshot fist ---- */
+ BEH.mnfist={tick(f,m,I){try{const d=m.d,v=m.v,t=m.t;I=I||{};
+   if(t<d.s){f.vx*=.7;if(!f.ground)f.vy=Math.min(f.vy,1.4);if(I.B===false||I.B===0)v.rel=1;return;}
+   if(!v.ph){v.ph='out';v.k=0;v.a=0;const s=sh(f);v.x=s[0]+f.face*8;v.y=s[1];v.dir=f.face;use('fist');try{sfx('swing');}catch(x){}}
+   if(t>=d.s+d.a)return;
+   f.vx*=.8;if(!f.ground&&v.ph!=='reel')f.vy=Math.min(f.vy,1.4);
+   const cpu=f.ctrl==='cpu';let iy=I.y||0,hold=!!I.B;
+   if(v.ph==='out'){v.k++;if(cpu){const o=near(f);if(o){const want=Math.atan2((o.y-32)-v.y,Math.max(1,(o.x-v.x)*v.dir));iy=clamp((want-v.a)*4,-1,1)*(.35+.4*lvl(f));}hold=!!v.cpuReel;}
+     v.a=clamp(v.a+clamp(iy,-1,1)*.055,-.8,.8);const sp=9.6;v.x+=Math.cos(v.a)*sp*v.dir;v.y+=Math.sin(v.a)*sp;
+     for(const o of foes(f)){if(intangible(o)||o.st==='ledge')continue;if(Math.hypot(o.x-v.x,(o.y-32)-v.y)>19)continue;
+       if(hold){const r=applyHit(o,{dmg:4,bkb:.6,kbg:0,ang:80,fx:fxc},v.dir,f,{});if(r==='hit'){o.hitstun=Math.max(o.hitstun||0,22);o.lx=o.ly=0;o.vx=0;o.vy=Math.min(o.vy,0);v.ph='reel';v.o=o;v.k=0;use('reel');try{sfx('grab');}catch(x){}}else{v.ph='back';v.k=0;}}
+       else{const h=d._h;applyHit(o,{dmg:h.dmg,bkb:h.bkb,kbg:h.kbg,ang:h.ang,fx:fxc},v.dir,f,{});v.ph='back';v.k=0;use('punch');}
+       break;}
+     if(v.ph==='out'&&v.k>=16){v.ph='back';v.k=0;}
+     return;}
+   if(v.ph==='reel'){const o=v.o;v.k++;if(!o||o.dead||o.gone){v.ph='back';v.k=0;return;}v.x=o.x-v.dir*8;v.y=o.y-34;o.lx=o.ly=0;o.vx*=.5;
+     const dx=o.x-f.x,dy=(o.y)-(f.y),L=Math.hypot(dx,dy)||1;
+     if(L<38||v.k>18){f.vx=clamp(dx/L,-1,1)*3;f.vy=Math.min(f.vy,-1.5);o.hitstun=Math.max(o.hitstun||0,14);f.mv=null;f.st=f.ground?'idle':'air';f.stT=0;return;}
+     const sp=11;f.vx=dx/L*sp;if(!f.ground||dy<-10){f.ground=null;f.vy=dy/L*sp;}
+     return;}
+   if(v.ph==='back'){v.k++;const s=sh(f),q=Math.min(1,v.k/8);v.x+=(s[0]-v.x)*(.25+q*.5);v.y+=(s[1]-v.y)*(.25+q*.5);if(v.k>=8){v.ph='done';m.t=Math.max(m.t,d.s+d.a);}}}catch(x){E(x);}}};
+ /* ---- balloon bounce ---- */
+ if(typeof update==='function'){const up=update;update=function(f,I){let air0=false,mv0=null;try{if(mine(f)&&f.mv&&f.mv.k==='dB'){air0=!f.ground;mv0=f.mv;const m=f.mv,p=m.d.bp||{f0:6,f1:42};
+     if(air0&&m.t>=p.f0&&m.t<=p.f1&&!m.v.bnc){f.vy=Math.min(7.5,f.vy+.45);
+       for(const o of foes(f)){if(intangible(o))continue;if(Math.abs(o.x-f.x)<30&&f.y>o.y-74&&f.y<o.y-24&&f.vy>1.5){applyHit(o,{dmg:6,bkb:4,kbg:.04,ang:o.ground?55:280,fx:fxc},Math.sign(o.x-f.x)||f.face,f,{});m.v.bnc=1;f.vy=-10.2;use('stomp');try{sfx('pop');}catch(x){}break;}}}}}catch(e){E(e);}
+   const r=up.apply(this,arguments);
+   try{if(mv0&&air0&&mine(f)&&f.ground&&!mv0.v.bnc&&f.st!=='hit'&&f.vy>=0){mv0.v.bnc=1;const g=f.ground;f.ground=null;f.vy=-9.6;f.y-=2;f.st='air';f.mv=null;f.landLen=0;use('bounce');try{sfx('pop');burst(f.x,g.y-2,10,[fxc[0],'#ffffff'],2.2,14);}catch(x){}}}catch(e){E(e);}
+   return r;};}
+ /* ---- drawing: the gatling stream and the bent arm ---- */
+ const df=drawFighter;drawFighter=function(f){const r=df.apply(this,arguments);
+  try{if(!f||f.C!==C||f.dead||f.gone||f.invis||!f.mv||typeof X==='undefined'||!X)return r;const m=f.mv,d=m.d,skin=(f.L&&f.L.skin)||'#f3d4ba',ink='#1a1028';
+   const ip=(typeof interpPos==='function')?interpPos(f):f,ox=ip.x-f.x,oy=ip.y-f.y;
+   if(d.beh==='mngat'&&m.t>=d.s&&m.t<d.s+d.a){const a=m.v.aim||0,ca=Math.cos(a)*f.face,sa=Math.sin(a),sx=f.x+f.face*6+ox,sy=f.y-40+oy;
+     for(let i=0;i<4;i++){const L=26+((FR*7+i*19)%52),w=((FR+i*3)%5)-2,x=sx+ca*L-sa*w,y=sy+sa*L+ca*w*f.face;wl(ink,sx,sy,x,y,4.4);wl(skin,sx,sy,x,y,2.6);wdisc(x,y,4.8,ink);wdisc(x,y,3.6,skin);wl('rgba(255,255,255,.75)',x-ca*8,y-sa*8,x-ca*15,y-sa*15,1.2);}}
+   if(d.beh==='mnfist'&&m.v.ph&&m.v.ph!=='done'){const v=m.v,sx=f.x+f.face*6+ox,sy=f.y-40+oy,cx=sx+(v.x-sx)*.55,cy=sy;
+     for(const[w,c]of[[7,ink],[4.6,skin]]){X.strokeStyle=c;X.lineWidth=w;X.lineCap='round';X.beginPath();X.moveTo(sx,sy);X.quadraticCurveTo(cx,cy,v.x,v.y);X.stroke();}
+     wdisc(v.x,v.y,7.6,ink);wdisc(v.x,v.y,6.2,skin);wdisc(v.x+v.dir*1.5,v.y-1.5,2,'rgba(255,255,255,.5)');if(v.ph==='reel')wring(v.x,v.y,10+(FR%6),'#ffffff',1.2);}}catch(e){E(e);}
+  return r;};
+ /* ---- CPU ---- */
+ if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+  try{if(M2.cpu===false||!f||f.C!==C||f.ctrl!=='cpu'||f.dead||f.gone||GS!=='play'||f.form)return I;
+   const o=opp(f);if(!o||o.dead||o.gone)return I;const t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,g=STAGE.main;
+   if(f.mv||FR<(f._mnT||0))return I;
+   let key=null;const free=f.ground&&(f.st==='idle'||f.st==='walk'||f.st==='run'),airfree=!f.ground&&f.st==='air'&&f.hitstun<=0;
+   /* balloon: a shot is about to arrive, or he is above a rival */
+   if(free||airfree){for(const e of ENT){if(!e.alive||!e.proj||e.owner===f||(e.owner&&f.team!==undefined&&e.owner.team===f.team))continue;const ex=e.x-f.x;if(Math.abs(ex)<70&&Math.abs(e.y-(f.y-30))<40&&Math.sign(e.vx||0)===-Math.sign(ex)&&rnd()<.08*t){key='dB';break;}}
+     if(!key&&airfree&&dy>40&&dy<170&&adx<26&&f.vy>-2&&f.x>g.x+10&&f.x<g.x+g.w-10&&rnd()<.03*t)key='dB';}
+   if(!key&&free&&o.st!=='respawn'&&o.st!=='ledge'&&!intangible(o)){
+     if(adx>78&&adx<168&&dy<30&&dy>-90&&rnd()<.011*t){key='sB';f._mnReel=o.dmg<75&&o.x>g.x+20&&o.x<g.x+g.w-20;}
+     else if(adx>34&&adx<82&&Math.abs(dy)<46&&rnd()<.006*t)key='nB';}
+   if(!key||(f.cds&&f.cds[key]>FR)||(M2.only&&M2.only.indexOf(key)<0))return I;
+   if(key!=='dB')f.face=sd;if(startMove(f,key)!==false&&f.mv&&f.mv.k===key){f._mnT=FR+(key==='sB'?50:44);if(key==='sB')f.mv.v.cpuReel=!!f._mnReel;use('cpu_'+key);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};}
+}catch(e){E(e);}
 })();
 
 
