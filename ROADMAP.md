@@ -147,3 +147,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Balance pass 9 after a full sweep: Bastard, Oro, Tai down a little; Sanshou, Tomi, Makiko, Kichi, Kuragari up a little.
 - Battle music: longer song form (second verse, drum-roll breakdown, bigger final chorus), punchier drums, a limiter; a second song for every stage, picked at random each match.
 - Smash extras: team attack rule, jab lock, controller rumble, stage builder (CUSTOM form), record a match as video; CPUs finish stocks a little sooner; Shukoji and Daiichi CPUs fall off far less.
+- Raion reworked as a lion: Mane Spin, Pounce (leaping pin and rake, replaces the rope throw), Hunting Leap, King's Patience; CPUs use his specials. CPU finisher behaviour switched off again (it unbalanced the roster).
