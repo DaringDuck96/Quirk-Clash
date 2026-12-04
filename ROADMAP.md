@@ -150,3 +150,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Raion reworked as a lion: Mane Spin, Pounce (leaping pin and rake, replaces the rope throw), Hunting Leap, King's Patience; CPUs use his specials. CPU finisher behaviour switched off again (it unbalanced the roster).
 - Ichigo: Sticky Charge back on Down-B, Backpack on Shield+B (replaces EMP), CPUs zone with grenades, drone and charge; charge 14%, drone 12%, normal launch resistance.
 - Minato: aimed Rubber Gatling, curving Slingshot Fist with a hold-to-reel grab, bouncing Balloon Body; CPUs use them; launched 13% further to balance.
+- Kairi: up to three drifting jellyfish, Biolume Flash fires through them and pops them, Sting Lash charges for reach; CPUs use them.

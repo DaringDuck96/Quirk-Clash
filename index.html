@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1204-1638';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1204-1649';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -11203,7 +11203,7 @@ function wingTick(f){const W=WING[f.C.id];if(!W||f.form||f.copyT>0)return;if(f._
   f._wpv=f.vy;}
 /* ---------- D. placed objects: health, visible end of life, limits ---------- */
 const NOHIT=/^(fs|blast|marker|void|hole|ray|laser|roar|grit)$/;
-const LIMIT={tiki:2,tamashi:2,marina:2,homura:2,evona:2,shuko:2,suze:2,kairi:1,uchuu:1};
+const LIMIT={tiki:2,tamashi:2,marina:2,homura:2,evona:2,shuko:2,suze:2,kairi:3,uchuu:1};
 function placed(e){return e.alive&&e.owner&&!NOHIT.test(e.k)&&(e.spec&&(e.spec.life||0)>=120)&&Math.abs(e.vx||0)<.25&&Math.abs(e.vy||0)<.6&&(e.r||8)<40&&e.t>12;}
 function objTick(){
   for(const e of ENT){if(!e.alive||!e.owner)continue;
@@ -22646,6 +22646,74 @@ try{
    if(!key||(f.cds&&f.cds[key]>FR)||(M2.only&&M2.only.indexOf(key)<0))return I;
    if(key!=='dB')f.face=sd;if(startMove(f,key)!==false&&f.mv&&f.mv.k===key){f._mnT=FR+(key==='sB'?50:44);if(key==='sB')f.mv.v.cpuReel=!!f._mnReel;use('cpu_'+key);return{x:0,y:0};}
   }catch(e){E(e);}return I;};}
+}catch(e){E(e);}
+})();
+
+
+/* kairi2.js — Kairi fights with a bloom.
+   DRIFTING BLOOM: up to three small jellyfish out at once (each one stings for less than the single one did).
+   BIOLUME FLASH: fires from her and from every jellyfish she has out, and they pop. It still goes stale if repeated.
+   STING LASH: tap for a short quick lash; hold B to stretch it much further with a longer paralysis. (It used to be a copy of her forward smash.)
+   Bell Float is unchanged. CPUs set the bloom, flash through it and charge the lash. */
+(function(){if(typeof CH==='undefined'||typeof BEH==='undefined'||typeof startMove!=='function'||typeof drawFighter!=='function')return;const C=CH.find(c=>c.id==='kairi');if(!C||!C.mv||!C.mv.sB||!C.mv.nB||!C.mv.dB)return;
+const K2={err:null,use:{}};window.KAIRI2=K2;const E=e=>{K2.err=K2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{K2.use[k]=(K2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+const foes=f=>F.filter(o=>o!==f&&!o.dead&&!o.gone&&o.st!=='respawn'&&!(f.team!==undefined&&f.team!==null&&o.team===f.team&&typeof TEAMS_ON==='function'&&TEAMS_ON()));
+const mine=f=>f&&f.C===C&&!f.form&&!(f.copyT>0);
+const jellies=f=>ENT.filter(e=>e&&e.alive&&e.owner===f&&e._kj);
+const PK='#ff8ac8',LT='#e8f4ff',INK='#2a1030',fx=[PK,LT];
+try{
+ for(const T of[C.mv,C.hmv]){if(!T||!T.nB||!T.sB)continue;
+  const sp=T.sB.spawn&&T.sB.spawn[0]&&T.sB.spawn[0][1];if(sp){delete sp.max;sp.dmg=4;sp.life=330;sp._kj=1;}
+  const n0=T.nB,h0=(n0.hits&&n0.hits[0])||{dmg:7.3,bkb:2.84,kbg:.04,ang:35};
+  T.nB=Object.assign({},n0,{hits:[],beh:'kalash',s:8,a:6,r:17,nm:'STING LASH',_h:{dmg:h0.dmg,bkb:h0.bkb,kbg:h0.kbg,ang:h0.ang||35}});delete T.nB.vfx;delete T.nB.sweet;delete T.nB.sub;}
+ C.sp=['Sting Lash (tap for a short quick lash; hold B to stretch it much further with a longer paralysis)','Drifting Bloom (releases a jellyfish that drifts and hangs in the air and stuns on touch; up to three at once)','Bell Float (stings below)','Biolume Flash (blinds and slows rivals nearby, and fires from every jellyfish she has out, which then pop)'];
+ C.tip='Fill the air with jellyfish, flash through them, and snare from range with a charged lash.';
+ if(typeof GTXT!=='undefined'&&GTXT.kairi){GTXT.kairi[0]='Lashes a tentacle forward. Paralyzes. A tap is short and quick; hold B and it stretches up to two and a half times as far, hits harder and paralyzes for longer.';
+  GTXT.kairi[1]='Releases a small jellyfish that drifts forward and hangs in the air. It stuns whoever touches it. Up to three at once; a fourth replaces the oldest.';
+  if(GTXT.kairi[3]&&GTXT.kairi[3].indexOf('every jellyfish')<0)GTXT.kairi[3]=GTXT.kairi[3].replace('A blinding flash of bioluminescence: rivals nearby are blinded and slowed, and shields take extra damage.','A blinding flash of bioluminescence: rivals nearby are blinded and slowed, and shields take extra damage. Every jellyfish she has out flashes too, stinging anyone near it, and then pops.');}
+ /* jellyfish: mark them, spread them out */
+ if(typeof spawnEnt==='function'){const se=spawnEnt;spawnEnt=function(f,s){const e=se.apply(this,arguments);try{if(e&&f&&f.C===C&&s&&s.sh==='jelly'){e._kj=1;e.life=330;e.vx=(e.face||f.face)*1.6;if(e.dmg!==undefined)e.dmg=4;const n=(f._kjN=(f._kjN||0)+1);e.y+=[0,-24,16][n%3];if(e.r)e.r=8;
+    const js=jellies(f).filter(x=>x!==e);while(js.length>=3){const old=js.shift();old.alive=false;burst(old.x,old.y,6,fx,1.4,10);}use('jelly');}}catch(x){E(x);}return e;};}
+ /* the lash */
+ BEH.kalash={tick(f,m,I){try{const d=m.d,v=m.v,t=m.t;I=I||{};if(v.ch===undefined){v.ch=0;v.hit={};}
+   if(t<d.s){f.vx*=.75;if(!f.ground)f.vy=Math.min(f.vy,1.2);
+     const hold=f.ctrl==='cpu'?(v.ch<(f._kaCh||0)):!!I.B;
+     if(t===d.s-1&&hold&&v.ch<36){v.ch++;m.t=d.s-2;if(v.ch%6===0){try{sfx('tick');}catch(x){}}}
+     return;}
+   if(t===d.s){v.R=62+v.ch*2.75;use(v.ch>=12?'lashLong':'lash');try{sfx('swing');}catch(x){}}
+   f.vx*=.8;if(!f.ground)f.vy=Math.min(f.vy,1.4);
+   if(t<d.s+d.a){const R=v.R,h=d._h,dm=h.dmg*(.82+v.ch*.009);
+     for(const o of foes(f)){if(v.hit[o.id]||intangible(o))continue;const ax=(o.x-f.x)*f.face;if(ax<4||ax>R+10||Math.abs((o.y-32)-(f.y-38))>30)continue;v.hit[o.id]=1;
+       const r=applyHit(o,{dmg:dm,bkb:h.bkb,kbg:h.kbg,ang:h.ang,eff:'para',fx},f.face,f,{});if(r==='hit'&&v.ch>4){o.hitstun=(o.hitstun||0)+Math.round(v.ch*.45);o.paraT=o.hitstun;}use('lashHit');}}}catch(x){E(x);}}};
+ /* the flash runs through the bloom */
+ if(typeof update==='function'){const up=update;update=function(f,I){const r=up.apply(this,arguments);
+  try{if(mine(f)&&f.mv&&f.mv.k==='dB'&&f.mv.t>=f.mv.d.s&&!f.mv._pop){f.mv._pop=1;const pw=f._dbUse===undefined?1:f._dbUse,js=jellies(f);
+    for(const e of js){e.alive=false;burst(e.x,e.y,18,[LT,PK,'#ffffff'],2.8,18);try{FXL.push({k:'ring',x:e.x,y:e.y,t:0,life:14,col:LT});}catch(x){}
+      for(const o of foes(f)){if(intangible(o))continue;if(Math.hypot(o.x-e.x,(o.y-30)-e.y)>46)continue;applyHit(o,{dmg:4.5*pw,bkb:2.6,kbg:.02,ang:72,eff:pw>=.6?'stun':undefined,fx},Math.sign(o.x-e.x)||f.face,f,{proj:1});use('popHit');}
+      use('pop');}
+    if(js.length){try{sfx('zap');}catch(x){}}}}catch(e){E(e);}return r;};}
+ /* drawing: the tentacle */
+ const df=drawFighter;drawFighter=function(f){const r=df.apply(this,arguments);
+  try{if(!f||f.C!==C||f.dead||f.gone||f.invis||!f.mv||f.mv.d.beh!=='kalash'||typeof X==='undefined'||!X)return r;const m=f.mv,d=m.d,v=m.v;
+   const ip=(typeof interpPos==='function')?interpPos(f):f,sx=ip.x+f.face*8,sy=ip.y-38;
+   if(m.t<d.s){const q=(v.ch||0)/36;if(v.ch>0){wdisc(sx+f.face*4,sy,3+q*5+((FR>>1)%2),'rgba(255,138,200,.45)');wdisc(sx+f.face*4,sy,2+q*3,LT);}return r;}
+   const k=m.t-d.s,R=v.R||62,out=k<d.a?Math.min(1,(k+1)/3):Math.max(0,1-(k-d.a)/6);if(out<=0)return r;const L=R*out,N=Math.max(6,Math.round(L/9));
+   for(const[w,c]of[[5,INK],[3,PK],[1,LT]]){X.strokeStyle=c;X.lineWidth=w;X.lineCap='round';X.lineJoin='round';X.beginPath();X.moveTo(sx,sy);for(let i=1;i<=N;i++){const q=i/N;X.lineTo(sx+f.face*L*q,sy+Math.sin(q*9+FR*.9)*4.5*q*(1-q*.4));}X.stroke();}
+   const tx=sx+f.face*L,ty=sy+Math.sin(9+FR*.9)*2.7;wdisc(tx,ty,4.2,INK);wdisc(tx,ty,3,LT);}catch(e){E(e);}
+  return r;};
+ /* CPU */
+ if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+  try{if(K2.cpu===false||!f||f.C!==C||f.ctrl!=='cpu'||f.dead||f.gone||GS!=='play'||f.form)return I;
+   if(f.mv||FR<(f._kaT||0)||f.hitstun>0)return I;const o=opp(f);if(!o||o.dead||o.gone)return I;
+   const t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,free=f.ground&&(f.st==='idle'||f.st==='walk'||f.st==='run'),airfree=!f.ground&&f.st==='air',js=jellies(f);
+   let key=null;const fresh=(f._dbF===undefined?1:f._dbF)>=.6,live=o.st!=='respawn'&&!intangible(o);
+   if((free||airfree)&&live&&fresh&&adx>50&&js.some(e=>Math.hypot(o.x-e.x,(o.y-30)-e.y)<38)&&rnd()<.3*t)key='dB';
+   else if(free&&live&&adx>58&&adx<150&&Math.abs(dy)<22&&o.ground&&rnd()<.02*t){key='nB';f._kaCh=clamp(Math.round((adx-56)/2.75)+3,0,36);}
+   else if((free||airfree)&&js.length<3&&adx>120&&adx<340&&rnd()<(js.length?.006:.014)*t)key='sB';
+   if(!key||(M2only&&M2only.indexOf(key)<0)||(f.cds&&f.cds[key]>FR))return I;
+   if(key!=='dB')f.face=sd;if(startMove(f,key)!==false&&f.mv&&f.mv.k===key){f._kaT=FR+(key==='sB'?46:40);use('cpu_'+key);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};}
+ var M2only=null;Object.defineProperty(K2,'only',{get(){return M2only;},set(v){M2only=v;}});
 }catch(e){E(e);}
 })();
 
