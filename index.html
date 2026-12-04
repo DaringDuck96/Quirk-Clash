@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1204-1709';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1204-1717';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -22791,7 +22791,8 @@ try{
 
 /* shi2.js — Shi, the Reaper. Scythe first: long, slow, deadly reach.
    DEATH TOUCH (neutral): the Neutral B of anyone he has dealt damage to this match, at 90% power. With several victims it cycles through
-     them in the order he first hurt them. Before he has hurt anyone it is a short lunging touch.
+     them in the order he first hurt them. Before he has hurt anyone it is a short lunging touch. From the few whose Neutral B
+     cannot be taken (Bara, Pitto, Ali, Conor, Jack, Ichigo) he takes Side B instead, still on his B.
    REAPER'S WHEEL (side): throws the scythe spinning; it flies out, turns, and comes back to his hand, cutting on both passes.
    GRAVE STEP (up): the teleport-and-cut that used to be on Side B, further, as his recovery.
    SOUL CHAIN (down): a chain that hooks the first rival it reaches and drags them to his feet, stunned, ready for the scythe.
@@ -22803,9 +22804,14 @@ const foes=f=>F.filter(o=>o!==f&&!o.dead&&!o.gone&&o.st!=='respawn'&&!(f.team!==
 const mine=f=>f&&f.C===SH&&!f.form&&!(f.copyT>0);
 const RD='#8a2a3a',BN='#d8d0c0',GH='#c8a0ff',INK='#16081c',fx=[RD,BN];
 const usable=d=>!!d&&((d.hits&&d.hits.length)||d.spawn||d.beh);
-const borrowable=ci=>{const B=CH[ci];return !!B&&B!==SH&&!S2.bad[B.id]&&usable(B.mv&&B.mv.nB);};
+/* what he takes from a rival: their Neutral B; if that only works through their own body or gear, their Side B instead (still on his B) */
+const CUSTOM={};
+const takeDef=ci=>{const B=CH[ci];if(!B||B===SH||S2.bad[B.id]||!B.mv)return null;if(usable(B.mv.nB))return B.mv.nB;if(usable(B.mv.sB))return B.mv.sB;return CUSTOM[B.id]||null;};
+const borrowable=ci=>!!takeDef(ci);
 const nextCi=f=>{const L=f._shiL;if(!L||!L.length)return -1;return L[(f._shiI||0)%L.length];};
 try{
+ /* Ichigo's drone is steered by her own hands; his copy finds its own way */
+ try{CUSTOM.ichigo=M('cast',12,2,24,null,{fx:['#b8c860','#ff8a30'],lim:'none',cd:50,nm:'GUIDED DRONE',spawn:[[12,{k:'gp',sh:'drone',c:'#b8c860',vx:2.6,life:170,r:7,dmg:12,bkb:4.6,kbg:.074,ang:55,ex:1,dy:-44,hm:1}]]});}catch(e){E(e);}
  /* ---- the kit ---- */
  for(const T of[SH.mv,SH.hmv]){if(!T||!T.sB)continue;
   const gs=T.sB;T.uB=Object.assign({},gs,{bp:Object.assign({},gs.bp,{dist:104}),helpless:1,nm:'GRAVE STEP'});
@@ -22814,12 +22820,12 @@ try{
   T.dB=M('cast',11,22,14,null,{beh:'shichain',fx,lim:'none',nm:'SOUL CHAIN',face:'atk'});
   /* long reach on the scythe */
   for(const k of['ftilt','dtilt','fsmash','dsmash','fair','bair','dash']){const d=T[k];if(d&&d.hits&&!d._r2){d._r2=1;for(const h of d.hits)for(const b of(h.b||[]))b[0]*=1.16;}}}
- SH.sp=["Death Touch (uses the Neutral B of anyone he has dealt damage to this match; with several, it cycles through them in order)","Reaper's Wheel (throws the scythe spinning; it comes back, cutting both ways)",'Grave Step (teleports in any direction and ends in a cut)','Soul Chain (hooks the first rival it reaches and drags them to his feet)'];
+ SH.sp=["Death Touch (uses the Neutral B of anyone he has dealt damage to this match, or their Side B if their Neutral B cannot be taken; with several, it cycles through them in order)","Reaper's Wheel (throws the scythe spinning; it comes back, cutting both ways)",'Grave Step (teleports in any direction and ends in a cut)','Soul Chain (hooks the first rival it reaches and drags them to his feet)'];
  SH.tip='Hurt them once and their own power is yours. Chain them in, then swing the scythe.';SH.weak='Every swing is slow: miss, and he is wide open.';
  if(SH.trait)SH.trait=SH.trait.replace(/Grave Step can be used once per trip into the air\.\s*/,'').replace(/He holds two borrowed abilities at a time\.\s*/,'').replace(/Borrowed-ability shots hit at 90%\./,'Borrowed abilities hit at 90%.');
  SH.d='Can use the ability of anyone he has touched. One hit in a match is enough: after that their power answers to him.';
  if(typeof GTXT!=='undefined'){const G=GTXT.shi||(GTXT.shi=[]);
-  G[0]='Uses the Neutral B of a rival he has dealt damage to in this match, at 90% power. Their colour floats over his head. If he has hurt several rivals it moves on to the next one each time he uses it, in the order he first hurt them. Until he has hurt someone it is a short lunging touch.';
+  G[0]='Uses the Neutral B of a rival he has dealt damage to in this match, at 90% power. Their colour floats over his head. If he has hurt several rivals it moves on to the next one each time he uses it, in the order he first hurt them. Until he has hurt someone it is a short lunging touch. A few rivals have a Neutral B that only works through their own body or gear; from them he takes their Side B instead, still on his B.';
   G[1]='Throws his scythe spinning. It flies out, turns and comes back to his hand, cutting anyone in its path on the way out and again on the way back. One at a time.';
   G[2]='Steps through the grave: a teleport in any direction that ends in a cut. He cannot act afterwards until he lands.';
   G[3]='Throws a chain that hooks the first rival it reaches and drags them to his feet, stunned for a moment: time for one swing of the scythe. A shield stops it. Aim it a little up or down with the stick.';}
@@ -22827,7 +22833,7 @@ try{
  {const ah=applyHit;applyHit=function(t,h,dirX,a,o){const d0=t?t.dmg:0;const r=ah.apply(this,arguments);
    try{if(a&&a.C===SH&&t&&t!==a&&t.C&&t.dmg>d0&&!(a.team!==undefined&&a.team===t.team)){a._borrow=null;const L=a._shiL||(a._shiL=[]);if(L.indexOf(t.ci)<0&&borrowable(t.ci)){L.push(t.ci);use('learn');
         FXL.push({k:'ring',x:a.x,y:a.y-40,t:0,col:GH,r0:14,life:20});FXL.push({k:'txt',s:(t.C.sn||'')+' TAKEN',x:a.x,y:a.y-96,t:0,life:44,col:t.col||t.C.col||GH});}}}catch(e){E(e);}return r;};}
- {const rd=resolveDef;resolveDef=function(f,key){try{if(key==='nB'&&mine(f)){const ci=nextCi(f);if(ci>=0){const B=CH[ci],d=B&&B.mv&&B.mv.nB;if(usable(d))return{d:scaled(d,.9),mc:-1};}}}catch(e){E(e);}return rd.apply(this,arguments);};}
+ {const rd=resolveDef;resolveDef=function(f,key){try{if(key==='nB'&&mine(f)){const ci=nextCi(f);if(ci>=0){const d=takeDef(ci);if(d)return{d:scaled(d,.9),mc:-1};}}}catch(e){E(e);}return rd.apply(this,arguments);};}
  {const sm=startMove;startMove=function(f,key){const had=key==='nB'&&mine(f)&&nextCi(f)>=0;const r=sm.apply(this,arguments);try{if(had&&r!==false&&f.mv&&f.mv.k==='nB'){f._shiI=(f._shiI||0)+1;use('borrowUse');}}catch(e){E(e);}return r;};}
  /* ---- reaper's wheel ---- */
  EK.shiwheel={init(e,f){e.dmg=0;e.g=0;e.vx=f.face*8.2;e.vy=0;e.ph=0;e.hitL={};e.dir=f.face;},
