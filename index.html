@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1204-1727';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1204-1758';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -22937,6 +22937,89 @@ try{
    else if(live&&adx>80&&adx<300&&Math.abs(dy)<110&&rnd()<((f.rocks||0)>0?.026:.009)*t)key='nB';
    if(!key||(A2.only&&A2.only.indexOf(key)<0))return I;
    f.face=sd;if(startMove(f,key)!==false&&f.mv){f._alT=FR+(key==='dB'?34:44);use('cpu_'+key);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};}
+}catch(e){E(e);}
+})();
+
+
+/* mushi2.js — Mushi's kit, tuned so every button has a use.
+   BAMBOO POWER now fills from play: every hit he lands adds to it, and smashing a projectile with Panda Punch adds a chunk. Time still fills it slowly.
+   PANDA STOMP with an empty meter pops a grounded rival straight up for a follow-up instead of nudging them away.
+   PANDA PUNCH can be held: a held punch hits harder and, once wound up, shrugs off one hit.
+   Bike and Panda Spin are unchanged. CPUs ride in, hop off onto the rival, punch projectiles and stomp when the meter is worth it. */
+(function(){if(typeof CH==='undefined'||typeof BEH==='undefined'||typeof startMove!=='function'||typeof applyHit!=='function'||typeof drawFighter!=='function')return;const C=CH.find(c=>c.id==='mushi');if(!C||!C.mv||!C.mv.nB||!BEH.mpunch||!BEH.mstomp)return;
+const U2={err:null,use:{}};window.MUSHI2=U2;const E=e=>{U2.err=U2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{U2.use[k]=(U2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+const mine=f=>f&&f.C===C&&!f.form&&!(f.copyT>0);const GR='#7aff7a',MAXB=6600,CHMAX=36,ARM=12;
+const TIER=b=>b>=6600?3:b>=3600?2:b>=900?1:0,TR=[34,48,62,86];
+const gain=(f,n)=>{f._bam=Math.min(MAXB,(f._bam||0)+n);};
+U2.hitGain=40;U2.smashGain=500;
+try{
+ const SN='BAMBOO SNACK — Munches a bamboo stalk: heals 5% and adds bamboo power.';
+ for(const T of[C.mv,C.hmv]){if(T&&T.qa){T.qa=Object.assign({},T.qa,{qn:SN,nm:'BAMBOO SNACK'});}}
+ C.sp=['Panda Punch (a heavy punch that smashes projectiles; hold B to wind up: it hits harder and shrugs off one hit)','Panda Bike (ride, wheelie, hop, park and get back on)','Panda Spin (a rising corkscrew of punches)','Panda Stomp (pops rivals straight up when empty; bigger the more Bamboo Power he has)'];
+ C.trait='BAMBOO POWER: fills as he lands hits and when he punches a projectile out of the air (and slowly over time). It powers up Panda Stomp. PANDA BIKE: a BMX he can ride, park and get back on. ABILITY ACTION (Shield + B): BAMBOO SNACK — heals 5% and adds bamboo power.';
+ C.tip='Ride in on the bike, land hits to fill Bamboo Power, and spend it on a big stomp.';
+ C.weak='Slow on the ground. The bike leaves him exposed if they see it coming, and a held punch is easy to walk away from.';
+ if(typeof GTXT!=='undefined'&&GTXT.mushi){GTXT.mushi[0]='A straight punch with all of a panda\'s weight behind it. It smashes any projectile in front of him out of the air, and each one he smashes adds Bamboo Power. Hold B to wind it up: the longer he holds, the harder it hits, and once he is wound up he takes one hit without flinching.';
+  GTXT.mushi[3]='Leaps and crashes down on both sides. With no Bamboo Power it is a small stomp that pops a rival standing nearby straight up, ready for a follow-up. BAMBOO POWER fills as he lands hits (and slowly over time) and makes the stomp bigger, up to a MEGA PANDA STOMP that launches anything near him. Using it empties the meter.';}
+ try{if(typeof TUNE!=='undefined'&&TUNE.mushi)TUNE.mushi.tip=C.tip;}catch(e){}
+ C.defKb=.91;for(const T of[C.mv,C.hmv])if(T&&T.nB&&T.nB.beh==='mpunch')T.nB=Object.assign({},T.nB,{s:11});
+ /* held punch */
+ const pt=BEH.mpunch.tick;BEH.mpunch.tick=function(f,m,I){try{const d=m.d,v=m.v;I=I||{};if(mine(f)){if(v.ch===undefined)v.ch=0;
+    if(m.t<d.s){const hold=f.ctrl==='cpu'?(v.ch<(f._muCh||0)):!!I.B;
+     if(m.t===d.s-5&&hold&&v.ch<CHMAX){v.ch++;m.t=d.s-6;f.vx*=.8;if(v.ch===ARM){FXL.push({k:'ring',x:f.x,y:f.y-40,t:0,col:GR,r0:10,life:12});try{sfx('tick');}catch(x){}use('armed');}}}
+    const n0=(window.MUSHI&&MUSHI.use.punchSmash)||0;const r=pt.apply(this,arguments);const n1=(window.MUSHI&&MUSHI.use.punchSmash)||0;if(n1>n0){gain(f,U2.smashGain*(n1-n0));FXL.push({k:'txt',s:'+BAMBOO',x:f.x,y:f.y-96,t:0,life:30,col:GR});use('smashGain');}return r;}}catch(e){E(e);}
+   return pt.apply(this,arguments);};
+ /* a small stomp that connects recovers sooner */
+ const st=BEH.mstomp.tick;BEH.mstomp.tick=function(f,m){const r=st.apply(this,arguments);try{if(m.v.cut&&m.v.done&&!m.v.cut2){m.v.cut2=1;m.t=Math.max(m.t,m.d.s+m.d.a+12);}}catch(e){E(e);}return r;};
+ /* hits: meter gain, charged punch, armour, the pop-up stomp */
+ const ah=applyHit;applyHit=function(t,h,dirX,a,o){try{
+    /* armour on a wound-up punch */
+    if(t&&mine(t)&&a&&a!==t&&h&&!h.grab&&t.mv&&t.mv.d.beh==='mpunch'&&t.mv.v&&t.mv.v.ch>=ARM&&!t.mv.v.armU&&t.mv.t<=t.mv.d.s+t.mv.d.a&&!(o&&o.force)&&!t.dead&&!intangible(t)&&t.st!=='respawn'){
+      if(!(a.team!==undefined&&a.team===t.team&&!(window.QRULES&&QRULES.ta))){t.mv.v.armU=1;t.dmg+=(h.dmg||0);t.hl=Math.max(t.hl||0,5);if(a&&!(o&&o.proj))a.hl=Math.max(a.hl||0,5);burst(t.x,t.y-40,8,[GR,'#ffffff'],2,12);try{sfx('block');}catch(x){}use('armour');return 'armor';}}
+    if(a&&mine(a)&&a!==t&&h){const m=a.mv,melee=!(o&&o.proj);
+      if(melee&&m&&m.d.beh==='mpunch'&&m.v&&m.v.ch>0){const q=m.v.ch/CHMAX;h=Object.assign({},h,{dmg:h.dmg*(1+.55*q),kbg:(h.kbg||0)*(1+.22*q)});use('chargedHit');}
+      else if(melee&&m&&m.d.beh==='mstomp'&&m.v&&m.v.tier===0&&t.ground){h=Object.assign({},h,{dmg:5,bkb:9.6,kbg:.006,ang:88});dirX=a.face;use('popUp');const r0=ah.call(this,t,h,dirX,a,o);if(r0==='hit'){t.hitstun=(t.hitstun||0)+8;m.v.cut=1;}return r0;}
+      const d0=t.dmg,r=ah.call(this,t,h,dirX,a,o);
+      if(t.dmg>d0&&!(m&&m.d.beh==='mstomp'))gain(a,(t.dmg-d0)*U2.hitGain);return r;}
+   }catch(e){E(e);}
+   return ah.apply(this,arguments);};
+ /* drawing: the wind-up glow */
+ const df=drawFighter;drawFighter=function(f){const r=df.apply(this,arguments);
+  try{if(!f||f.dead||f.gone||f.invis||!mine(f)||!f.mv||f.mv.d.beh!=='mpunch'||typeof X==='undefined'||!X)return r;const m=f.mv,v=m.v;if(!(v.ch>2)||m.t>m.d.s)return r;
+   const ip=(typeof interpPos==='function')?interpPos(f):f,q=v.ch/CHMAX,x=ip.x-f.face*20,y=ip.y-30,arm=v.ch>=ARM&&!v.armU;
+   X.save();X.globalAlpha=.25+.2*q;wdisc(x,y,3+5*q,arm?GR:'#ffffff');X.restore();wring(x,y,5+6*q+Math.sin(FR*.5),arm?GR:'#ffffff',1.4);
+   if(arm){X.save();X.globalAlpha=.5;wring(ip.x,ip.y-34,24+Math.sin(FR*.3)*1.5,GR,1.6);X.restore();}}catch(e){E(e);}
+  return r;};
+ /* CPU */
+ C._aik=Object.assign({},C._aik||{},{dB:null,sB:null});
+ if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+  try{if(U2.cpu===false||!f||f.C!==C||f.ctrl!=='cpu'||f.dead||f.gone||GS!=='play'||f.form)return I;const o=opp(f);if(!o||o.dead||o.gone)return I;
+   const g=STAGE.main,dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,live=o.st!=='respawn'&&o.st!=='ledge'&&!intangible(o);
+   /* on the bike: chase, hop at rivals above, leap off onto rivals below */
+   if(f.mv&&f.mv.k==='sB'&&f._riding){const v=f.mv.v,edge=f.face>0?(g.x+g.w-f.x):(f.x-g.x);
+     if(f.ground&&edge>70&&live){if(sd===f.face&&adx<110&&adx>30&&dy<-34&&rnd()<.25){I.J=1;I.jP=1;use('cpu_hop');}
+       else if(sd===f.face&&adx<46&&Math.abs(dy)<30){I.B=1;I.bP=1;}}
+     else if(!f.ground&&live&&adx<30&&dy>10&&f.y<g.y-20&&f.x>g.x+20&&f.x<g.x+g.w-20){I.J=1;I.jP=1;I.y=0;use('cpu_jumpOff');}
+     return I;}
+   if(f.mv||!(f.st==='idle'||f.st==='walk'||f.st==='run'||(f.st==='air'&&!f.ground))||FR<(f._muT||0))return I;
+   const t=.3+.7*lvl(f);let key=null;const tier=TIER(f._bam||0),onStage=f.x>g.x+30&&f.x<g.x+g.w-30;
+   let inc=null;
+   const busy=o.st==='shield'||o.st==='land'||o.st==='down'||!!(o.mv&&o.mv.t>o.mv.d.s);
+   if(f.ground){
+     /* punch a projectile that is about to arrive */
+     for(const e of ENT){if(!e.alive||!e.proj||e.owner===f||!(e.dmg>0)||(e.owner&&e.owner.team!==undefined&&e.owner.team===f.team))continue;const ex=e.x-f.x,ey=e.y-(f.y-40),vx=e.vx||0;if(Math.abs(ey)<24&&Math.abs(ex)<24+Math.abs(vx)*15&&Math.abs(ex)>12&&ex*vx<0){inc=e;break;}}
+     if(inc&&rnd()<.5*t){f.face=Math.sign(inc.x-f.x)||f.face;f._muCh=0;key='nB';}
+     else if(live&&tier>=2&&adx<TR[tier]*.75&&Math.abs(dy)<TR[tier]*.35&&onStage&&(busy||tier===3)&&rnd()<(o.dmg>70||tier===3?.2:.06)*t)key='dB';
+     else if(live&&tier===1&&adx<34&&Math.abs(dy)<12&&o.st==='shield'&&onStage&&rnd()<.1*t)key='dB';
+     else if(live&&tier===0&&o.ground&&adx<26&&Math.abs(dy)<12&&onStage&&(o.st==='shield'||(o.mv&&o.mv.t>o.mv.d.s+o.mv.d.a))&&rnd()<.12*t)key='dB';
+     else if(live&&adx>170&&adx<420&&Math.abs(dy)<40&&o.ground&&onStage&&rnd()<.02*t)key='sB';
+     else if(live&&adx>64&&adx<130&&Math.abs(dy)<26&&Math.abs(o.vx||0)>1&&Math.sign(o.vx)===-sd&&rnd()<.014*t){f._muCh=8+((rnd()*10)|0);key='nB';}
+     else if(adx>240&&f.dmg>25&&(f._bam||0)<5600&&rnd()<.012*t)key='qa';
+   }else if(live&&tier>=2&&adx<TR[tier]*.6&&dy>10&&dy<120&&onStage&&rnd()<.1*t)key='dB';
+   if(!key||(U2.only&&U2.only.indexOf(key)<0))return I;
+   if(key!=='qa'&&!inc)f.face=sd;
+   if(startMove(f,key)!==false&&f.mv){if(key==='qa')f.mv._qa=1;f._muT=FR+(key==='sB'?90:40);use('cpu_'+key);return{x:0,y:0};}
   }catch(e){E(e);}return I;};}
 }catch(e){E(e);}
 })();

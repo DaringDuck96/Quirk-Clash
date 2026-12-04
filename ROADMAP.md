@@ -155,3 +155,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Shi reworked as the Reaper: Death Touch uses the Neutral B of anyone he has damaged this match (cycling), Reaper's Wheel, Grave Step on Up-B, Soul Chain; longer scythe reach.
 - Shi: from rivals whose Neutral B cannot be taken he takes Side B instead (still on his B).
 - Ali: Hurl always throws a rock (rips one if none held), aimed Telekinetic Throw, Mind Control on Shield+B (replaces Telekinesis); CPUs lift, hurl and seize.
+- Mushi rework (mushi2.js): Bamboo Power fills from hits and smashed projectiles; empty Panda Stomp pops rivals up; Panda Punch can be held for power and one hit of armour; CPU rides the bike and stomps on openings; Shield+B label fixed. Measured 55% over 240 CPU matches, specials ~14% of moves.
