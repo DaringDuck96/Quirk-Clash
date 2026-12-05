@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1204-1758';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1205-2001';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23022,6 +23022,20 @@ try{
    if(startMove(f,key)!==false&&f.mv){if(key==='qa')f.mv._qa=1;f._muT=FR+(key==='sB'?90:40);use('cpu_'+key);return{x:0,y:0};}
   }catch(e){E(e);}return I;};}
 }catch(e){E(e);}
+})();
+
+
+/* shiki2.js — Shiki upgrade: he was last on the roster (36%). An oni should be hard to launch and his big swings should be usable.
+   Nothing is removed. Sturdier, a quicker and stronger Oni Roar, a faster Kanabo smash, better air drift. */
+(function(){if(typeof CH==='undefined')return;const C=CH.find(c=>c.id==='shiki');if(!C||!C.mv)return;const K2={err:null};window.SHIKI2=K2;
+try{const hs=d=>(Array.isArray(d.hits)?d.hits:[d.hits]).filter(Boolean);
+ K2.def=1.12;K2.roar=1.5;K2.fs=[18,42];K2.air=2.5;
+ C.defKb=K2.def;C.st=Object.assign({},C.st,{air:K2.air,aacc:.16});
+ for(const T of[C.mv,C.hmv,C.fmv]){if(!T)continue;
+  if(T.nB&&!T.nB._k2){T.nB=Object.assign({},T.nB,{s:9,_k2:1});for(const h of hs(T.nB))h.dmg*=K2.roar;}
+  if(T.fsmash&&!T.fsmash._k2){T.fsmash=Object.assign({},T.fsmash,{s:K2.fs[0],r:K2.fs[1],_k2:1});}}
+ C.weak='Slow on his feet, with a poor recovery.';
+}catch(e){K2.err=String(e&&e.stack||e).slice(0,300);}
 })();
 
 
