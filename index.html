@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1207-1701';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1712';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23276,6 +23276,58 @@ try{
    if(!key||(M2.only&&M2.only.indexOf(why)<0))return I;
    f.face=face;const r=startMove(f,key);if(r!==false&&f.mv&&f.mv.k===key){f._miT=FR+30;use('cpu_'+why);return{x:0,y:0};}else f._detGo=0;
   }catch(e){E(e);}return I;};
+}catch(e){E(e);}
+})();
+
+
+/* chris3.js — Chris reworked around BORROWED TIME.
+   Half of every hit he takes lands as FRESH damage. Leave him alone for three seconds and it heals back; keep hitting him and it stays.
+   He hits up to 15% harder the more fresh damage he is carrying. Down B is ALL IN: an armoured haymaker that costs him 8% (all of it fresh).
+   Shield + B WALK IT OFF also starts the healing at once. REMOVED: the Adrenaline gauge, Blood Up, Rush and Second Wind. */
+(function(){if(typeof CH==='undefined'||typeof startMove!=='function'||typeof applyHit!=='function'||typeof M!=='function'||typeof hit!=='function')return;const C=CH.find(c=>c.id==='chris');if(!C||!C.mv)return;
+const R3={err:null,use:{}};window.CHRIS3=R3;const E=e=>{R3.err=R3.err||String(e&&e.stack||e).slice(0,300);},use=k=>{R3.use[k]=(R3.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+const mine=f=>f&&f.C===C&&!f.form&&!(f.copyT>0);const GN='#7af0a0',RED='#ff5a4a',fx=[RED,'#ffffff'];
+R3.frac=.5;R3.wait=180;R3.rate=.11;R3.cap=45;R3.bonus=.15;R3.full=30;R3.cost=8;
+const say=(f,s,col)=>FXL.push({k:'txt',s,x:f.x,y:f.y-90,t:0,life:36,col:col||GN});
+const fresh=f=>Math.min(f._fr||0,f.dmg||0);
+const addFresh=(f,v)=>{f._fr=Math.min(R3.cap,(f._fr||0)+v);f._frT=FR;};
+try{
+ for(const T of[C.mv,C.hmv]){if(!T)continue;T.allin=M('smashH',16,5,30,hit([[38,-38,19],[18,-38,14]],17,5,.092,40),{beh:'crAllIn',bp:{armor:1,f0:3,f1:21},fx,lim:'none',nm:'ALL IN',face:'atk',imp:[[13,5,0]]});
+  if(T.qa)T.qa=Object.assign({},T.qa,{qn:'WALK IT OFF — Ignores pain for two seconds: nothing makes him flinch, and his fresh damage starts healing at once.'});}
+ C._aik=Object.assign({},C._aik||{},{allin:null,dB:null,sw:null});
+ if(C.qa)C.qa=[C.qa[0],C.qa[1],C.qa[2],C.qa[3],'Ignores pain for two seconds: nothing makes him flinch, and his fresh damage starts healing at once.'];
+ C.sp=[C.sp[0],C.sp[1],C.sp[2],'All In (an armoured haymaker that launches; it costs him 8%, which heals back if he is left alone)'];
+ C.trait='IMPACT — GUT SHOT: Every third hit on the same rival is a body blow that stuns much longer. BORROWED TIME: half of every hit he takes is FRESH damage (the green part of his meter). Leave him alone for three seconds and it heals back; hit him again and the wait starts over. He hits up to 15% harder the more fresh damage he carries. ABILITY ACTION (Shield + B): WALK IT OFF — nothing makes him flinch for two seconds, and his fresh damage starts healing at once.';
+ C.tip='Trade hits, then get three seconds of peace and half of it heals. Rivals have to stay on you.';
+ C.weak='No projectile. A rival who keeps hitting him never lets the fresh damage heal, and All In hurts him whether it lands or not.';
+ if(typeof GTXT!=='undefined'&&GTXT.chris)GTXT.chris[3]='All In. Throws everything into one haymaker. Small hits do not stop it and it launches hard enough to finish a stock, but it costs him 8% whether it lands or not. That 8% is fresh damage, so it heals back if he is left alone.';
+ try{if(typeof TUNE!=='undefined'&&TUNE.chris)TUNE.chris.tip=C.tip;}catch(e){}
+ BEH.crAllIn={tick(f,m){try{if(m.t===2&&!m.v.paid){m.v.paid=1;f.dmg=Math.min(999,f.dmg+R3.cost);addFresh(f,R3.cost);f.flash=5;burst(f.x,f.y-36,10,[RED,'#ffffff'],2.2,14);use('allIn');}if(m.t<m.d.s)f.vx*=.7;else if(m.t===m.d.s&&f.ground)f.vx=f.face*4.2;}catch(e){E(e);}}};
+ /* buttons: Down B is All In; the old gauge is switched off */
+ const sm=startMove;startMove=function(f,key){try{if(mine(f)){if(key==='dB'||key==='sw'){return sm.call(this,f,'allin');}
+    if(key==='qa'){const r=sm.apply(this,arguments);if(r!==false&&(f._fr||0)>0){f._frT=FR-R3.wait;say(f,'WALK IT OFF');use('walk');}return r;}}}catch(e){E(e);}return sm.apply(this,arguments);};
+ /* hits: fresh damage in, fresh bonus out */
+ const ah=applyHit;applyHit=function(t,h,dirX,a,o){try{if(a&&mine(a)&&a!==t&&h&&h.dmg>0&&!(o&&o.proj)){const q=Math.min(1,fresh(a)/R3.full);if(q>0)h=Object.assign({},h,{dmg:h.dmg*(1+R3.bonus*q)});}}catch(e){E(e);}
+   const mt=t&&mine(t)&&a!==t,d0=mt?t.dmg:0;const r=ah.call(this,t,h,dirX,a,o);
+   try{if(mt&&t.dmg>d0&&!t.dead)addFresh(t,(t.dmg-d0)*R3.frac);}catch(e){E(e);}return r;};
+ /* each frame: no Adrenaline; fresh damage heals when he is left alone */
+ const st=step;step=function(){const r=st.apply(this,arguments);try{if(typeof F==='undefined')return r;for(const f of F){if(!f||f.C!==C||f.gone)continue;f.hg=0;f.crRush=0;
+    if(f.dead||f.st==='respawn'||(typeof GS!=='undefined'&&GS==='count')){f._fr=0;continue;}if(!mine(f))continue;
+    if(f._fr>f.dmg)f._fr=f.dmg;if(!(f._fr>0))continue;
+    if(FR-(f._frT||0)>=R3.wait&&!(f.hitstun>0)&&f.st!=='hit'&&!f.holder){const hl=Math.min(R3.rate,f._fr);f.dmg=Math.max(0,f.dmg-hl);f._fr-=hl;R3.healed=(R3.healed||0)+hl;if(FR%5===0)part(f.x+(rnd()-.5)*18,f.y-10-rnd()*44,0,-.7,16,GN,2,0);if(f._fr<=.01){f._fr=0;say(f,'GOOD AS NEW');}}
+   }}catch(e){E(e);}return r;};
+ if(typeof hudMeterOf==='function'){const hm=hudMeterOf;hudMeterOf=function(f){try{if(f&&f.C===C&&!f.form){const v=fresh(f),heal=v>0&&FR-(f._frT||0)>=R3.wait;return{l:heal?'HEALING':'FRESH',t:'bar',v:Math.min(1,v/R3.cap),col:heal?GN:'#4ab878',full:'#ffffff',lc:heal?GN:null,marks:[R3.full/R3.cap]};}}catch(e){}return hm.apply(this,arguments);};}
+ /* CPU */
+ if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+  try{if(R3.cpu===false||!f||!mine(f)||f.ctrl!=='cpu'||f.dead||f.gone||GS!=='play')return I;const o=opp(f);if(!o||o.gone||o.dead)return I;
+   if(f.mv||!f.ground||(f.hitstun>0)||FR<(f._c3T||0)||!(f.st==='idle'||f.st==='walk'||f.st==='run'))return I;
+   const t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,live=o.st!=='respawn'&&o.st!=='ledge'&&!intangible(o);
+   const busy=live&&(o.st==='land'||o.st==='down'||o.st==='dizzy'||o.st==='shieldstun'||!!(o.mv&&o.mv.t>o.mv.d.s));let key=null;
+   if(live&&adx>20&&adx<64&&Math.abs(dy)<24&&f.dmg<110&&rnd()<(busy?.13:o.dmg>80?.03:.008)*t)key='dB';
+   else if((f._fr||0)>10&&FR-(f._frT||0)<R3.wait-40&&(!live||adx>130)&&!(f.qaCD>FR)&&rnd()<.12*t)key='qa';
+   if(!key||(R3.only&&R3.only.indexOf(key)<0))return I;
+   f.face=sd;const r=startMove(f,key);if(r!==false&&f.mv){if(key==='qa')f.mv._qa=1;f._c3T=FR+34;use('cpu_'+key);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};}
 }catch(e){E(e);}
 })();
 
