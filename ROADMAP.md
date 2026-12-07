@@ -172,3 +172,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Ledges: removed the blinking ledge caps, the 3D ledge dots and the corner posts; the corner of the stage is the ledge.
 - Effects sweep (fxsweep.js, juice.js): impact effects trimmed, shortened and tinted (shockwave ellipses removed, one ring per hit, hit flash capped, kill-freeze lines on finishers only); respawn hover pad; camera leans less toward a respawning fighter; visible landing dust.
 - Special-move effects pass (specfx.js): reviewed all 400 specials on contact sheets; 29 pose-only specials (buffs, stances, plain lunges) get a light flourish in the fighter's colours.
+- Bespoke effects for five transformations (spec2.js: Homura lava, Okane gold shine and flakes, Jack flame spiral, Bara feather burst, Raion mane); walk/run arm and weapon motion for the 29 weapon and caster-stance fighters (loco.js).

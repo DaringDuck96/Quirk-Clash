@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1207-1811';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1821';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23690,7 +23690,7 @@ try{
 /* specfx.js — a light flourish for the specials that had a pose and nothing else (found by going through all 400 on contact sheets).
    Looks only. Buffs and stances get a ground ring and rising motes, lunges get a streak, risers get a kick of dust; all in the fighter's own colours. */
 (function(){if(typeof step!=='function'||typeof FXL==='undefined'||typeof part!=='function')return;const SF={err:null,n:{}};window.SPECFX=SF;
-const L={bara:'dB',bastard:'dB',bryson:'dB',conor:'dB',homura:'dB',jack:'dB',okane:'dB',pitto:'sB dB',raion:'sB dB',twine:'dB',uzi:'sB',kuragari:'uB dB',suzume:'uB',tori:'dB',yurei:'dB',hippo:'dB',marina:'dB',sata:'dB',
+const L={bastard:'dB',bryson:'dB',conor:'dB',pitto:'sB dB',raion:'sB',twine:'dB',uzi:'sB',kuragari:'dB',tori:'dB',yurei:'dB',hippo:'dB',marina:'dB',sata:'dB',
  toguchi:'uB dB',kal:'dB',yado:'dB',mushi:'dB',bentou:'sB',bisu:'sB',hari:'sB',rei:'sB',kurai:'uB',maho:'uB'};
 const SET={};for(const id in L)SET[id]=new Set(L[id].split(' '));SF.list=L;
 try{if(typeof startMove==='function'){const sm=startMove;startMove=function(f,key){const m0=f&&f.mv;const r=sm.apply(this,arguments);try{if(f&&f.mv&&f.mv!==m0&&!f.mv._sfk)f.mv._sfk=key;}catch(e){}return r;};}
@@ -23702,6 +23702,66 @@ try{if(typeof startMove==='function'){const sm=startMove;startMove=function(f,ke
       else if(base==='uB'){FXL.push({k:'gring',x:f.x,y:f.y,t:0,life:10,col:c0});for(let i=0;i<7;i++)part(f.x+(rnd()-.5)*18,f.y-6,(rnd()-.5)*1.6,1+rnd()*1.6,13,i%2?c0:c1,2,0);}
       else{FXL.push({k:'streak',x:f.x+f.face*26,y:f.y-36,t:0,life:8,a:f.face>0?0:Math.PI,col:c0});for(let i=0;i<6;i++)part(f.x+f.face*(14+rnd()*14),f.y-28-rnd()*18,f.face*(1.5+rnd()*2.5),(rnd()-.5)*1.2,12,i%2?c0:c1,2,0);}}
    }}catch(e){SF.err=SF.err||String(e);}return r;};}catch(e){SF.err=String(e);}
+})();
+
+
+/* spec2.js — five transformations and stances get an effect of their own (they had a pose and nothing else). Looks only.
+   Homura: lava erupts around his feet as the molten coat forms. Okane: a gold shine sweeps over him and stars pop (gold flakes fall when he turns back).
+   Jack: a spiral of flame in the colour he just lit. Bara: his tail fans out in a burst of feathers. Raion: a blazing mane while King's Patience is up. */
+(function(){if(typeof step!=='function'||typeof wtri!=='function'||typeof wl!=='function'||typeof overlay2D!=='function')return;const S2={err:null,n:{}};window.SPEC2=S2;const E=e=>{S2.err=S2.err||String(e&&e.stack||e).slice(0,300);};
+const BF=[];S2.list=BF;const DK='#0c0820',ok=f=>f&&!f.dead&&!f.gone;
+const IP=f=>(typeof interpPos==='function'?interpPos(f):f);
+const FL=[['#ff4a2a','#ffd0a0'],['#4a9aff','#d0f0ff'],['#5ae05a','#e0ffd0'],['#b46aff','#f0d8ff']];
+const star=(x,y,r,c)=>{wl(c,x-r,y,x+r,y,1.6);wl(c,x,y-r,x,y+r,1.6);wl('#ffffff',x-r*.4,y,x+r*.4,y,1);};
+const ID={homura:1,okane:1,jack:1,bara:1,raion:1};
+try{
+ if(typeof startMove==='function'){const sm=startMove;startMove=function(f,key){const m0=f&&f.mv;const r=sm.apply(this,arguments);try{if(f&&f.mv&&f.mv!==m0&&!f.mv._s2k)f.mv._s2k=key;}catch(e){}return r;};}
+ const st=step;step=function(){const r=st.apply(this,arguments);try{if(typeof F==='undefined'||typeof GS==='undefined')return r;if(GS==='count'&&BF.length)BF.length=0;
+   for(let i=BF.length-1;i>=0;i--)if(FR-BF[i].t0>BF[i].life||!ok(BF[i].f))BF.splice(i,1);
+   if(GS!=='play')return r;
+   for(const f of F){if(!ok(f)||!f.mv||!f.C||!ID[f.C.id]||f.copyT>0)continue;const m=f.mv,d=m.d,id=f.C.id;if(m._s2k!=='dB'||m._s2)continue;
+    if(id==='raion'){m._s2=1;continue;}
+    if(id==='bara'){if(m.t>=Math.max(1,d.s-2)){m._s2=1;BF.push({id,f,t0:FR,life:22});S2.n.bara=(S2.n.bara||0)+1;for(let q=0;q<8;q++)part(f.x-f.face*(6+rnd()*20),f.y-40-rnd()*34,-f.face*(.5+rnd()*1.5),-.6-rnd(),16,q%2?'#e84a6a':'#ffffff',2,.04);}continue;}
+    if(m.t<d.s)continue;m._s2=1;S2.n[id]=(S2.n[id]||0)+1;
+    if(id==='homura'){BF.push({id,f,t0:FR,life:28});FXL.push({k:'gring',x:f.x,y:f.y,t:0,life:12,col:'#ff7a1a'});for(let q=0;q<16;q++)part(f.x+(rnd()-.5)*40,f.y-4,(rnd()-.5)*1.6,-2-rnd()*3.4,18+((rnd()*12)|0),q%3?'#ff7a1a':'#ffd040',q%4?2:3,.12);if(typeof shakeA!=='undefined'&&typeof RM!=='undefined'&&!RM)shakeA=Math.max(shakeA,3);}
+    else if(id==='okane'){const gold=f.form==='gold';BF.push({id,f,t0:FR,life:gold?24:1,gold});
+      if(gold){FXL.push({k:'ring',x:f.x,y:f.y-34,t:0,col:'#ffd040',r0:8,life:12});for(let q=0;q<10;q++){const a=q/10*6.283;part(f.x+Math.cos(a)*10,f.y-34+Math.sin(a)*14,Math.cos(a)*2.4,Math.sin(a)*2.4,14,q%2?'#ffd040':'#fff4c0',2,0);}}
+      else for(let q=0;q<18;q++)part(f.x+(rnd()-.5)*26,f.y-8-rnd()*52,(rnd()-.5)*1.4,-.4+rnd()*.6,22+((rnd()*10)|0),q%3?'#d8a820':'#fff4c0',q%4?2:3,.16);}
+    else if(id==='jack'){const c=FL[((f.cycN||0)%4+4)%4];BF.push({id,f,t0:FR,life:26,c});FXL.push({k:'gring',x:f.x,y:f.y,t:0,life:10,col:c[0]});}}
+  }catch(e){E(e);}return r;};
+ /* behind the fighter */
+ (window.UNDER=window.UNDER||[]).push(function(){try{if(typeof F==='undefined')return;
+   for(const f of F){if(!ok(f)||!f.C||f.C.id!=='raion'||!f.mv||f.mv._s2k!=='dB'||f.copyT>0)continue;const m=f.mv,d=m.d;if(m.t<d.s-2||m.t>d.s+d.a)continue;const p=IP(f),cx=p.x-f.face*2,cy=p.y-50,k=Math.min(1,(m.t-d.s+3)/5),n=15;
+     for(let i=0;i<n;i++){const a=-Math.PI*1.15+i/(n-1)*Math.PI*1.3,fl=Math.sin(FR*.6+i*1.9)*3,r0=13,r1=(24+(i%2?7:0)+fl)*k,bx=cx+Math.cos(a)*r0,by=cy+Math.sin(a)*r0,tx=cx+Math.cos(a)*r1,ty=cy+Math.sin(a)*r1,nx=-Math.sin(a)*5,ny=Math.cos(a)*5;
+       wtri(DK,bx-nx*1.25,by-ny*1.25,bx+nx*1.25,by+ny*1.25,cx+Math.cos(a)*(r1+2),cy+Math.sin(a)*(r1+2));wtri(i%2?'#ff9a2a':'#ffb84a',bx-nx,by-ny,bx+nx,by+ny,tx,ty);wtri('#ffe890',bx-nx*.4,by-ny*.4,bx+nx*.4,by+ny*.4,cx+Math.cos(a)*r1*.72,cy+Math.sin(a)*r1*.72);}
+     if(FR%3===0)part(cx+(rnd()-.5)*40,cy+(rnd()-.5)*30,0,-.8,10,'#ffb84a',2,0);}
+   for(const e of BF){const f=e.f,t=FR-e.t0,p=IP(f);
+     if(e.id==='bara'){const k=t/e.life,g=Math.sin(Math.min(1,k*1.6)*Math.PI/2),fade=k>.6?1-(k-.6)/.4:1,ox=p.x-f.face*6,oy=p.y-40;X.save();X.globalAlpha=fade;
+       for(let i=0;i<9;i++){const a=(f.face>0?Math.PI:0)+(f.face>0?1:-1)*(-1.25+i*(2.5/8)),L=(36+(i%2?8:0))*g+14,tx=ox+Math.cos(a)*L,ty=oy+Math.sin(a)*L*.95-8*g;wl(DK,ox,oy,tx,ty,6);wl(i%2?'#e84a6a':'#f8b8c4',ox,oy,tx,ty,3.6);wdisc(tx,ty,3.4,DK);wdisc(tx,ty,2.4,'#ffffff');wdisc(tx,ty,1.2,'#e84a6a');}X.restore();}
+     else if(e.id==='homura'){const up=Math.sin(Math.min(1,t/7)*Math.PI/2),dn=t>17?Math.max(0,1-(t-17)/11):1,y=p.y;
+       for(let i=0;i<7;i++){const x=p.x+(i-3)*10+((i*37)%5-2),h=(22+((i*53)%4)*9)*up*dn+Math.sin(FR*.7+i)*2;if(h<3)continue;const w=6-Math.abs(i-3)*.5;wtri('#5a1206',x-w-1.5,y,x+w+1.5,y,x,y-h-3);wtri('#ff5a1a',x-w,y,x+w,y,x,y-h);wtri('#ffd040',x-w*.45,y,x+w*.45,y,x,y-h*.62);}
+       X.save();X.globalAlpha=.5*dn;wr('#ff7a1a',p.x-36,y-2,72,3);X.restore();}}
+  }catch(e){E(e);}});
+ /* in front of the fighter */
+ const ov=overlay2D;overlay2D=function(){ov.apply(this,arguments);try{for(const e of BF){const f=e.f,t=FR-e.t0,p=IP(f);
+    if(e.id==='okane'&&e.gold){const k=t/e.life,x=p.x-26+52*k,y=p.y;X.save();X.globalAlpha=.75*(k<.8?1:1-(k-.8)/.2);wl('#fff4c0',x-7,y-68,x+7,y-2,6);wl('#ffffff',x-4,y-68,x+10,y-2,2);X.restore();
+      for(let i=0;i<6;i++){const ph=(t-i*3);if(ph<0||ph>9)continue;const sx=p.x+((i*47)%44)-22,sy=p.y-10-((i*31)%56),r=(ph<5?ph:9-ph)*1.3+1;star(sx,sy,r,'#ffd040');}}
+    else if(e.id==='jack'){const k=t/e.life,c=e.c,fade=k>.7?1-(k-.7)/.3:1;X.save();X.globalAlpha=fade;for(let i=0;i<11;i++){const a=t*.42+i*.6,r=20-k*5,px=p.x+Math.cos(a)*r,py=p.y-4-i*5.4-t*.5,s=4.4-i*.22;if(Math.sin(a)<-.35)continue;wdisc(px,py,s+1.1,DK);wdisc(px,py,s,c[0]);wtri(c[0],px-s*.8,py-s*.3,px+s*.8,py-s*.3,px,py-s*2.2);wdisc(px,py+.5,s*.5,c[1]);}X.restore();}}
+  }catch(e){E(e);}};
+}catch(e){E(e);}
+})();
+
+
+/* loco.js — the 29 fighters who hold a weapon or stand in a caster's stance walked and ran with their arms frozen in place.
+   Now the free arm swings against the legs, the weapon hand bobs and the weapon rocks with each step, and the body leans into a run. Looks only. */
+(function(){if(typeof poseOf!=='function')return;const LO={err:null,n:0,on:true};window.LOCO=LO;
+try{const po=poseOf;poseOf=function(f){const p=po.apply(this,arguments);try{if(!LO.on||!f||!p||!f.ground||f.mv||(f.st!=='walk'&&f.st!=='run'))return p;const L=f.L;if(!L||(!L.wpn&&L.stance!=='cast'))return p;
+    const run=f.st==='run',amp=run?1:.55,ph=f.anim*(run?.3:.2),s=Math.sin(ph),c=Math.cos(ph);
+    if(Array.isArray(p.aB))p.aB=[p.aB[0]+8*s*amp,p.aB[1]+Math.abs(s)*1.5*amp];
+    if(Array.isArray(p.aF))p.aF=[p.aF[0]-(L.wpn?2.5:6)*s*amp,p.aF[1]+Math.abs(c)*1.6*amp+(run?1.5:0)];
+    if(typeof p.wa==='number')p.wa+=s*.13*amp+(run?.12:0);
+    if(typeof p.tl==='number')p.tl+=(run?.06:.02)+s*.025*amp;
+    if(typeof p.hd==='number')p.hd-=s*.03*amp;LO.n++;}catch(e){LO.err=LO.err||String(e);}return p;};}catch(e){LO.err=String(e);}
 })();
 
 
