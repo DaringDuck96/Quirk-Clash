@@ -164,3 +164,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Meisei (meisei2.js): CPU only, no move changes. CPU sprays, lobs paint bombs and bursts yellow; specials about 7% of moves to about 20%. Measured 50% to 58% over 240 CPU matches.
 - Koki (koki2.js): CPU only, no move changes. Chomp 0% to 6% of moves (mostly on shields), Land Shark under 1% to 8% (steers under the rival and surfaces), hat 4% to 6%. Measured 49% to 54% over 240 CPU matches.
 - Kongu (kongu2.js): CPU only, no move changes. Winds the punch up with room, keeps the charge and throws it (0% to 9% of moves, 12% of KOs); headbutt and ground pound up close. Measured 41% to 52% over 240 CPU matches.
+- Mia (mia2.js): CPU only, no move changes. Barriers plus detonation 6% to 12% of moves, Force Push under 1% to 6%, bubble when a rival winds up. Measured 38% to 56% over 240 CPU matches.

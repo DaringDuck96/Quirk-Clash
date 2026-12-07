@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1207-1651';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1701';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23245,6 +23245,36 @@ try{
    else if(live&&o.ground&&adx>18&&adx<54&&Math.abs(dy)<14&&rnd()<K2.pound*t){key='dB';why='pound';}
    if(!key||(K2.only&&K2.only.indexOf(why)<0))return I;
    if(live)f.face=sd;const r=startMove(f,key);if(r!==false&&f.mv&&f.mv.k===key){f._kgT=FR+(why==='wind'?70:30);use('cpu_'+why);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};
+}catch(e){E(e);}
+})();
+
+
+/* mia2.js — Mia's CPU plays the force-field kit. No move is changed or removed.
+   It raises barriers at range, detonates them when a rival stands beside one, Force Pushes rivals into a barrier or off the edge, sends projectiles back,
+   and bubbles when a rival winds up an attack beside her. */
+(function(){if(typeof CH==='undefined'||typeof startMove!=='function'||typeof aiInput!=='function')return;const C=CH.find(c=>c.id==='mia');if(!C||!C.mv||!C.mv.nB)return;
+const M2={err:null,use:{}};window.MIA2=M2;const E=e=>{M2.err=M2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{M2.use[k]=(M2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+M2.wall=.008;M2.det=.06;M2.push=[.3,.04,.01];M2.bub=.08;
+try{
+ C.tip='Raise barriers, push rivals into them, and detonate when one stands beside a wall.';
+ try{if(typeof TUNE!=='undefined'&&TUNE.mia)TUNE.mia.tip=C.tip;}catch(e){}
+ const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+  try{if(M2.cpu===false||!f||f.C!==C||f.ctrl!=='cpu'||f.form||f.copyT>0||f.dead||f.gone||GS!=='play')return I;const o=opp(f);if(!o||o.gone||o.dead)return I;
+   if(f.mv||!f.ground||(f.hitstun>0)||FR<(f._miT||0)||!(f.st==='idle'||f.st==='walk'||f.st==='run'))return I;
+   const g=STAGE.main,t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,live=o.st!=='respawn'&&o.st!=='ledge'&&!intangible(o);if(!live)return I;
+   const W=ENT.filter(e=>e.alive&&e.k==='fwall'&&e.owner===f);let key=null,why='',face=sd;
+   let inc=null;for(const e of ENT){if(!e.alive||!e.proj||e.k==='fwall'||e.owner===f||!(e.dmg>0)||(typeof sameTeam==='function'&&e.owner&&sameTeam(e.owner,f)))continue;const ex=e.x-f.x,ey=e.y-(f.y-36),vx=e.vx||0;if(Math.abs(ey)<28&&Math.abs(ex)>16&&Math.abs(ex)<40+Math.abs(vx)*10&&ex*vx<0){inc=e;break;}}
+   const near=W.some(w=>Math.abs(o.x-w.x)<(w.hz?54:42)&&Math.abs((o.y-30)-w.y)<(w.hz?42:54));
+   const behind=W.some(w=>!w.hz&&(w.x-o.x)*sd>10&&(w.x-o.x)*sd<130&&Math.abs((o.y-30)-w.y)<50);
+   const edge=sd>0?(g.x+g.w-o.x):(o.x-g.x),wind=o.mv&&o.mv.t<=o.mv.d.s&&o.mv.d.hits&&[].concat(o.mv.d.hits).length;
+   if(inc&&rnd()<.6*t){key='nB';why='reflect';face=Math.sign(inc.x-f.x)||sd;}
+   else if(wind&&adx<56&&Math.abs(dy)<40&&!(f.cds&&f.cds.dB>FR)&&rnd()<M2.bub*t){key='dB';why='bubble';}
+   else if(W.length&&near&&rnd()<M2.det*t){key='sB';why='detonate';f._detGo=FR+30;}
+   else if(adx>30&&adx<88&&Math.abs(dy)<30&&rnd()<(behind?M2.push[0]:edge<90&&o.ground?M2.push[1]:M2.push[2])*t){key='nB';why=behind?'pushWall':'push';}
+   else if(W.length<2&&adx>50&&adx<210&&Math.abs(dy)<60&&rnd()<M2.wall*t){key='sB';why='wall';}
+   if(!key||(M2.only&&M2.only.indexOf(why)<0))return I;
+   f.face=face;const r=startMove(f,key);if(r!==false&&f.mv&&f.mv.k===key){f._miT=FR+30;use('cpu_'+why);return{x:0,y:0};}else f._detGo=0;
   }catch(e){E(e);}return I;};
 }catch(e){E(e);}
 })();
