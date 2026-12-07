@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1207-1746';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1755';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -14408,16 +14408,16 @@ const fxc=f=>{try{return(f.mv&&f.mv.d&&f.mv.d.fx)||(f.C.kit&&f.C.kit.fx)||[f.C.c
 
 /* ---------- 2. hit effects sized by the hit: small for a jab, full size with a shockwave for a smash ---------- */
 window.__hitK=.64;
-if(typeof drawHitFX==='function'){const h1=drawHitFX;drawHitFX=function(el,sub,x,y,d,pr,fx,f,r){let s=.64;try{const m=f&&f.mv;if(m&&m.d&&m.d.hits&&m.d.hits.length){let dm=0;for(const h of m.d.hits)dm=Math.max(dm,h.dmg||0);if(m.chargeT)dm*=1+.4*m.chargeT/60;s=dm<5?.56:dm<9?.66:dm<13?.8:dm<17?.94:1.06;if(/smash/.test(m.k))s=Math.max(s,.96);}}catch(e){}
-   window.__hitK=s;X.save();X.translate(x,y);X.scale(s/.64,s/.64);X.translate(-x,-y);try{h1.apply(this,arguments);}finally{X.restore();window.__hitK=.64;}};}
+if(typeof drawHitFX==='function'){const h1=drawHitFX;drawHitFX=function(el,sub,x,y,d,pr,fx,f,r){let s=.64;try{const m=f&&f.mv;if(m&&m.d&&m.d.hits&&m.d.hits.length){let dm=0;for(const h of m.d.hits)dm=Math.max(dm,h.dmg||0);if(m.chargeT)dm*=1+.4*m.chargeT/60;s=dm<5?.5:dm<9?.58:dm<13?.66:dm<17?.74:.82;if(/smash/.test(m.k))s=Math.max(s,.74);}}catch(e){}
+   window.__hitK=s;X.save();X.translate(x,y);X.scale(s/.64,s/.64);X.translate(-x,-y);X.globalAlpha=.8;try{h1.apply(this,arguments);}finally{X.restore();X.globalAlpha=1;window.__hitK=.64;}};}
 {const a0=applyHit;applyHit=function(t,h,dirX,a,o){const d0=t?t.dmg:0,r=a0.apply(this,arguments);try{if(r==='hit'&&t&&a&&a!==t){const dm=t.dmg-d0,melee=!(o&&o.proj),x=t.x-dirX*3,y=t.y-30,c=(h.fx&&h.fx[0])||fxc(a)[0];
-    if(dm>=13){ring(x,y,'#ffffff',10,18);ring(x,y,c,4,24);if(melee){FXL.push({k:'ring',x,y,t:0,col:c,r0:18,life:14});}try{flashA=Math.max(flashA,dm>=18?3:2);if(!RM)shakeA=Math.max(shakeA,dm>=18?7:4);}catch(e){}J.pulse=FR+10;}
+    if(dm>=13){ring(x,y,c,6,14);if(dm>=18)ring(x,y,'#ffffff',3,10);try{flashA=Math.max(flashA,dm>=18?1:0);if(!RM)shakeA=Math.max(shakeA,dm>=18?7:4);}catch(e){}J.pulse=FR+10;}
     if(a.mv&&a.mv.chargeT>20&&melee){for(let i=0;i<10;i++){const an=i/10*TAU;part(x,y,Math.cos(an)*5,Math.sin(an)*5,14,i%2?c:'#ffffff',2,0);}}}}catch(e){}return r;};}
 
 /* ---------- 4. finishing blows: a white silhouette on the hit, speed lines on the freeze, and the KO bursts in the loser's colour ---------- */
-if(typeof killCheck==='function'){const k0=killCheck;killCheck=function(t,a,kb,col){const z0=ZF.t;const r=k0.apply(this,arguments);try{if(ZF.t>z0&&ZF.f===t){t._wf=FR+(ZF.fin?6:3);if(a&&a!==t)a._wf=FR+2;E('jveil',ZF.x,ZF.y,{life:ZF.len+4,col:col||'#ffffff',fin:ZF.fin,len:ZF.len});if(ZF.fin){SLOW=Math.max(SLOW,32);}}}catch(e){}return r;};}
+if(typeof killCheck==='function'){const k0=killCheck;killCheck=function(t,a,kb,col){const z0=ZF.t;const r=k0.apply(this,arguments);try{if(ZF.t>z0&&ZF.f===t){if(ZF.fin){t._wf=FR+3;E('jveil',ZF.x,ZF.y,{life:ZF.len+4,col:col||'#ffffff',fin:ZF.fin,len:ZF.len});}if(ZF.fin){SLOW=Math.max(SLOW,32);}}}catch(e){}return r;};}
 EK.jveil={draw(e){const k=Math.max(0,1-e.t/(e.len+4)),a0=e.fin?.9:.55,cx=e.x,cy=e.y;X.save();const n=e.fin?26:14;for(let i=0;i<n;i++){const a=i/n*TAU+(i%3)*.11,r0=(e.fin?54:70)+((i*37)%30),r1=r0+140+((i*53)%160);X.globalAlpha=a0*k*(i%2?.9:.5);wl(i%3===0?'#ffffff':i%3===1?e.col:DK,cx+Math.cos(a)*r0,cy+Math.sin(a)*r0,cx+Math.cos(a)*r1,cy+Math.sin(a)*r1,i%3===2?4:2);}
-   if(e.fin&&e.t<4){X.globalAlpha=.5-e.t*.12;wr('#ffffff',cx-700,cy-500,1400,1000);}X.restore();X.globalAlpha=1;}};
+   if(e.fin&&e.t<4){X.globalAlpha=.16-e.t*.04;wr('#ffffff',cx-700,cy-500,1400,1000);}X.restore();X.globalAlpha=1;}};
 if(typeof ko==='function'){const k1=ko;ko=function(f){const was=f&&(f.dead||f.gone),x=f?f.x:0,y=f?f.y:0;const r=k1.apply(this,arguments);try{if(f&&!was&&(f.dead||f.gone)&&typeof GS!=='undefined'){const px=clamp(x,CAM.x-WW/CAM.z/2+6,CAM.x+WW/CAM.z/2-6),py=clamp(y,CAM.y-WH/CAM.z/2+6,CAM.y+WH/CAM.z/2-6),c=f.col||'#ffffff';
     for(let i=0;i<34;i++){const an=Math.atan2(CAM.y-py,CAM.x-px)+(rnd()-.5)*1.9,sp=2+rnd()*7;part(px,py,Math.cos(an)*sp,Math.sin(an)*sp,26+fl(rnd()*22),i%3?c:'#ffffff',i%4?2:3,.05);}
     ring(px,py,c,8,26);ring(px,py,'#ffffff',16,20);E('jcrowd',CAM.x,CAM.y,{life:46,col:c});J.pulse=FR+16;}}catch(e){}return r;};}
@@ -23643,6 +23643,46 @@ try{
    if(!key||(Y3.only&&Y3.only.indexOf(key)<0))return I;
    const m0=f.mv;startMove(f,key);if(f.mv&&f.mv!==m0){f._y3T=FR+30;use('cpu_'+key);return{x:0,y:0};}
   }catch(e){E(e);}return I;};}
+}catch(e){E(e);}
+})();
+
+
+/* fxsweep.js — effects sweep. Looks only.
+   1. Impact effects are smaller, tinted with the attacker's colours and no longer white out the fighters (the sizes are set in juice.js; the burst lines are shrunk here).
+   2. A respawning fighter stands on a small hover pad in their colour until they step off.
+   3. The camera leans less toward a fighter who is waiting on the respawn pad.
+   4. Landings, and everything else that kicks up dust, throw a visible low puff; hard landings throw more. */
+(function(){if(typeof step!=='function'||typeof wr!=='function')return;const FS={err:null,n:{}};window.FXSWEEP=FS;const E=e=>{FS.err=FS.err||String(e&&e.stack||e).slice(0,300);};
+try{
+ /* 1. burst lines */
+ if(typeof EK!=='undefined'&&EK.flairHit&&EK.flairHit.draw){const d0=EK.flairHit.draw;EK.flairHit.draw=function(e){try{X.save();X.translate(e.x,e.y);X.scale(.66,.66);X.translate(-e.x,-e.y);d0.apply(this,arguments);}finally{X.restore();}};}
+ /* one impact, one set of effects: nine systems each add their own, most of them white and additive. Trim, shorten and tint them. */
+ {const CAP={imp:11,streak:7,glint:8,gring:10,ring:12,dspark:10};
+  const st=step;step=function(){const r=st.apply(this,arguments);try{if(typeof FXL!=='undefined'){const nw=[];for(let i=FXL.length-1;i>=0;i--){const e=FXL[i];if(e._fs||e.t>1)continue;e._fs=1;nw.push(e);}
+    if(nw.length){const rings=[];for(const e of nw){const near=nw.find(q=>q!==e&&q.col&&q.col!=='#ffffff'&&q.col!=='#fff'&&/^#/.test(q.col)&&Math.abs(q.x-e.x)<50&&Math.abs(q.y-e.y)<50),tint=near?near.col:null;
+       if(CAP[e.k]&&e.life>CAP[e.k])e.life=CAP[e.k];
+       if(e.k==='shock'){e.life=0;FS.n.shock=(FS.n.shock||0)+1;continue;}
+       if(e.k==='imp'){e.s=Math.min(e.s||1,1.2)*.78;if(tint&&(e.col==='#ffffff'||e.col==='#fff'))e.col=tint;}
+       if(e.k==='dspark'){e.s=Math.min(e.s||1,1.25);if(tint&&(e.col==='#ffffff'||e.col==='#fff'))e.col=tint;}
+       if(e.k==='streak'&&tint&&(e.col==='#ffffff'||e.col==='#fff'))e.col=tint;
+       if(e.k==='ring'){const dup=rings.find(q=>Math.abs(q.x-e.x)<34&&Math.abs(q.y-e.y)<34);if(dup){if(dup.col==='#ffffff'&&e.col!=='#ffffff')dup.col=e.col;e.life=0;}else{rings.push(e);if(tint&&e.col==='#ffffff')e.col=tint;}}}
+     for(let i=FXL.length-1;i>=0;i--)if(FXL[i].life===0)FXL.splice(i,1);}}
+    if(typeof F!=='undefined')for(const f of F)if(f&&f.flash>3)f.flash=3;}catch(e){E(e);}return r;};}
+ /* 2. the respawn pad */
+ const DK='#0c0820';
+ (window.UNDER=window.UNDER||[]).push(function(){try{if(typeof F==='undefined')return;for(const f of F){if(!f||f.gone||f.dead)continue;const on=f.st==='respawn';if(on){f._rp={x:f.x,y:f.y,t:FR,col:f.col||'#ffffff'};}
+    const p=f._rp;if(!p)continue;const age=FR-p.t;if(!on&&age>14){f._rp=null;continue;}
+    const ip=on&&typeof interpPos==='function'?interpPos(f):p,x=Math.round(ip.x),k=on?1:1-age/14,y=Math.round(ip.y)+2+(on?Math.sin(FR*.08)*1.2:age*1.6),c=p.col,w=26;
+    X.save();X.globalAlpha=.22*k;for(let i=0;i<4;i++)wr(c,x-w+6+i*2,y+7+i*5,(w-6-i*2)*2,3);X.globalAlpha=k;
+    wr(DK,x-w-1,y-1,w*2+2,8);wr('#e8ecf6',x-w,y,w*2,2);wr(c,x-w,y+2,w*2,3);wr('#8a90a8',x-w,y+5,w*2,1);
+    wr(DK,x-w+5,y+6,10,4);wr(DK,x+w-15,y+6,10,4);wr('#5a6078',x-w+6,y+6,8,3);wr('#5a6078',x+w-14,y+6,8,3);
+    for(let i=0;i<5;i++)wr((i+(FR>>3))%2?'#ffffff':c,x-w+4+i*((w*2-10)/4),y+3,2,1);X.restore();
+    if(on&&FR%4===0)for(const sx of[-1,1])part(x+sx*(w-10),y+10,(rnd()-.5)*.4,1.4+rnd(),10,rnd()<.5?c:'#ffffff',2,0);}}catch(e){E(e);}});
+ /* 3. camera */
+ if(typeof camUpdate==='function'){const c0=camUpdate;camUpdate=function(){const mv=[];try{for(const f of F){if(f&&!f.dead&&!f.gone&&f.st==='respawn'){mv.push([f,f.y]);f.y+=64;}}}catch(e){}try{return c0.apply(this,arguments);}finally{for(const[f,y]of mv)f.y=y;}};}
+ /* 4. dust */
+ if(typeof dust==='function'&&typeof part==='function'){const d0=dust;dust=function(x,y,n){d0.apply(this,arguments);try{const k=Math.min(6,Math.ceil((n||2)/2));for(let i=0;i<k;i++){const s=i%2?1:-1;part(x+s*(3+rnd()*6),y-2,s*(1.1+rnd()*1.5),-.25-rnd()*.5,13+((rnd()*8)|0),i%3?'#e6e2f6':'#b8b2d8',i<2?4:3,0);}FS.n.dust=(FS.n.dust||0)+1;}catch(e){E(e);}};}
+ if(typeof touchDown==='function'){const t0=touchDown;touchDown=function(f,s,tvy){const r=t0.apply(this,arguments);try{if(tvy>6.5&&f&&!f.dead&&typeof dust==='function'){dust(f.x,f.y,tvy>9?8:5);FXL.push({k:'ring',x:f.x,y:f.y-2,t:0,col:'#e6e2f6',r0:5,life:tvy>9?9:6});FS.n.hard=(FS.n.hard||0)+1;}}catch(e){E(e);}return r;};}
 }catch(e){E(e);}
 })();
 
