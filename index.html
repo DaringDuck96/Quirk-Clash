@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1207-1444';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1519';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23116,6 +23116,35 @@ try{
    if(!key||(K2.only&&K2.only.indexOf(key)<0))return I;
    f.face=face;if(startMove(f,key)!==false&&f.mv){f._mkT=FR+24;use('cpu_'+key);return{x:0,y:0};}
   }catch(e){E(e);}return I;};}
+}catch(e){E(e);}
+})();
+
+
+/* toguchi2.js — Toguchi's CPU plays the whole portal kit instead of Drop Kick on repeat. No move is changed or removed.
+   It leaves a Doorway mid-stage and steps home through it when knocked off or when a rival walks onto it, hits backs with Portal Strike from range,
+   and saves Drop Kick for rivals who are busy. */
+(function(){if(typeof CH==='undefined'||typeof startMove!=='function'||typeof aiInput!=='function')return;const C=CH.find(c=>c.id==='toguchi');if(!C||!C.mv||!C.mv.dB)return;
+const T2={err:null,use:{}};window.TOGUCHI2=T2;const E=e=>{T2.err=T2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{T2.use[k]=(T2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+T2.kick=[.12,.014];T2.strike=.022;T2.door=.035;
+try{
+ C.tip='Leave a Doorway mid-stage as your way home, hit backs with Portal Strike, and Drop Kick rivals who are busy.';
+ try{if(typeof TUNE!=='undefined'&&TUNE.toguchi)TUNE.toguchi.tip=C.tip;}catch(e){}
+ const ai=aiInput;aiInput=function(f){let on=false;try{on=T2.cpu!==false&&f&&f.C===C&&f.ctrl==='cpu'&&!f.form&&!(f.copyT>0);if(on)f._nsT=FR+600;else if(f&&f.C===C&&f._nsT>FR+60)f._nsT=0;}catch(e){}
+  const I=ai.apply(this,arguments)||{};
+  try{if(!on||f.dead||f.gone||GS!=='play')return I;const o=opp(f);if(!o||o.gone)return I;
+   const g=STAGE.main,mk=f.marker&&f.marker.alive?f.marker:null,t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,d=Math.hypot(dx,dy),away=o.dead||o.st==='respawn',live=!away&&o.st!=='ledge'&&!intangible(o);
+   const free=!f.mv&&!(f.hitstun>0)&&FR>=(f._tgT||0);let key=null;
+   /* knocked off: step home through the Doorway */
+   if(free&&mk&&!f.ground&&(f.st==='air'||f.st==='helpless'||f.st==='tumble')&&(f.x<g.x-30||f.x>g.x+g.w+30||f.y>g.y+24)&&(f.vy>=0||f.y>g.y+40)){key='dB';use('home');}
+   else if(free&&f.ground&&(f.st==='idle'||f.st==='walk'||f.st==='run')){
+     const busy=live&&(o.st==='land'||o.st==='down'||o.st==='dizzy'||!!(o.mv&&o.mv.t>o.mv.d.s));
+     if(mk&&live&&Math.hypot(o.x-mk.x,o.y-mk.y)<34&&Math.hypot(f.x-mk.x,f.y-mk.y)>70&&rnd()<.3*t){key='dB';use('ambush');}
+     else if(!mk&&f.ground===g&&f.x>g.x+g.w*.3&&f.x<g.x+g.w*.7&&(away||adx>120)&&rnd()<(away?.1:T2.door)*t){key='dB';use('setDoor');}
+     else if(live&&d>60&&d<260&&!(f.cds&&f.cds.sB>FR)&&rnd()<(busy?T2.kick[0]:T2.kick[1])*t)key='sB';
+     else if(live&&d>60&&d<195&&rnd()<T2.strike*t)key='nB';}
+   if(!key||(T2.only&&T2.only.indexOf(key)<0))return I;
+   if(key!=='dB')f.face=sd;const r=startMove(f,key);if(r!==false&&f.mv&&f.mv.k===key){f._tgT=FR+(key==='dB'?50:36);use('cpu_'+key);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};
 }catch(e){E(e);}
 })();
 
