@@ -162,3 +162,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Toguchi (toguchi2.js): CPU only, no move changes. Drop Kick 33% of moves to 14%; Portal Strike 1% to 14%; Doorway 1% to 6% (set mid-stage, step home when knocked off, ambush). Measured 42% to 51% over 240 CPU matches.
 - Oliver (oliver2.js): CPU only, no move changes. Arrow Rain 23% of moves to 14%; bolas 6% to 11%; arrows 5% to 10%; bolas then rain on rooted rivals. Measured 50% to 52% over 240 CPU matches.
 - Meisei (meisei2.js): CPU only, no move changes. CPU sprays, lobs paint bombs and bursts yellow; specials about 7% of moves to about 20%. Measured 50% to 58% over 240 CPU matches.
+- Koki (koki2.js): CPU only, no move changes. Chomp 0% to 6% of moves (mostly on shields), Land Shark under 1% to 8% (steers under the rival and surfaces), hat 4% to 6%. Measured 49% to 54% over 240 CPU matches.

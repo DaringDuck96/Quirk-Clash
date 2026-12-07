@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1207-1557';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1602';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23192,6 +23192,34 @@ try{
    else if(!(f.qhype>FR)&&!(f.qaCD>FR)&&rnd()<.006*t)key='qa';
    if(!key||(M2.only&&M2.only.indexOf(key)<0))return I;
    f.face=sd;const r=startMove(f,key);if(r!==false&&f.mv&&f.mv.k===key){if(key==='qa')f.mv._qa=1;f._meT=FR+30;use('cpu_'+key);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};
+}catch(e){E(e);}
+})();
+
+
+/* koki2.js — Koki's CPU plays like a shark. No move is changed or removed.
+   It lunges with Chomp at rivals in front of him (above all shielding ones), eats projectiles, swims under the floor to surface beneath a rival,
+   and throws the top hat from range. */
+(function(){if(typeof CH==='undefined'||typeof startMove!=='function'||typeof aiInput!=='function')return;const C=CH.find(c=>c.id==='koki');if(!C||!C.mv||!C.mv.dB)return;
+const K2={err:null,use:{}};window.KOKI2=K2;const E=e=>{K2.err=K2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{K2.use[k]=(K2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+K2.chomp=[.3,.05];K2.swim=.022;K2.hat=.03;
+try{
+ C.tip='Chomp goes through shields, Land Shark swims under them, and he hits harder the more hurt the rival is.';
+ try{if(typeof TUNE!=='undefined'&&TUNE.koki)TUNE.koki.tip=C.tip;}catch(e){}
+ const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+  try{if(K2.cpu===false||!f||f.C!==C||f.ctrl!=='cpu'||f.form||f.copyT>0||f.dead||f.gone||GS!=='play')return I;const o=opp(f);if(!o||o.gone||o.dead)return I;
+   const dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y;
+   /* swimming: steer under the rival and surface there */
+   if(f.mv&&f.mv.k==='dB'&&f.mv.d.beh==='sink'){const m=f.mv,d=m.d;if(m.t>=d.s&&m.t<d.s+d.a){const under=adx<16&&dy>-70;return{x:under?0:sd,y:0,B:under&&m.t>d.s+8&&m.t%2===0?1:0};}return I;}
+   if(f.mv||!f.ground||(f.hitstun>0)||FR<(f._koT||0)||!(f.st==='idle'||f.st==='walk'||f.st==='run'))return I;
+   const t=.3+.7*lvl(f),d=Math.hypot(dx,dy),live=o.st!=='respawn'&&o.st!=='ledge'&&!intangible(o);if(!live)return I;let key=null,face=sd;
+   let inc=null;for(const e of ENT){if(!e.alive||!e.proj||e.owner===f||!(e.dmg>0)||(typeof sameTeam==='function'&&e.owner&&sameTeam(e.owner,f)))continue;const ex=e.x-f.x,ey=e.y-(f.y-40),vx=e.vx||0;if(Math.abs(ey)<26&&Math.abs(ex)>14&&Math.abs(ex)<34+Math.abs(vx)*9&&ex*vx<0){inc=e;break;}}
+   if(inc&&rnd()<.5*t){key='nB';face=Math.sign(inc.x-f.x)||sd;}
+   else if(adx<46&&Math.abs(dy)<30&&!o.holder&&rnd()<(o.st==='shield'||o.st==='shieldstun'?K2.chomp[0]:K2.chomp[1])*t)key='nB';
+   else if(o.ground&&o.ground===f.ground&&adx>70&&adx<230&&rnd()<K2.swim*t)key='dB';
+   else if(d>110&&d<300&&Math.abs(dy)<70&&rnd()<K2.hat*t)key='sB';
+   if(!key||(K2.only&&K2.only.indexOf(key)<0))return I;
+   f.face=face;const r=startMove(f,key);if(r!==false&&f.mv&&f.mv.k===key){f._koT=FR+30;use('cpu_'+key);return{x:0,y:0};}
   }catch(e){E(e);}return I;};
 }catch(e){E(e);}
 })();
