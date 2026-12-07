@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1207-1528';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1557';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23168,6 +23168,30 @@ try{
    else if(d>140&&Math.abs(dy)<90&&rnd()<O2.arrow*t)key='nB';
    if(!key||(O2.only&&O2.only.indexOf(key)<0))return I;
    f.face=sd;const r=startMove(f,key);if(r!==false&&f.mv&&f.mv.k===key){f._olT=FR+30;use('cpu_'+key+(key==='dB'&&rooted?'_rooted':''));return{x:0,y:0};}
+  }catch(e){E(e);}return I;};
+}catch(e){E(e);}
+})();
+
+
+/* meisei2.js — Meisei's CPU paints. No move is changed or removed.
+   It sprays rivals in front of her, lobs paint bombs from range, bursts yellow when a rival closes in, and shakes on a Fresh Coat when it has room. */
+(function(){if(typeof CH==='undefined'||typeof startMove!=='function'||typeof aiInput!=='function')return;const C=CH.find(c=>c.id==='meisei');if(!C||!C.mv||!C.mv.dB)return;
+const M2={err:null,use:{}};window.MEISEI2=M2;const E=e=>{M2.err=M2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{M2.use[k]=(M2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+M2.spray=.015;M2.bomb=.012;M2.burst=.05;
+try{
+ const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+  try{if(M2.cpu===false||!f||f.C!==C||f.ctrl!=='cpu'||f.form||f.copyT>0||f.dead||f.gone||GS!=='play')return I;const o=opp(f);if(!o||o.gone||o.dead)return I;
+   if(f.mv||!f.ground||(f.hitstun>0)||FR<(f._meT||0)||!(f.st==='idle'||f.st==='walk'||f.st==='run'))return I;
+   const t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,d=Math.hypot(dx,dy),live=o.st!=='respawn'&&o.st!=='ledge'&&!intangible(o);
+   let key=null;
+   if(live){const coming=(o.mv&&o.mv.t<=o.mv.d.s)||(Math.abs(o.vx||0)>2&&Math.sign(o.vx)===-sd);
+     if(d<62&&!(o.confT>0)&&coming&&rnd()<M2.burst*t)key='dB';
+     else if(adx>30&&adx<92&&Math.abs(dy)<30&&rnd()<M2.spray*t)key='nB';
+     else if(d>100&&d<300&&dy>-90&&rnd()<M2.bomb*t)key='sB';
+     else if(d>220&&!(f.qhype>FR)&&!(f.qaCD>FR)&&rnd()<.004*t)key='qa';}
+   else if(!(f.qhype>FR)&&!(f.qaCD>FR)&&rnd()<.006*t)key='qa';
+   if(!key||(M2.only&&M2.only.indexOf(key)<0))return I;
+   f.face=sd;const r=startMove(f,key);if(r!==false&&f.mv&&f.mv.k===key){if(key==='qa')f.mv._qa=1;f._meT=FR+30;use('cpu_'+key);return{x:0,y:0};}
   }catch(e){E(e);}return I;};
 }catch(e){E(e);}
 })();
