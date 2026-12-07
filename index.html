@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1205-2001';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1424';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23036,6 +23036,54 @@ try{const hs=d=>(Array.isArray(d.hits)?d.hits:[d.hits]).filter(Boolean);
   if(T.fsmash&&!T.fsmash._k2){T.fsmash=Object.assign({},T.fsmash,{s:K2.fs[0],r:K2.fs[1],_k2:1});}}
  C.weak='Slow on his feet, with a poor recovery.';
 }catch(e){K2.err=String(e&&e.stack||e).slice(0,300);}
+})();
+
+
+/* ash2.js — Ash: his trees finally matter.
+   TIMBER: Down B beside one of his own grown trees (the tree in front of him) fells it away from him: a heavy blow along the whole trunk. The tree is spent.
+   Everything else is unchanged; nothing is removed. CPUs plant when they have room, fell trees onto rivals, and punch Branch through them. */
+(function(){if(typeof CH==='undefined'||typeof BEH==='undefined'||typeof startMove!=='function'||typeof M!=='function'||typeof overlay2D!=='function'||!window.ASHTREES)return;const C=CH.find(c=>c.id==='ash');if(!C||!C.mv||!C.mv.dB)return;
+const A2={err:null,use:{}};window.ASH2=A2;const E=e=>{A2.err=A2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{A2.use[k]=(A2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+const mine=f=>f&&f.C===C&&!f.form&&!(f.copyT>0);const TREES=window.ASHTREES,GROW=240,LEN=64,FALLT=16,BR='#8a5a34',GR='#5aa838',GR2='#8ae060',INK='#0c0820',fx=(C.kit&&C.kit.fx)||[GR,GR2];
+const grown=t=>FR-t.born>=GROW;const FALL=[];A2.fall=FALL;A2.hit={dmg:12,bkb:5,kbg:.084,ang:42};
+const ahead=f=>{let b=null;for(const t of TREES){if(t.owner!==f||!grown(t)||t.hp<=0)continue;const dx=(t.x-f.x)*f.face;if(dx>=-2&&dx<=46&&Math.abs(t.y-f.y)<8&&(!b||dx<(b.x-f.x)*f.face))b=t;}return b;};
+try{
+ for(const T of[C.mv,C.hmv]){if(!T)continue;T.dBt=M('shoulder',10,4,20,null,{beh:'ashtimber',fx,lim:'none',nm:'TIMBER',face:'atk'});}
+ C._aik=Object.assign({},C._aik||{},{dBt:null});
+ if(C.sp&&C.sp[3])C.sp[3]=C.sp[3].replace(/\)$/,'; Down B beside a grown one fells it onto whoever is on the other side)');
+ C.tip='Plant early, fight beside your trees, and fell one onto a rival who gets close.';
+ if(C.trait&&!/TIMBER/.test(C.trait))C.trait+=' TIMBER: Down B with one of his grown trees right in front of him shoves it over: a heavy blow along the whole trunk, and the tree is gone.';
+ if(typeof GTXT!=='undefined'&&GTXT.ash&&GTXT.ash[3]&&!/TIMBER/.test(GTXT.ash[3]))GTXT.ash[3]='TIMBER: with one of his grown trees right in front of him, Down B shoves it over instead of planting. The falling trunk hits hard enough to knock out at high damage, and the tree is gone. Otherwise: '+GTXT.ash[3];
+ try{if(typeof TUNE!=='undefined'&&TUNE.ash)TUNE.ash.tip=C.tip;}catch(e){}
+ BEH.ashtimber={tick(f,m){try{const d=m.d,v=m.v;f.vx*=.6;if(m.t===d.s&&!v.done){v.done=1;const t=ahead(f);if(!t){return;}
+    FALL.push({x:t.x,y:t.y,face:f.face,t0:FR,owner:f,hit:{}});t.hp=-1;use('timber');try{sfx('swing');}catch(x){}if(typeof shakeA!=='undefined')shakeA=Math.max(shakeA,3);}}catch(e){E(e);}}};
+ const sm=startMove;startMove=function(f,key){try{if(key==='dB'&&mine(f)&&f.ground&&typeof GS!=='undefined'&&ahead(f)){const r=sm(f,'dBt');if(r!==false)return r;}}catch(e){E(e);}return sm.apply(this,arguments);};
+ /* the falling trunk */
+ const ang=q=>Math.min(1,q)*Math.min(1,q)*Math.PI/2;
+ const st=step;step=function(){const r=st.apply(this,arguments);try{if(typeof GS!=='undefined'&&GS==='count'&&FALL.length)FALL.length=0;
+   for(let i=FALL.length-1;i>=0;i--){const T=FALL[i],q=(FR-T.t0)/FALLT;if(q>1.5){FALL.splice(i,1);continue;}if(q<.35||q>1.06)continue;
+    const a=ang(q),tx=T.x+T.face*Math.sin(a)*LEN,ty=T.y-Math.cos(a)*LEN,sx=tx-T.x,sy=ty-T.y,L2=sx*sx+sy*sy;
+    for(const o of F){if(o===T.owner||o.dead||o.gone||T.hit[o.id]||o.st==='respawn'||intangible(o)||(typeof sameTeam==='function'&&sameTeam(T.owner,o)))continue;
+      const px=o.x-T.x,py=(o.y-30)-T.y,u=clamp((px*sx+py*sy)/L2,0,1),dd=Math.hypot(px-sx*u,py-sy*u);if(dd<20){T.hit[o.id]=1;const r2=applyHit(o,Object.assign({fx},A2.hit),T.face,T.owner,{});if(r2==='hit')use('timberHit');}}
+    if(q>=1&&!T.land){T.land=1;burst(T.x+T.face*LEN*.6,T.y-2,16,[BR,GR,GR2],2.6,20);try{sfx('boom');}catch(x){}if(typeof shakeA!=='undefined')shakeA=Math.max(shakeA,5);}}
+  }catch(e){E(e);}return r;};
+ const ov=overlay2D;overlay2D=function(){ov.apply(this,arguments);try{for(const T of FALL){const q=(FR-T.t0)/FALLT,a=ang(q),al=q>1.1?Math.max(0,1-(q-1.1)/.4):1,tx=T.x+T.face*Math.sin(a)*LEN,ty=T.y-Math.cos(a)*LEN-(q>=1?0:0);
+    X.save();X.globalAlpha=al;wl(INK,T.x,T.y-3,tx,ty-3,16.4);wl(BR,T.x,T.y-3,tx,ty-3,14);wl('#a87448',T.x-T.face*0,T.y-6,tx,ty-6,2.4);
+    const cx=T.x+T.face*Math.sin(a)*(LEN+8),cy=T.y-Math.cos(a)*(LEN+8)-3;wdisc(cx,cy,17.4,INK);wdisc(cx,cy,16,GR);wdisc(cx-5,cy-5,8,GR2);wdisc(cx+6,cy+4,6,'#3a7a2a');X.restore();}}catch(e){E(e);}};
+ /* CPU */
+ if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+  try{if(A2.cpu===false||!f||f.C!==C||f.ctrl!=='cpu'||f.dead||f.gone||GS!=='play'||f.form||f.copyT>0)return I;const o=opp(f);if(!o||o.gone)return I;
+   if(!f.ground||f.mv||!(f.st==='idle'||f.st==='walk'||f.st==='run')||FR<(f._asT||0))return I;
+   const g=f.ground,t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,away=o.dead||o.st==='respawn',live=!away&&o.st!=='ledge'&&!intangible(o);
+   const own=TREES.filter(q=>q.owner===f);let key=null,face=sd;
+   if(live){for(const q of own){if(!grown(q)||q.hp<=0||Math.abs(q.y-f.y)>8)continue;const td=q.x-f.x,ts=Math.sign(td)||sd,ox=(o.x-q.x)*ts;
+      if(Math.abs(td)<=44&&ox>-6&&ox<LEN+4&&Math.abs(dy)<44&&rnd()<.4*t){key='dB';face=ts;break;}
+      if(ts===sd&&Math.abs(td)>14&&Math.abs(td)<84&&ox>4&&ox<66&&Math.abs(dy)<26&&rnd()<.18*t){key='nB';face=ts;break;}}}
+   if(!key&&own.length<2&&(away||adx>150)&&g===STAGE.main&&f.x>g.x+50&&f.x<g.x+g.w-50&&!own.some(q=>Math.abs(q.x-f.x)<80)&&rnd()<(away?.08:.035)*t){key='dB';face=away?f.face:sd;}
+   if(!key||(A2.only&&A2.only.indexOf(key)<0))return I;
+   f.face=face;if(startMove(f,key)!==false&&f.mv){f._asT=FR+40;use('cpu_'+f.mv.k);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};}
+}catch(e){E(e);}
 })();
 
 

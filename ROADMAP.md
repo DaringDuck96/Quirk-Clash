@@ -157,3 +157,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Ali: Hurl always throws a rock (rips one if none held), aimed Telekinetic Throw, Mind Control on Shield+B (replaces Telekinesis); CPUs lift, hurl and seize.
 - Mushi rework (mushi2.js): Bamboo Power fills from hits and smashed projectiles; empty Panda Stomp pops rivals up; Panda Punch can be held for power and one hit of armour; CPU rides the bike and stomps on openings; Shield+B label fixed. Measured 55% over 240 CPU matches, specials ~14% of moves.
 - Shiki upgrade (shiki2.js): defKb 1.28 to 1.12, Oni Roar startup 12 to 9 and +50% damage, Kanabo smash startup 21 to 18 and recovery 51 to 42, air speed 2.15 to 2.5. Measured 38% to 56% over 240 CPU matches.
+- Ash (ash2.js): TIMBER, Down B with a grown tree in front of him fells it as a heavy hit; CPU plants trees, fells them onto rivals and punches Branch through them. Measured 35% to 47% over 240 CPU matches.
