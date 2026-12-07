@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1207-1733';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1743';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -16514,6 +16514,159 @@ if(typeof startMatch==='function'){const sm1=startMatch;startMatch=function(){tr
    if(SEL.stage<0){const ok=[];STAGES.forEach((D,i)=>{if(!D.hidden&&!lockedI(i))ok.push(i);});if(ok.length&&ok.length<STAGES.filter(s=>!s.hidden).length){SEL.stage=ok[fl(rnd()*ok.length)];try{return sm1.apply(this,arguments);}finally{SEL.stage=-1;}}}}}catch(e){}return sm1.apply(this,arguments);};}
 setTimeout(()=>{try{apply();check(900);}catch(e){}},1800);
 })();
+
+/* stages8.js — two more stages you have to earn.
+   FUKI FUKI FAMILY FUN CENTER: a bowling lane between the arcade and the prize counter, with a go-kart riding the rail overhead. Hazard: a giant bowling ball.
+   DISTRICT 13 NIGHTCLUB: an underground fighting pit under a nightclub, caged, with the crowd in the dark behind the wire. Hazard: flame vents.
+   Hazards live on the default form only. */
+(function(){
+if(typeof STAGES==='undefined'||typeof deckSlab==='undefined'||typeof platGroups==='undefined'||!window.STLOCK)return;
+const S8={err:null};window.STAGES8=S8;
+const glow=(r,c,x,y,z,s)=>sph3(r,c,x,y,z,s,s,s,{mode:3,ol:0});
+const lit=(r,c,x,y,z,w,h,d)=>bx(r,c,x,y,z,w,h,d,{mode:3,ol:0});
+const night=(top,mid,hor)=>({top,mid,hor,sun:[0,0,0],sunC:'#000000',cld:mid,cldA:.2,star:0,neb:0,hz:.4});
+const NEON=['#ff4ab8','#3ae8ff','#ffe040','#7aff6a','#b46aff','#ff7a3a'];
+
+/* ================= FUKI FUKI FAMILY FUN CENTER ================= */
+function cabinet(g,x,y,z,c,i){bx(g,c,x,y+1.5,z,1.5,3,1.3);bx(g,'#16161e',x,y+2.1,z+.66,1.2,1,.06,{ol:0});const s=lit(g,NEON[i%6],x,y+2.1,z+.7,1,.8,.04);bx(g,'#e8e0d0',x,y+1.2,z+.72,1.2,.3,.3,{ol:0});glow(g,'#ff3a3a',x-.3,y+1.4,z+.8,.1);glow(g,'#ffe040',x+.2,y+1.4,z+.8,.1);lit(g,NEON[(i+2)%6],x,y+2.85,z+.66,1.3,.22,.06);return s;}
+function buildFun(){SR=401;const r=nd(null),m=STAGE.main,d=deckSlab(r,m,'#a8743c',6);ST3.fscr=[];
+ bx(r,'#d8a868',d.cx,-.05,0,d.w+.1,.12,6.85,{ol:0});for(let i=0;i<=9;i++)bx(r,'#b8864a',d.cx,.02,-3.2+i*.71,d.w,.02,.04,{ol:0});
+ /* lane arrows and the foul line */
+ for(let i=0;i<7;i++){const x=d.cx-4.5+i*1.5;const a=bx(r,'#5a3a1e',x,.03,0,.7,.02,.16,{ol:0});rotE(a,0,PI/4,0);const b=bx(r,'#5a3a1e',x,.03,0,.7,.02,.16,{ol:0});rotE(b,0,-PI/4,0);}
+ bx(r,'#1e1e26',d.L+2.2,.03,0,.12,.02,6.6,{ol:0});bx(r,'#1e1e26',d.R-2.2,.03,0,.12,.02,6.6,{ol:0});
+ /* gutters and a neon skirt */
+ bx(r,'#2a2a34',d.cx,-.16,3.3,d.w,.3,.3,{ol:0});for(let i=0;i<16;i++)lit(r,i%2?'#ff4ab8':'#3ae8ff',d.L+(i+.5)*d.w/16,-.6,3.47,d.w/16-.08,.34,.08);
+ bx(r,'#3a2a5a',d.cx,-4,-.4,d.w-1.5,6,5.6,{ol:0});
+ /* the ten pins at the far end, and the ball return */
+ {let k=0;for(let row=0;row<4;row++)for(let q=0;q<=row;q++){const x=d.R-1.6+row*.34,z=-(q-row/2)*.5;cy(r,'#f4f4f0',x,.42,z,.14,.8,{ol:0});bx(r,'#d8282e',x,.62,z,.3,.07,.3,{ol:0});k++;}}
+ bx(r,'#3a3a48',d.L+1,.3,2.4,1.6,.6,.8);for(let i=0;i<3;i++)sph3(r,['#d8282e','#2a6ad8','#2aa85a'][i],d.L+.5+i*.5,.78,2.4,.24,.24,.24,{ol:0});
+ /* the rail the go-kart rides */
+ bx(r,'#8a8a98',d.cx,Y3(110)+2.6,-.2,16,.16,.16,{ol:0});for(const sx of[-1,1])bx(r,'#8a8a98',d.cx+sx*8,Y3(110)+6.6,-.2,.16,8,.16,{ol:0});
+ platGroups(r,(g,pw,i)=>{
+  if(i===0){bx(g,'#3a2a5a',0,-.1,0,pw,.2,2.2);lit(g,'#ff4ab8',0,-.24,1.1,pw,.1,.06);for(let q=0;q<3;q++)ST3.fscr.push(cabinet(g,-pw/2+pw/6+q*pw/3,-3.5,0,['#2a2a8a','#8a2a6a','#2a7a6a'][q],q));return;}
+  if(i===1){bx(g,'#3a2a5a',0,-.1,0,pw,.2,2.2);lit(g,'#3ae8ff',0,-.24,1.1,pw,.1,.06);bx(g,'#e8e0d0',0,-2.6,0,pw*.95,1.8,1.6);bx(g,'#5ad8ff',0,-2.2,.82,pw*.9,.9,.06,{ol:0,tr:1,a:.5});
+   for(let q=0;q<6;q++)sph3(g,NEON[q],-pw/2+pw/12+q*pw/6,-1.35,.2,.34,.34,.34,{ol:0});for(let q=0;q<5;q++)sph3(g,NEON[(q+3)%6],-pw/2+pw/10+q*pw/5,-2.2,.3,.28,.3,.28,{ol:0});
+   bx(g,'#8a6236',0,-3.3,0,pw*.95,.4,1.6);return;}
+  /* the go-kart */
+  bx(g,'#d8282e',0,-.3,0,pw,.5,2);bx(g,'#f4f4f0',0,-.06,0,pw*.5,.06,2.02,{ol:0});bx(g,'#16161e',-pw*.2,.0,0,pw*.3,.12,1.2,{ol:0});
+  for(const sx of[-1,1])for(const sz of[-1,1]){const w=cy(g,'#16161e',sx*pw*.36,-.56,sz*1.05,.44,.3,{ol:0});rotE(w,PI/2,0,0);const h=cy(g,'#ffe040',sx*pw*.36,-.56,sz*1.21,.2,.04,{ol:0});rotE(h,PI/2,0,0);}
+  bx(g,'#ffe040',pw*.46,-.3,0,.16,.36,1.7,{ol:0});glow(g,'#fff4d0',pw*.52,-.28,.6,.14);glow(g,'#fff4d0',pw*.52,-.28,-.6,.14);glow(g,'#ff3a3a',-pw*.52,-.28,0,.14);
+  for(const sx of[-1,1])bx(g,'#8a8a98',sx*pw*.3,1.3,-.2,.08,2.7,.08,{ol:0});});
+ ledgeMarks(r,'#ffe040');return r;}
+function bgFun(){SR=402;const r=nd(null);ST3.fneon=[];ST3.fscr=ST3.fscr||[];
+ /* carpet, back wall, ceiling */
+ bx(r,'#2a1c4a',0,-1.4,-30,150,.2,70,{ol:0});for(let i=0;i<90;i++){const s=bx(r,NEON[i%6],-70+srn()*140,-1.28,-6-srn()*52,.5+srn()*.6,.02,.5+srn()*.6,{ol:0});rotE(s,0,srn()*3,0);}
+ bx(r,'#1c6a78',0,14,-62,170,32,1,{ol:0});bx(r,'#16525e',0,2,-61.4,170,6,.4,{ol:0});bx(r,'#12121c',0,30,-30,170,1,70,{ol:0});
+ for(let i=0;i<12;i++){lit(r,'#fff4d0',-66+i*12,29.3,-22,5,.2,.8);lit(r,'#fff4d0',-60+i*12,29.3,-44,5,.2,.8);}
+ /* the sign: two big smiling suns and a row of stars */
+ for(const sx of[-1,1]){const g=grp(r,sx*22,20,-60.6);ST3.fneon.push(cy(g,'#ffe040',0,0,0,4.2,.3,{mode:3,ol:0}));rotE(g.c?g:g,0,0,0);const face=g;for(const ex of[-1,1])sph3(face,'#16161e',ex*1.4,.9,.5,.5,.7,.2,{ol:0});bx(face,'#16161e',0,-1.3,.4,3,.4,.2,{ol:0});
+  for(let q=0;q<10;q++){const a=q/10*TAU;const ray=lit(g,'#ff7a3a',Math.cos(a)*5.6,Math.sin(a)*5.6,0,1.6,.5,.2);rotE(ray,0,0,a);ST3.fneon.push(ray);}}
+ for(let i=0;i<9;i++)ST3.fneon.push(lit(r,NEON[i%6],-12+i*3,20,-60.6,1.6,1.6,.2));
+ for(let i=0;i<40;i++)ST3.fneon.push(glow(r,NEON[i%6],-78+i*4,26.5+Math.sin(i*.8)*.6,-60,.3));
+ /* arcade rows on the left */
+ for(let row=0;row<3;row++)for(let q=0;q<9;q++)ST3.fscr.push(cabinet(r,-66+q*4.6+row*1.5,-1.3,-12-row*13,['#2a2a8a','#8a2a6a','#2a7a6a','#8a5a1e'][(q+row)%4],q+row));
+ /* bowling lanes running back on the right */
+ for(let l=0;l<5;l++){const x=22+l*9;bx(r,'#c89858',x,-1.22,-34,6.4,.12,52,{ol:0});bx(r,'#2a2a34',x-3.7,-1.2,-34,.8,.14,52,{ol:0});
+  for(let row=0;row<4;row++)for(let q=0;q<=row;q++)cy(r,'#f4f4f0',x-(q-row/2)*.9,.0,-56-row*.9,.3,1.6,{ol:0});
+  lit(r,NEON[l],x,6.4,-59,6,1.2,.4);bx(r,'#16161e',x,4,-59.6,7,6,1,{ol:0});ST3.fscr.push(lit(r,'#3ae8ff',x,9.4,-59,5.4,2.4,.3));}
+ /* a prize wheel, a mirror ball, go-kart flags */
+ {const g=grp(r,-40,13,-60.4);ST3.fwheel=g;cy(g,'#f4f4f0',0,0,0,6.4,.3,{ol:0});for(let q=0;q<12;q++){const a=q/12*TAU;const w=bx(g,NEON[q%6],Math.cos(a)*3.4,Math.sin(a)*3.4,.24,3.2,5.4,.1,{ol:0});rotE(w,0,0,a+PI/2);}cy(g,'#16161e',0,0,.4,1,.3,{ol:0});bx(r,'#d8282e',-40,20.2,-60,1,1.6,.4,{ol:0});}
+ {const g=grp(r,0,24,-24);ST3.fball=g;sph3(g,'#d8dce8',0,0,0,2.6,2.6,2.6);for(let q=0;q<26;q++){const a=q*2.4,b=(q%7-3)*.4;lit(g,'#ffffff',Math.cos(a)*Math.cos(b)*2.5,Math.sin(b)*2.5,Math.sin(a)*Math.cos(b)*2.5,.34,.34,.34);}cy(r,'#8a8a98',0,27.5,-24,.1,5,{ol:0});}
+ for(let i=0;i<14;i++)for(let q=0;q<2;q++)bx(r,(i+q)%2?'#f4f4f0':'#16161e',52+i*1.6,23+q*1.6,-60.5,1.6,1.6,.2,{ol:0});
+ return r;}
+function animFun(t){if(ST3.fwheel)rotE(ST3.fwheel,0,0,t*.012);if(ST3.fball)rotE(ST3.fball,0,t*.01,0);
+ if(ST3.fscr)ST3.fscr.forEach((s,i)=>{s.vis=((t>>4)+i*3)%9!==0;});if(ST3.fneon)ST3.fneon.forEach((n,i)=>{n.vis=((t>>3)+i)%7<5;});}
+
+/* ================= DISTRICT 13 NIGHTCLUB ================= */
+const VX=[.27,.73];
+function buildD13(){SR=411;const r=nd(null),m=STAGE.main,d=deckSlab(r,m,'#2a2c34',6);ST3.dv=[];ST3.dlamp=[];
+ bx(r,'#3a3d48',d.cx,-.05,0,d.w+.1,.12,6.85,{ol:0});for(let i=0;i<=20;i++)bx(r,'#22242c',d.L+i*d.w/20,.02,0,.05,.02,6.7,{ol:0});for(let i=0;i<=6;i++)bx(r,'#22242c',d.cx,.02,-3.3+i*1.1,d.w,.02,.05,{ol:0});
+ for(let i=0;i<18;i++)bx(r,i%2?'#e8c020':'#16161a',d.L+(i+.5)*d.w/18,-.36,3.47,d.w/18,.46,.08,{ol:0});
+ /* 13 on the floor */
+ lit(r,'#ff2a8a',d.cx-1.5,.035,0,.5,.03,3.4);
+ for(const z of[-1.5,0,1.5])lit(r,'#ff2a8a',d.cx+1.1,.035,z,1.8,.03,.5);lit(r,'#ff2a8a',d.cx+1.8,.035,0,.5,.03,3.4);
+ for(let k=0;k<32;k++){const a=k/32*TAU;const s=lit(r,'#3ae8ff',d.cx+Math.cos(a)*4.4,.03,Math.sin(a)*2.9,.5,.03,.16);rotE(s,0,-a+PI/2,0);}
+ /* the flame vents */
+ for(const v of VX){const x=d.L+d.w*v;bx(r,'#16161a',x,.04,0,1.5,.04,2.2,{ol:0});for(let q=0;q<5;q++)bx(r,'#5a5e6a',x-.6+q*.3,.07,0,.08,.03,2.1,{ol:0});ST3.dv.push(lit(r,'#ff7a1a',x,.05,0,1.2,.02,1.9));}
+ /* the pit wall and the supports */
+ bx(r,'#1c1d24',d.cx,-6,-.4,d.w-1,10,5.4,{ol:0});for(let i=0;i<6;i++)cy(r,'#3a3d48',d.L+1+i*(d.w-2)/5,-6,2.6,.34,10,{ol:0});
+ platGroups(r,(g,pw,i)=>{
+  if(i<2){bx(g,'#3a3d48',0,-.1,0,pw,.2,2);for(let q=0;q<6;q++){const a=bx(g,'#5a5e6a',-pw/2+pw/12+q*pw/6,-.5,.9,.08,.8,.08,{ol:0});rotE(a,0,0,q%2?.5:-.5);}bx(g,'#5a5e6a',0,-.9,.9,pw,.08,.08,{ol:0});
+   for(let q=0;q<4;q++){const x=-pw/2+pw/8+q*pw/4;cy(g,'#16161a',x,-1.1,.2,.34,.5,{ol:0});ST3.dlamp.push(glow(g,q%2?'#ff2a8a':'#3ae8ff',x,-1.4,.2,.26));}
+   for(const sx of[-1,1])bx(g,'#8a8e9a',sx*pw*.42,5,-.2,.07,10,.07,{ol:0});return;}
+  /* the speaker stack */
+  bx(g,'#3a3d48',0,-.1,0,pw,.2,2.2);lit(g,'#ff2a8a',0,-.24,1.1,pw,.1,.06);for(let q=0;q<3;q++){const x=-pw/2+pw/6+q*pw/3;bx(g,'#16161a',x,-1.5,0,pw/3-.14,2.5,1.8);const c=cy(g,'#3a3d48',x,-1.9,.92,.62,.1,{ol:0});rotE(c,PI/2,0,0);const c2=cy(g,'#5a5e6a',x,-.8,.92,.3,.1,{ol:0});rotE(c2,PI/2,0,0);}
+  for(const sx of[-1,1])bx(g,'#8a8e9a',sx*pw*.42,5,-.2,.07,10,.07,{ol:0});});
+ ledgeMarks(r,'#ff2a8a');return r;}
+function bgD13(){SR=412;const r=nd(null);ST3.dlas=[];ST3.dscr=[];ST3.dcrowd=[];ST3.dsign=[];
+ bx(r,'#0e0e14',0,-11,-30,170,.4,80,{ol:0});bx(r,'#16161e',0,12,-66,180,50,1,{ol:0});bx(r,'#0c0c12',0,34,-30,180,1,80,{ol:0});
+ /* the cage */
+ for(let i=0;i<46;i++)bx(r,'#4a4e5a',-45+i*2,6,-7,.09,34,.09,{ol:0});for(let q=0;q<9;q++)bx(r,'#4a4e5a',0,-9+q*4,-7,92,.09,.09,{ol:0});
+ for(const sx of[-1,1]){bx(r,'#2a2c34',sx*46,6,-7,1.2,36,1.2);lit(r,'#ff2a8a',sx*46,6,-6.3,.2,30,.1);}
+ /* the stands, and the crowd in the dark */
+ for(let k=0;k<5;k++){const y=-9+k*4.2,z=-14-k*7;bx(r,'#1e2028',0,y-1,z-3,150,2,7,{ol:0});bx(r,'#3a3d48',0,y+.4,z+.4,150,.3,.2,{ol:0});
+  for(let q=0;q<56;q++){const x=-72+q*2.6+srn()*1.2,h=1.5+srn()*.7,c=['#2a2434','#34283a','#22283a','#3a2a2a'][q%4],b=sph3(r,c,x,y+h,z-2-srn()*2,.8,h,.6,{ol:0});b.y0=b.p[1];b.ph=srn()*TAU;sph3(r,c,x,y+h*2+.3,b.p[2],.5,.5,.5,{ol:0});if(q%5===0)ST3.dcrowd.push(b);
+   if(srn()<.14)ST3.dsign.push(lit(r,NEON[q%6],x,y+h*2+1.3,b.p[2]+.2,.14,1.1,.14));}}
+ /* pillars, pipes, speakers */
+ for(const x of[-58,-30,30,58]){bx(r,'#2a2c34',x,10,-12,3,44,3);for(let q=0;q<4;q++)lit(r,q%2?'#ff2a8a':'#3ae8ff',x,-4+q*8,-10.4,2.2,.3,.1);}
+ for(let i=0;i<4;i++){const p=cy(r,'#3a3d48',0,29-i*1.2,-16-i*9,.5,170,{ol:0});rotE(p,0,0,PI/2);}
+ /* the screens and the signs */
+ for(const[x,y,w,h,c]of[[-34,22,20,9,'#ff2a8a'],[34,22,20,9,'#3ae8ff'],[0,26,16,6,'#ffe040']]){bx(r,'#0c0c12',x,y,-64,w+1,h+1,.6,{ol:0});ST3.dscr.push(lit(r,c,x,y,-63.6,w,h,.2));for(let q=0;q<5;q++)bx(r,'#0c0c12',x,y-h/2+(q+.5)*h/5,-63.4,w,.12,.1,{ol:0});}
+ for(let k=0;k<20;k++){const a=k/20*TAU;const s=lit(r,'#ff2a8a',-64+Math.cos(a)*4,10+Math.sin(a)*4,-63.6,1.3,.4,.2);rotE(s,0,0,a+PI/2);ST3.dsign.push(s);}
+ for(let k=0;k<3;k++){const s=lit(r,'#3ae8ff',64+[-3.4,3.4,0][k]*.5,10+[-2.4,-2.4,3][k]*.5+(k===2?0:0),-63.6,6.8,.4,.2);rotE(s,0,0,[0,0,0][k]+(k===0?PI/3:k===1?-PI/3:0));if(k===2){s.p[1]=7.1;}ST3.dsign.push(s);}
+ /* lasers from the roof */
+ for(let i=0;i<8;i++){const g=grp(r,-49+i*14,33,-20-(i%2)*10);const b=bx(g,NEON[i%6],0,-22,0,.12,44,.12,{mode:3,ol:0,tr:1,a:.55});g.ph=i*.8;g.sp=.5+(i%3)*.2;ST3.dlas.push(g);glow(r,NEON[i%6],-49+i*14,33,-20-(i%2)*10,.5);}
+ /* smoke */
+ ST3.dfog=[];for(let i=0;i<6;i++){const f=sph3(r,'#5a4a6a',-100+i*40,-6,-9-i*4,36,3,6,{mode:3,ol:0,tr:1,a:.13});f.x0=f.p[0];ST3.dfog.push(f);}
+ return r;}
+function animD13(t){if(ST3.dlas)ST3.dlas.forEach((g,i)=>rotE(g,Math.sin(t*.011*g.sp+g.ph)*.3,0,Math.sin(t*.017*g.sp+g.ph*2)*.7));
+ if(ST3.dscr)ST3.dscr.forEach((s,i)=>{s.vis=(t+i*31)%97>5;});if(ST3.dsign)ST3.dsign.forEach((s,i)=>{s.vis=((t>>3)+i)%11!==0;});
+ if(ST3.dcrowd)ST3.dcrowd.forEach(b=>{b.p[1]=b.y0+Math.abs(Math.sin(t*.07+b.ph))*.5;});if(ST3.dlamp)ST3.dlamp.forEach((l,i)=>{l.vis=((t>>4)+i)%4!==0;});
+ if(ST3.dfog)ST3.dfog.forEach((f,i)=>f.p[0]=f.x0+Math.sin(t*.005+i)*16);
+ if(ST3.dv){const hot=typeof HZ!=='undefined'&&HZ.obj&&typeof STGD!=='undefined'&&STGD.mech==='vents';ST3.dv.forEach((v,i)=>{v.vis=hot&&HZ.obj.i===i?true:(t>>5)%2===0;});}}
+
+/* ---------------- register ---------------- */
+const DEFS=[
+ {id:'funcenter',n:'Fuki Fuki Family Fun Center',jp:'ふきふきファミリーランド',loc:'Retail park off the bypass',d:'Arcade cabinets, a prize counter nobody has ever cleared out, ten-pin lanes and a go-kart on a rail overhead. The fight is on lane seven. Every so often somebody bowls.',tags:['Giant bowling ball','Go-kart platform','Medium'],
+  main:{x:80,w:480},plats:[{x:96,y:178,w:100},{x:444,y:178,w:100},{x:262,y:110,w:116,mv:{ax:64,per:520}}],mech:'bowl',wx:'none',ui:['#ff4ab8','#3ae8ff'],sky:night('#12121c','#1c2a48','#1c6a78'),
+  lt:{dir:[.25,.85,.5],key:'#fff0e0',amb:'#5a4a7a',rim:'#3ae8ff',fogC:'#241a40',fog:[70,420,.45]},build:buildFun,bg:bgFun,anim:animFun},
+ {id:'district13',n:'District 13 Nightclub',jp:'十三区ナイトクラブ',loc:'Three floors under District 13',d:'Upstairs it is a nightclub. Down here it is a steel pit behind a cage, paid for by people who do not give their names, with a crowd that came to see somebody lose. Mind the vents in the floor.',tags:['Flame vents','3 platforms','Wide'],
+  main:{x:70,w:500},plats:[{x:110,y:176,w:100},{x:430,y:176,w:100},{x:266,y:104,w:108}],mech:'vents',wx:'none',ui:['#ff2a8a','#3ae8ff'],sky:night('#06060c','#12101c','#2a1630'),
+  lt:{dir:[.2,.8,.55],key:'#f0d8ff',amb:'#3a2e52',rim:'#ff2a8a',fogC:'#1a1226',fog:[60,380,.6]},build:buildD13,bg:bgD13,anim:animD13}];
+{const k=STAGES.findIndex(s=>s.hidden);for(const D of DEFS)D.s7=1;if(k<0)STAGES.push(...DEFS);else STAGES.splice(k,0,...DEFS);}
+try{Object.assign(STAGE_TRK,{funcenter:'hero',district13:'clash'});Object.assign(VEIL,{funcenter:.22,district13:.24});}catch(e){}
+
+/* ---------------- hazards ---------------- */
+{const M8S=new Set(['bowl','vents']),sm0=stageMech,dm0=drawStageMech;
+ function mech8(){const k=STGD.mech,m=STAGE.main,T=HZ.t;
+  if(k==='bowl'){const c=T%840;if(c===380){HZ.dir=rnd()<.5?1:-1;HZ.warn=1;hazTxt(HZ.dir>0?'BOWLING BALL  >>>':'<<<  BOWLING BALL','#ffe040');sfx('zap');}
+   if(c===480){HZ.warn=0;HZ.obj={x:HZ.dir>0?m.x-160:m.x+m.w+160,vx:HZ.dir*6.4,hit:{},a:0};sfx('thud');}
+   const o=HZ.obj;if(o&&o.vx!==undefined){o.x+=o.vx;o.a+=o.vx*.045;for(const f of F){if(!hazFree(f)||o.hit[f.id]||intangible(f))continue;if(Math.abs(f.x-o.x)<27&&f.y>m.y-44&&f.y<m.y+10){o.hit[f.id]=1;applyHit(f,{dmg:13,bkb:6.6,kbg:.082,ang:58,fx:['#ffe040','#ffffff']},Math.sign(o.vx),null,{proj:1});}}
+    if(o.x<m.x-220||o.x>m.x+m.w+220)HZ.obj=null;}}
+  else if(k==='vents'){const c=T%760;if(c===300){const i=rnd()<.5?0:1;HZ.obj={i,x:m.x+m.w*VX[i],t:0,hit:{}};hazTxt('FLAME VENT','#ff7a1a');sfx('zap');}
+   const o=HZ.obj;if(o&&o.i!==undefined){o.t++;if(o.t>=90&&o.t<132){if(o.t===90)sfx('beam');for(const f of F){if(!hazFree(f)||o.hit[f.id]||intangible(f))continue;if(Math.abs(f.x-o.x)<20&&f.y>m.y-84&&f.y<m.y+8){o.hit[f.id]=1;applyHit(f,{dmg:12,bkb:6.4,kbg:.078,ang:85,fx:['#ff7a1a','#ffe040']},f.x<o.x?-1:1,null,{proj:1});}}}if(o.t>=150)HZ.obj=null;}}}
+ function draw8(){const k=STGD.mech,m=STAGE.main,T=HZ.t;
+  if(k==='bowl'){if(HZ.warn&&(T>>3)%2){const x=HZ.dir>0?m.x+8:m.x+m.w-34;for(let i=0;i<3;i++){const xx=x+i*9*HZ.dir+(HZ.dir>0?0:18);for(let q=0;q<5;q++)wr('#ffe040',xx+HZ.dir*(q<3?q*3:(4-q)*3),m.y-34+q*5,5,5);}}
+   const o=HZ.obj;if(o&&o.vx!==undefined){const x=Math.round(o.x),y=m.y-22;X.globalAlpha=.25;wr('#000000',x-20,m.y-3,40,4);X.globalAlpha=1;wdisc(x,y,23.5,'#0c0820');wdisc(x,y,22,'#2a2a8a');wdisc(x-7,y-8,7,'#5a5ad8');
+    for(let i=0;i<3;i++){const a=o.a+[0,.5,-.5][i],rr=[10,13,13][i];const hx=x+Math.cos(a+[0,.5,-.5][i])*rr*.9,hy=y+Math.sin(a+[0,.5,-.5][i])*rr*.9;wdisc(hx,hy,3.2,'#0c0820');}
+    X.globalAlpha=.3;for(let i=1;i<4;i++)wr('#ffffff',x-Math.sign(o.vx)*(26+i*12),y-10+i*7,10,2);X.globalAlpha=1;}}
+  else if(k==='vents'){const o=HZ.obj;if(o&&o.i!==undefined){const x=Math.round(o.x),y=m.y;if(o.t<90){X.globalAlpha=.3+.3*Math.sin(o.t*.35);wr('#ff7a1a',x-18,y-3,36,3);wr('#ffe040',x-11,y-5,22,2);X.globalAlpha=1;for(let i=0;i<5;i++){const yy=((o.t*1.4+i*13)%30);wr('#ff7a1a',x-14+i*7,y-6-yy,2,3);}}
+    else if(o.t<140){const u=o.t<98?(o.t-90)/8:o.t<132?1:Math.max(0,1-(o.t-132)/8),h=Math.round(80*u);if(h>2){for(let i=0;i<7;i++){const w=18-Math.abs(i-3)*4,fl=Math.sin(o.t*.9+i*1.7)*4,hh=Math.max(4,h-Math.abs(i-3)*12+fl);wr(i%2?'#ff7a1a':'#ff4a1a',x-18+i*5,y-hh,6,hh);}
+      for(let i=0;i<4;i++){const hh=Math.max(3,h*.62+Math.sin(o.t*1.1+i*2)*5);wr('#ffe040',x-9+i*5,y-hh,4,hh);}wr('#fff4d0',x-3,y-h*.36,6,h*.36);X.globalAlpha=.4;wr('#ff7a1a',x-26,y-3,52,3);X.globalAlpha=1;}}}}}
+ stageMech=function(){sm0.apply(this,arguments);try{if(M8S.has(STGD.mech)&&typeof GS!=='undefined'&&GS==='play')mech8();}catch(e){S8.err=String(e);}};
+ drawStageMech=function(){dm0.apply(this,arguments);try{if(M8S.has(STGD.mech))draw8();}catch(e){}};}
+
+/* ---------------- how they are earned ---------------- */
+try{const SL=window.STLOCK,acct=()=>SKINS2.stat('_acct'),save=()=>{try{localStorage.setItem('qc_stats',JSON.stringify(SKINS2.all));}catch(e){}};
+ SL.RULES.funcenter={how:'Win a match as Yado with over 100% damage on your last stock.',test:a=>!!a.y100,prog:a=>a.y100?'done':'not yet'};
+ SL.RULES.district13={how:'Complete a 16-player tournament.',test:a=>!!a.t16,prog:a=>a.t16?'done':'not yet'};
+ const localHuman=f=>!!(f&&f.ctrl==='human'&&!(typeof PADMAP!=='undefined'&&PADMAP[f.id]>=100));let prev='';
+ const s0=step;step=function(){const r=s0.apply(this,arguments);try{if(GS==='over'&&prev!=='over'&&typeof MODE!=='undefined'&&MODE==='versus'){for(const f of F){if(!localHuman(f)||!f.C||f.C.id!=='yado')continue;
+     const won=f.place===1||f===winner||(typeof TEAMS_ON==='function'&&TEAMS_ON()&&winner&&f.team===winner.team);if(won&&f.stocks===1&&f.dmg>100&&!f.dead){const a=acct();if(!a.y100){a.y100=1;save();setTimeout(()=>SL.check(3400),500);}}}}prev=GS;}catch(e){S8.err=String(e);}return r;};
+ /* a finished 16-player bracket with at least one human in it */
+ setInterval(()=>{try{const T=window.MODES2&&MODES2.TRN,D=T&&T.d;if(!D||!D.ents||D.ents.length!==16||!D.ents.some(e=>!e.cpu))return;const fin=D.rounds[D.rounds.length-1][0];if(fin&&fin.w!=null){const a=acct();if(!a.t16){a.t16=1;save();SL.check(900);}}}catch(e){}},1500);
+}catch(e){S8.err=String(e);}
+})();
 /* shiny.js — the SHINY costume: every fighter's hero costume in a second, stranger colour scheme. Skin, hair and eyes stay as they are; the costume and the colours of the ability change.
    One unlock for the whole roster: every fighter and every stage unlocked. */
 (function(){
@@ -20527,6 +20680,24 @@ Object.assign(M8.norm,{train2:.72,sewers2:1.3,gym2:1.15,orbit2:1.1,mockcity2:1.1
 if(typeof startMatch==='function'){const sm0=startMatch;startMatch=function(){const r=sm0.apply(this,arguments);try{const sid=STAGES[STI],id=sid&&sid.id;if(id&&M8.songs[id]&&M8.songs[id+'2']){const two=Math.random()<.5;STAGE_TRK[id]='s8_'+id+(two?'2':'');M9.pick[id]=two?2:1;}}catch(e){M9.err=String(e);}return r;};}
 }catch(e){M9.err=String(e);}
 })();
+
+
+/* music10s.js — songs for the two new stages (two each). */
+(function(){try{if(typeof MUSIC8==='undefined'||!MUSIC8.song||typeof STAGE_TRK==='undefined'||typeof NM==='undefined')return;const S=MUSIC8.song;
+S('funcenter',{bpm:152,root:60,sc:NM.maj,prog:[0,0,5,5,9,9,7,7],min:[0,0,0,0,1,1,0,0],
+  A:'7 - 9 - 11 - 9 7 8 - 7 - 4 - 7 -',B:'11 - 12 - 14 - 12 11 9 - 11 - 12 - - -',C:'9 - 11 - 12 - 11 9 11 - 9 - 7 - 9 -',D:'14 - 12 - 11 - 9 - 8 - 7 - 7 - - -',
+  lead:'chip',lead2:'square',ctr:'bell',pad:'glass',bass:'synth',bp:'disco',kit:'chip',arp:'chip',amb:['crowd'],rev:.22});
+S('funcenter2',{bpm:132,root:65,sc:NM.mix,prog:[0,0,10,10,5,5,7,0],min:[0,0,0,0,0,0,0,0],
+  A:'4 - 5 7 . 9 7 - 5 - 4 - 2 - 4 -',B:'7 - 9 11 . 12 11 - 9 - 7 - 9 - - -',C:'9 - 7 5 . 7 9 - 11 - 9 - 7 - 5 -',D:'12 - 11 - 9 - 7 - 5 - 4 - 4 - - -',
+  lead:'organ',lead2:'chip',ctr:'epiano',pad:'organ',bass:'pluckb',bp:'funk',kit:'surf',arp:'bell',amb:['crowd'],rev:.26,swing:.1});
+S('district13',{bpm:128,root:45,sc:NM.phr,prog:[0,0,1,0,5,5,1,0],min:[1,1,0,1,1,1,0,1],
+  A:'7 - - 8 7 - 5 - 7 - - 8 10 - 8 -',B:'12 - 11 - 10 - 8 - 10 - 11 - 12 - - -',C:'8 - - 10 8 - 7 - 8 - - 10 11 - 10 -',D:'14 - 12 - 11 - 10 - 8 - 7 - 7 - - -',
+  lead:'saw',lead2:'fm',ctr:'pluck',pad:'super',bass:'acid',bp:'pulse',kit:'house',arp:'pluck',amb:['crowd','hum'],rev:.3,dly:.2});
+S('district132',{bpm:172,root:43,sc:NM.harm,prog:[0,0,8,8,5,5,7,7],min:[1,1,0,0,1,1,0,0],
+  A:'7 - 9 - 10 - 9 7 6 - 7 - 9 - - -',B:'10 - 12 - 14 - 12 10 13 - 12 - 10 - - -',C:'9 - 10 - 12 - 10 9 7 - 9 - 10 - 12 -',D:'14 - 13 - 12 - 10 - 9 - 7 - 6 - 7 -',
+  lead:'fm',lead2:'saw',ctr:'strings',pad:'super',bass:'reese',bp:'roll',kit:'dnb',arp:'pluck',amb:['crowd','siren'],rev:.28});
+STAGE_TRK.funcenter='s8_funcenter';STAGE_TRK.district13='s8_district13';window.MUSIC10={ok:1};
+}catch(e){window.MUSIC10={err:String(e)};}})();
 
 /* randskin.js — RANDOM picks a costume too: whenever a slot set to RANDOM rolls its fighter, it also rolls one of that
    fighter's unlocked costumes, at random. */
