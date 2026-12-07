@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1207-1602';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1651';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23220,6 +23220,31 @@ try{
    else if(d>110&&d<300&&Math.abs(dy)<70&&rnd()<K2.hat*t)key='sB';
    if(!key||(K2.only&&K2.only.indexOf(key)<0))return I;
    f.face=face;const r=startMove(f,key);if(r!==false&&f.mv&&f.mv.k===key){f._koT=FR+30;use('cpu_'+key);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};
+}catch(e){E(e);}
+})();
+
+
+/* kongu2.js — Kongu's CPU throws the wind-up punch. No move is changed or removed.
+   It winds the arm up when it has room, keeps the charge, and throws the punch when a rival is in front of him (sooner at a rival who is rooted or stuck in a move).
+   It also headbutts rivals into the floor up close and follows a buried rival with the punch. */
+(function(){if(typeof CH==='undefined'||typeof startMove!=='function'||typeof aiInput!=='function')return;const C=CH.find(c=>c.id==='kongu');if(!C||!C.mv||!C.mv.nB)return;
+const K2={err:null,use:{}};window.KONGU2=K2;const E=e=>{K2.err=K2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{K2.use[k]=(K2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+K2.wind=.035;K2.punch=[.5,.08];K2.butt=.03;K2.pound=.015;
+try{
+ C.tip='Wind the punch up when you have room and keep it. Headbutt a rival into the floor, then let it go.';
+ try{if(typeof TUNE!=='undefined'&&TUNE.kongu)TUNE.kongu.tip=C.tip;}catch(e){}
+ const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+  try{if(K2.cpu===false||!f||f.C!==C||f.ctrl!=='cpu'||f.form||f.copyT>0||f.dead||f.gone||GS!=='play')return I;const o=opp(f);if(!o||o.gone)return I;
+   if(f.mv||!f.ground||(f.hitstun>0)||FR<(f._kgT||0)||!(f.st==='idle'||f.st==='walk'||f.st==='run'))return I;
+   const t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,d=Math.hypot(dx,dy),away=o.dead||o.st==='respawn',live=!away&&o.st!=='ledge'&&!intangible(o);
+   const ch=f.kch||0,stuck=live&&(o.rootT>0||o.st==='dizzy'||o.st==='down'||o.st==='land'||!!(o.mv&&o.mv.t>o.mv.d.s+o.mv.d.a));let key=null,why='';
+   if(live&&ch>=18&&adx>14&&adx<60&&Math.abs(dy)<26&&rnd()<(stuck?K2.punch[0]:K2.punch[1]*(ch>=60?1.6:1))*t){key='nB';why='punch';}
+   else if(ch<60&&(away||d>170)&&rnd()<(away?.1:K2.wind)*t){key='nB';why='wind';}
+   else if(live&&!stuck&&o.ground&&adx>12&&adx<40&&Math.abs(dy)<16&&!(o.ccT&&FR-o.ccT<240)&&rnd()<K2.butt*t){key='sB';why='butt';}
+   else if(live&&o.ground&&adx>18&&adx<54&&Math.abs(dy)<14&&rnd()<K2.pound*t){key='dB';why='pound';}
+   if(!key||(K2.only&&K2.only.indexOf(why)<0))return I;
+   if(live)f.face=sd;const r=startMove(f,key);if(r!==false&&f.mv&&f.mv.k===key){f._kgT=FR+(why==='wind'?70:30);use('cpu_'+why);return{x:0,y:0};}
   }catch(e){E(e);}return I;};
 }catch(e){E(e);}
 })();
