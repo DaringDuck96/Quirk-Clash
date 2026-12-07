@@ -3530,7 +3530,7 @@ function renderWorld(){setX(WCX);X.setTransform(RS,0,0,RS,0,0);X.imageSmoothingE
   for(const tx of[WW/2-60,WW/2+52]){const h=6+((FR>>1)%4);wr('#ff8a3a',tx,s.y+66,6,h);wr('#ffd060',tx+1,s.y+66,4,h-3);wr('#ffffff',tx+2,s.y+66,2,2);}
   wdisc(WW/2,s.y+50,3+((FR>>3)%2),'#ffffff');
   for(const ax of[s.x+15,s.x+s.w-15])wp((FR>>4)%2?'#ff4060':'#ffffff',ax,s.y-27);
-  for(const L of LEDGES){wp((FR>>3)%2?'#7aff9a':'#2a8a4a',L.x-L.side*2,L.y+4);}
+  
   for(const p of STAGE.plats){wr('#e0fcff',p.x,p.y,p.w,1);wr('#5ff4ff',p.x,p.y+1,p.w,2);wr('#2a8aa8',p.x,p.y+3,p.w,1);for(let x=p.x;x<p.x+p.w;x++)if(((x+(FR>>2))&3)===0)wp('#1a4a68',x,p.y+4);
     for(const ex of[p.x-5,p.x+p.w-1]){wr('#3d3888',ex,p.y-2,6,8);wr('#f2c454',ex,p.y-2,6,2);wp((FR>>3)&1?'#5ff4ff':'#ffffff',ex+2,p.y+2);X.globalAlpha=.25;wr('#5ff4ff',ex+2,p.y+6,2,10+((FR>>2)%4));X.globalAlpha=1;}}
   const back=new Set(['geyser','vines','storm','smokeplat','hole','puddle','marker','splash','spike','pillar','smokehand']);
@@ -4485,7 +4485,7 @@ function stageTick(){for(const p of STAGE.plats){if(!p.mv)continue;const ph=Math
   for(const f of F){if(!f.dead&&!f.gone&&f.st!=='hit'&&f.st!=='respawn'&&f.y<BLAST.t+36){f.y=BLAST.t+36;if(f.vy<0)f.vy=0;}}
   stageMech();duoTick();modeTick();}
 function placePlats(){if(!ST3.pg)return;STAGE.plats.forEach((p,i)=>{const g=ST3.pg[i];if(!g)return;const x=p.mv?p.x-p.dx*(1-RA):p.x,y=p.mv?p.y-p.dy*(1-RA):p.y;g.p[0]=X3(x+p.w/2);g.p[1]=Y3(y);});}
-function animStage(){const t=FR;placePlats();if(ST3.ledge)ST3.ledge.forEach(n=>n.vis=(t>>3)%2===0);if(STGD.anim)STGD.anim(t);}
+function animStage(){const t=FR;placePlats();if(ST3.ledge)ST3.ledge.forEach(n=>n.vis=false);if(STGD.anim)STGD.anim(t);}
 
 /* ---------------- weather (render-side, world coords) ---------------- */
 const WX=[];
@@ -10374,9 +10374,9 @@ function colours(){const S=(typeof STGD!=='undefined'&&STGD)||null;if(S===palFor
   return pal={body:mix(b,'#2a2836',.55),lite:mix(a,'#6a6680',.45),seam:mix(b,'#0c0820',.7),cap:mix(a,'#f4f0e0',.6)};}
 (window.UNDER=window.UNDER||[]).unshift(function(){if(typeof STAGE==='undefined'||!STAGE||!STAGE.main||!(GS==='play'||GS==='count'||GS==='over'))return;const m=STAGE.main,H=m.h||60,P=colours();
    X.save();X.globalAlpha=.5;wr(DKc,m.x,m.y+2,m.w,3);X.globalAlpha=.55;wr(DKc,m.x,m.y+H-2,m.w,2);X.restore();
-   for(const sx of[m.x,m.x+m.w-12]){wr(DKc,sx-1,m.y+1,14,H);wr(P.body,sx,m.y+2,12,H-2);wr(P.lite,sx+(sx===m.x?0:9),m.y+2,3,H-2);for(let yy=m.y+14;yy<m.y+H-4;yy+=14)wr(P.seam,sx,yy,12,1.5);}
+   for(const sx of(window.LEDGEPOST?[m.x,m.x+m.w-12]:[])){wr(DKc,sx-1,m.y+1,14,H);wr(P.body,sx,m.y+2,12,H-2);wr(P.lite,sx+(sx===m.x?0:9),m.y+2,3,H-2);for(let yy=m.y+14;yy<m.y+H-4;yy+=14)wr(P.seam,sx,yy,12,1.5);}
    wr('#ffffff',m.x,m.y-.5,m.w,1.5);
-   for(const L of LEDGES){const s=L.side,x=L.x,y=L.y,free=!L.occ,blink=free?(FR%40<28):false,c=L.occ?'#ff8a3a':blink?'#7aff9a':'#3a9a5a';
+   for(const L of[]){const s=L.side,x=L.x,y=L.y,free=!L.occ,blink=free?(FR%40<28):false,c=L.occ?'#ff8a3a':blink?'#7aff9a':'#3a9a5a';
      wr(DKc,s<0?x-5:x-3,y-2.5,8,13);wr(P.cap,s<0?x-4:x-2,y-1.5,6,11);wr(c,s<0?x-4:x-2,y-1.5,6,3);wr(P.lite,s<0?x-4:x+2,y+2,2,7.5);wr(DKc,s<0?x-6:x+3,y+9,3,2);}
    for(const p of STAGE.plats){X.save();X.globalAlpha=.9;wr('#ffffff',p.x,p.y-.5,p.w,1);X.globalAlpha=.6;wr(DKc,p.x,p.y+.5,p.w,1.5);wr(DKc,p.x-1,p.y-.5,1,3.5);wr(DKc,p.x+p.w,p.y-.5,1,3.5);X.restore();}});
 if(typeof drawTrails==='function'){const dt=drawTrails;drawTrails=function(f){if(typeof F!=='undefined'&&f===F[0]&&typeof X!=='undefined'&&X){for(const fn of window.UNDER){try{fn();}catch(e){try{X.restore();}catch(e2){}}}}return dt.apply(this,arguments);};}
@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1207-1743';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1746';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
