@@ -171,3 +171,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Two new stages (stages8.js, music10s.js): Fuki Fuki Family Fun Center (bowling-ball hazard, go-kart platform; unlock: win as Yado with over 100% on last stock) and District 13 Nightclub (flame vents; unlock: complete a 16-player tournament with a human in it). Two songs each.
 - Ledges: removed the blinking ledge caps, the 3D ledge dots and the corner posts; the corner of the stage is the ledge.
 - Effects sweep (fxsweep.js, juice.js): impact effects trimmed, shortened and tinted (shockwave ellipses removed, one ring per hit, hit flash capped, kill-freeze lines on finishers only); respawn hover pad; camera leans less toward a respawning fighter; visible landing dust.
+- Special-move effects pass (specfx.js): reviewed all 400 specials on contact sheets; 29 pose-only specials (buffs, stances, plain lunges) get a light flourish in the fighter's colours.
