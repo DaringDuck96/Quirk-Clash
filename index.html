@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1207-1424';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1444';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23082,6 +23082,39 @@ try{
    if(!key&&own.length<2&&(away||adx>150)&&g===STAGE.main&&f.x>g.x+50&&f.x<g.x+g.w-50&&!own.some(q=>Math.abs(q.x-f.x)<80)&&rnd()<(away?.08:.035)*t){key='dB';face=away?f.face:sd;}
    if(!key||(A2.only&&A2.only.indexOf(key)<0))return I;
    f.face=face;if(startMove(f,key)!==false&&f.mv){f._asT=FR+40;use('cpu_'+f.mv.k);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};}
+}catch(e){E(e);}
+})();
+
+
+/* makiko2.js — Makiko played as a sleep trickster, not an orb turret. No move is changed or removed.
+   CPUs: throw Dream Orbs only from range and with a gap between them, catch close rivals with Sandman Spiral, smash sleepers, and swirl projectiles back.
+   Also: a "NIGHTMARE!" callout when she lands a smash on a sleeper (the bonus itself already existed), and the stale tip is fixed. */
+(function(){if(typeof CH==='undefined'||typeof startMove!=='function'||typeof applyHit!=='function')return;const C=CH.find(c=>c.id==='makiko');if(!C||!C.mv||!C.mv.dB)return;
+const K2={err:null,use:{}};window.MAKIKO2=K2;const E=e=>{K2.err=K2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{K2.use[k]=(K2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+const mine=f=>f&&f.C===C&&!f.form&&!(f.copyT>0);const asleep=t=>t&&t.st==='dizzy'&&t.sleepT>0;K2.orbGap=30;K2.orbRate=.05;K2.spRate=.08;K2.orbMin=100;
+try{
+ C._aik0=C._aik;C.defKb=.85;for(const T of[C.mv,C.hmv]){if(T&&T.dB&&!T.dB._k2)T.dB=Object.assign({},T.dB,{s:8,r:16,_k2:1});}C.tip='Catch them with Sandman Spiral, then smash the sleeper: her hits land harder on anyone asleep.';
+ try{if(typeof TUNE!=='undefined'&&TUNE.makiko)TUNE.makiko.tip=C.tip;}catch(e){}
+ const ah=applyHit;applyHit=function(t,h,dirX,a,o){let was=false;try{was=a&&mine(a)&&a!==t&&asleep(t)&&a.mv&&/smash/.test(a.mv.k)&&!(o&&o.proj);}catch(e){}
+   const r=ah.apply(this,arguments);try{if(was&&r==='hit'){FXL.push({k:'txt2',s:'NIGHTMARE!',x:t.x,y:t.y-84,t:0,life:44,col:'#c8b8ff'});use('nightmare');}}catch(e){E(e);}return r;};
+ if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){let on=false;try{on=K2.cpu!==false&&f&&f.C===C&&f.ctrl==='cpu'&&!f.form&&!(f.copyT>0);C._aik=on?{nB:null,sB:null,dB:null}:C._aik0;}catch(e){}
+  const I=ai.apply(this,arguments)||{};
+  try{if(!on||f.dead||f.gone||GS!=='play')return I;const o=opp(f);if(!o||o.dead||o.gone)return I;
+   /* the stock CPU throws an orb whenever it presses B with the stick centred: gate that */
+   if(I.B&&!f.mv&&Math.abs(I.x||0)<.5&&Math.abs(I.y||0)<.5){const ad=Math.abs(o.x-f.x);if(ad>K2.orbMin&&FR>(f._mkOrbT||0)&&!asleep(o)){f._mkOrbT=FR+K2.orbGap;use('orbOk');}else{I.B=0;use('orbCut');}}
+   if(I.B&&!f.mv&&f.ground&&Math.abs(I.x||0)>=.5&&Math.abs(I.y||0)<.5&&rnd()<.75){I.B=0;I.A=1;use('swirlCut');}
+   if(!f.ground||f.mv||!(f.st==='idle'||f.st==='walk'||f.st==='run')||FR<(f._mkT||0))return I;
+   const t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,live=o.st!=='respawn'&&o.st!=='ledge'&&!intangible(o);let key=null,face=sd;
+   if(live&&asleep(o)&&Math.abs(dy)<24){if(adx<56){key=o.dz>=15?'fsmash':o.dz>=11?'ftilt':null;if(!key)return I;}else if(adx<150&&o.dz>(adx-50)/4+14){return{x:sd,y:0};}}
+   if(!key){let inc=null;for(const e of ENT){if(!e.alive||!e.proj||e.owner===f||!(e.dmg>0)||(typeof sameTeam==='function'&&e.owner&&sameTeam(e.owner,f)))continue;const ex=e.x-f.x,ey=e.y-(f.y-36),vx=e.vx||0;if(Math.abs(ey)<26&&Math.abs(ex)>14&&Math.abs(ex)<30+Math.abs(vx)*12&&ex*vx<0){inc=e;break;}}
+     if(inc&&rnd()<.5*t){key='sB';face=Math.sign(inc.x-f.x)||sd;}}
+   if(!key&&live&&!asleep(o)){const imm=o.ccT&&FR-o.ccT<240;
+     if(!imm&&adx>26&&adx<62&&Math.abs(dy)<22&&rnd()<K2.spRate*t)key='dB';
+     else if(adx>140&&adx<420&&Math.abs(dy)<60&&FR>(f._mkOrbT||0)&&rnd()<K2.orbRate*t){key='nB';f._mkOrbT=FR+K2.orbGap;}
+     }
+   if(!key||(K2.only&&K2.only.indexOf(key)<0))return I;
+   f.face=face;if(startMove(f,key)!==false&&f.mv){f._mkT=FR+24;use('cpu_'+key);return{x:0,y:0};}
   }catch(e){E(e);}return I;};}
 }catch(e){E(e);}
 })();
