@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1207-1519';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1528';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23144,6 +23144,30 @@ try{
      else if(live&&d>60&&d<195&&rnd()<T2.strike*t)key='nB';}
    if(!key||(T2.only&&T2.only.indexOf(key)<0))return I;
    if(key!=='dB')f.face=sd;const r=startMove(f,key);if(r!==false&&f.mv&&f.mv.k===key){f._tgT=FR+(key==='dB'?50:36);use('cpu_'+key);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};
+}catch(e){E(e);}
+})();
+
+
+/* oliver2.js — Oliver's CPU plays the whole archer kit instead of Arrow Rain on repeat. No move is changed or removed.
+   It roots rivals with bolas and then rains arrows on them, plinks with homing arrows from range, and saves Arrow Rain for rooted or busy rivals. */
+(function(){if(typeof CH==='undefined'||typeof startMove!=='function'||typeof aiInput!=='function')return;const C=CH.find(c=>c.id==='oliver');if(!C||!C.mv||!C.mv.dB)return;
+const O2={err:null,use:{}};window.OLIVER2=O2;const E=e=>{O2.err=O2.err||String(e&&e.stack||e).slice(0,300);},use=k=>{O2.use[k]=(O2.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+O2.rain=[.6,.2,.04];O2.bolas=.05;O2.arrow=.07;
+try{
+ C.tip='Root them with bolas, then rain arrows on the spot. Everything he fires steers itself.';
+ try{if(typeof TUNE!=='undefined'&&TUNE.oliver)TUNE.oliver.tip=C.tip;}catch(e){}
+ const ai=aiInput;aiInput=function(f){let on=false;try{on=O2.cpu!==false&&f&&f.C===C&&f.ctrl==='cpu'&&!f.form&&!(f.copyT>0);if(on)f._nsT=FR+600;else if(f&&f.C===C&&f._nsT>FR+60)f._nsT=0;}catch(e){}
+  const I=ai.apply(this,arguments)||{};
+  try{if(!on||f.dead||f.gone||GS!=='play')return I;const o=opp(f);if(!o||o.gone||o.dead)return I;
+   if(f.mv||(f.hitstun>0)||FR<(f._olT||0)||!(f.st==='idle'||f.st==='walk'||f.st==='run'||f.st==='air'))return I;
+   const t=.3+.7*lvl(f),dx=o.x-f.x,adx=Math.abs(dx),sd=Math.sign(dx)||1,dy=o.y-f.y,d=Math.hypot(dx,dy),live=o.st!=='respawn'&&o.st!=='ledge'&&!intangible(o);if(!live)return I;
+   const rooted=o.rootT>0,busy=o.st==='land'||o.st==='down'||o.st==='dizzy'||!!(o.mv&&o.mv.t>o.mv.d.s),imm=o.ccT&&FR-o.ccT<240;let key=null;
+   if(d>70&&rnd()<(rooted?O2.rain[0]:busy&&o.ground?O2.rain[1]:d>150&&o.ground?O2.rain[2]:0)*t)key='dB';
+   else if(f.ground&&!rooted&&!imm&&adx>70&&adx<210&&Math.abs(dy)<28&&rnd()<O2.bolas*t)key='sB';
+   else if(d>140&&Math.abs(dy)<90&&rnd()<O2.arrow*t)key='nB';
+   if(!key||(O2.only&&O2.only.indexOf(key)<0))return I;
+   f.face=sd;const r=startMove(f,key);if(r!==false&&f.mv&&f.mv.k===key){f._olT=FR+30;use('cpu_'+key+(key==='dB'&&rooted?'_rooted':''));return{x:0,y:0};}
   }catch(e){E(e);}return I;};
 }catch(e){E(e);}
 })();

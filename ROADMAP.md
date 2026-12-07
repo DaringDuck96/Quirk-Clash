@@ -160,3 +160,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Ash (ash2.js): TIMBER, Down B with a grown tree in front of him fells it as a heavy hit; CPU plants trees, fells them onto rivals and punches Branch through them. Measured 35% to 47% over 240 CPU matches.
 - Makiko (makiko2.js): CPU no longer spams Dream Orb (44% of moves to 11%); it uses Sandman Spiral and smashes sleepers. Spiral startup 10 to 8, recovery 22 to 16; defKb .917 to .85; NIGHTMARE callout. Measured 42% to 44% over 240 CPU matches.
 - Toguchi (toguchi2.js): CPU only, no move changes. Drop Kick 33% of moves to 14%; Portal Strike 1% to 14%; Doorway 1% to 6% (set mid-stage, step home when knocked off, ambush). Measured 42% to 51% over 240 CPU matches.
+- Oliver (oliver2.js): CPU only, no move changes. Arrow Rain 23% of moves to 14%; bolas 6% to 11%; arrows 5% to 10%; bolas then rain on rooted rivals. Measured 50% to 52% over 240 CPU matches.
