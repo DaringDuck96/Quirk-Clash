@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1207-1723';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1207-1733';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23404,6 +23404,73 @@ try{
      else if(!me&&f.dmg>8&&(away||adx>90)&&Math.abs(s.x-f.x)<=160&&f.ground===s.g){return{x:Math.sign(s.x-f.x)||0,y:0};}}
    if(!key||(T3.only&&T3.only.indexOf(key)<0))return I;
    const m0=f.mv;startMove(f,key);if(f.mv&&f.mv!==m0){f._t3T=FR+30;use('cpu_'+key);return{x:0,y:0};}
+  }catch(e){E(e);}return I;};}
+}catch(e){E(e);}
+})();
+
+
+/* maya3.js — Maya reworked around the TETHER: healing as theft.
+   Neutral B TETHER: a spirit hand; whoever it touches is tied to her for six seconds. While the tether holds, her damage flows into them.
+   Every hit the rival lands on her burns a second and a half off it, and getting far away snaps it. Down B TRANSFER: moves a third of her damage into the tied rival at once and launches them.
+   Shield + B REEL: drags the tied rival to her. REMOVED: Draw Essence's drag and heal, the ESSENCE meter, Release and Share. */
+(function(){if(typeof CH==='undefined'||typeof startMove!=='function'||typeof applyHit!=='function'||typeof M!=='function'||typeof hit!=='function'||typeof overlay2D!=='function')return;const C=CH.find(c=>c.id==='maya');if(!C||!C.mv)return;
+const Y3={err:null,use:{}};window.MAYA3=Y3;const E=e=>{Y3.err=Y3.err||String(e&&e.stack||e).slice(0,300);},use=k=>{Y3.use[k]=(Y3.use[k]||0)+1;},lvl=f=>(clamp(f.lvl||1,1,9)-1)/8;
+const mine=f=>f&&f.C===C&&!f.form&&!(f.copyT>0);const TL='#5ad8b0',CR='#f4e0b0',WH='#ffffff',INK='#0c0820',fx=(C.kit&&C.kit.fx)||[TL,CR];
+Y3.life=360;Y3.flow=.033;Y3.range=210;Y3.share=.35;Y3.max=24;Y3.rcd=240;Y3.fray=90;Y3.tcd=150;
+const say=(f,s,col)=>FXL.push({k:'txt',s,x:f.x,y:f.y-90,t:0,life:38,col:col||TL});
+const tie=f=>{const t=f._tie;if(!t)return null;const o=t.o;if(!o||o.dead||o.gone||o.st==='respawn'||FR-t.t0>Y3.life){f._tie=null;f._tieCD=FR+Y3.tcd;return null;}return t;};
+const snap=(f,why)=>{const t=f._tie;if(!t)return;f._tie=null;f._tieCD=FR+Y3.tcd;if(why){say(f,why,'#b0a8a0');const o=t.o;burst((f.x+o.x)/2,(f.y+o.y)/2-34,10,[TL,WH],2,14);}};
+try{
+ for(const T of[C.mv,C.hmv]){if(!T)continue;
+  T.nB=M('palm',9,6,20,hit([[26,-36,14],[46,-36,13],[66,-36,12]],3,1.4,0,60),{fx,lim:'none',cd:46,nm:'TETHER',face:'atk'});
+  T.transfer=M('roar',9,4,24,null,{beh:'myTransfer',fx,lim:'none',nm:'TRANSFER',face:'atk'});
+  T.reel=M('cast',7,3,14,null,{beh:'myReel',fx,lim:'none',nm:'REEL'});
+  if(T.qa)T.qa=Object.assign({},T.qa,{qn:'REEL — Hauls the rival on her Tether right up to her. Four-second cooldown.',nm:'REEL'});}
+ C._aik=Object.assign({},C._aik||{},{transfer:null,reel:null,dB:null});
+ if(C.qa)C.qa=['REEL',C.qa[1],C.qa[2],C.qa[3],'Hauls the rival on her Tether right up to her. Four-second cooldown.'];
+ C.d='Moves the essence of one living thing into another. She ties herself to a rival and pours her own injuries into them.';
+ C.sp=['Tether (a spirit hand ties a rival to her for six seconds; while it holds, her damage flows into them)','Take Speed (a homing arrow: the rival is slowed and she is sped up for four seconds)','Spirit Leap','Transfer (moves a third of her damage into the tied rival at once and launches them)'];
+ C.na='Normals: calm, flowing palm strikes; her tilts draw a little health out of whoever they touch.';
+ C.trait='IMPACT — TRANSFUSION: Each hit moves 1% of her own damage onto the rival. TETHER (B): ties a rival to her for six seconds. While it holds, about 2% of her damage a second flows into them. Every hit they land on her burns a second and a half off it, and it snaps if they get far away. BASIC ATTACKS: tilts drain health; smashes drain health. ABILITY ACTION (Shield + B): REEL — hauls the tied rival right up to her.';
+ C.tip='Tie them, then keep them from hitting you. Reel them in for a smash, or Transfer when you are hurt.';
+ C.weak='Low damage by herself. Everything depends on the Tether, and a rival who keeps hitting her burns it away.';C.role='Damage thief';
+ if(typeof GTXT!=='undefined'&&GTXT.maya){const G=GTXT.maya;G[0]='Tether. A spirit hand reaches about three body-lengths in front of her. Whoever it touches is tied to her for six seconds. While the Tether holds, her damage drains into them, about 2% a second: she gets healthier and they get worse. Each hit the tied rival lands on her burns a second and a half off it, and it snaps if they get far enough away. Three seconds before she can tie anyone again.';
+  G[3]='Transfer. Only with a rival on her Tether. Pours a third of her damage into them all at once (up to 24%) and launches them: the more she was carrying, the harder they fly. It works at any distance the Tether reaches, and uses the Tether up.';}
+ try{if(typeof TUNE!=='undefined'&&TUNE.maya){TUNE.maya.tip=C.tip;TUNE.maya.role=C.role;}}catch(e){}
+ BEH.myTransfer={tick(f,m){try{f.vx*=.7;if(m.t!==m.d.s||m.v.done)return;m.v.done=1;const t=tie(f);if(!t)return;const o=t.o,amt=Math.max(4,Math.min(Y3.max,f.dmg*Y3.share)),took=Math.min(f.dmg,amt);
+    f.dmg=Math.max(0,f.dmg-took);f._tie=null;f._tieCD=FR+Y3.tcd;use('transfer');Y3.moved=(Y3.moved||0)+took;
+    for(let i=0;i<8;i++)part(lerp(f.x,o.x,i/8),lerp(f.y,o.y,i/8)-34,0,-.5,18,i%2?WH:TL,3,0);for(let i=0;i<3;i++)FXL.push({k:'ring',x:o.x,y:o.y-32,t:-i*3,col:i%2?WH:TL,r0:8+i*8,life:18});
+    if(!intangible(o))applyHit(o,{dmg:amt,bkb:3.8+amt*.11,kbg:.034+amt*.0021,ang:48,fx},Math.sign(o.x-f.x)||f.face,f,{force:1,proj:1});say(f,'TRANSFER',WH);try{sfx('power');}catch(x){}if(typeof shakeA!=='undefined')shakeA=Math.max(shakeA,3+amt*.2);}catch(e){E(e);}}};
+ BEH.myReel={tick(f,m){try{f.vx*=.7;if(m.t!==m.d.s||m.v.done)return;m.v.done=1;const t=tie(f);if(!t)return;const o=t.o;f._myRT=FR+Y3.rcd;if(intangible(o)||o.holder||o.st==='ledge')return;f.face=Math.sign(o.x-f.x)||f.face;
+    for(let i=0;i<8;i++)part(lerp(f.x,o.x,i/8),lerp(f.y,o.y,i/8)-34,0,0,14,TL,2,0);if(o.ledge&&typeof leaveLedge==='function')leaveLedge(o);o.x=f.x+f.face*26;o.y=f.y;o.vx=o.vy=o.lx=o.ly=0;o.ground=f.ground;if(!o.ground)o.st='air';o.mv=null;o.st='hit';o.tumble=false;o.hitstun=Math.max(o.hitstun||0,18);use('reel');try{sfx('warp');}catch(x){}}catch(e){E(e);}}};
+ const sm=startMove;startMove=function(f,key){try{if(mine(f)){
+    if(key==='nB'&&(tie(f)||FR<(f._tieCD||0))){if(f.ctrl!=='cpu'&&FR-(f._myNo||-99)>40){f._myNo=FR;say(f,tie(f)?'ALREADY TIED':'NOT YET','#b0a8a0');}return false;}
+    if(key==='dB'){if(!tie(f)){if(FR-(f._myNo||-99)>40){f._myNo=FR;say(f,'NO TETHER','#b0a8a0');}return false;}return sm.call(this,f,'transfer');}
+    if(key==='qa'){if(!tie(f)||FR<(f._myRT||0)){if(f.ctrl!=='cpu'&&FR-(f._myNo||-99)>40){f._myNo=FR;say(f,tie(f)?'NOT YET':'NO TETHER','#b0a8a0');}return false;}sm.call(this,f,'reel');return false;}}}catch(e){E(e);}
+   return sm.apply(this,arguments);};
+ const ah=applyHit;applyHit=function(t,h,dirX,a,o){const an=a&&mine(a)&&a!==t&&a.mv&&a.mv.k==='nB'&&!(o&&o.proj),ad0=an?a.dmg:0,td0=t?t.dmg:0;const r=ah.apply(this,arguments);
+   try{if(an){a.dmg=ad0;if(r==='hit'&&!t.dead){a._tie={o:t,t0:FR};say(a,'TETHERED');use('tether');try{sfx('zap');}catch(x){}}}
+    if(t&&mine(t)&&a&&a!==t&&t._tie&&t._tie.o===a&&t.dmg>td0){t._tie.t0-=Y3.fray;FXL.push({k:'txt',s:'FRAYED',x:t.x,y:t.y-90,t:0,life:26,col:'#b0a8a0'});use('frayed');if(FR-t._tie.t0>Y3.life){snap(t,'SNAPPED');use('snapHit');}}}catch(e){E(e);}return r;};
+ const st=step;step=function(){const r=st.apply(this,arguments);try{if(typeof F==='undefined')return r;for(const f of F){if(!f||f.C!==C||f.gone)continue;f.es=0;if(f.dead||f.st==='respawn'||(typeof GS!=='undefined'&&GS==='count')){f._tie=null;continue;}if(!mine(f)){f._tie=null;continue;}
+    const t=tie(f);if(!t)continue;const o=t.o;if(Math.hypot(o.x-f.x,o.y-f.y)>Y3.range){snap(f,'TOO FAR');use('snapFar');continue;}
+    if(f.dmg>0&&!intangible(o)){const v=Math.min(Y3.flow,f.dmg);f.dmg-=v;o.dmg=Math.min(999,o.dmg+v);f.dealt=(f.dealt||0)+v;Y3.moved=(Y3.moved||0)+v;if(FR%6===0){const q=(FR%36)/36;part(lerp(f.x,o.x,q),lerp(f.y,o.y,q)-34,0,-.2,10,WH,2,0);}}}
+  }catch(e){E(e);}return r;};
+ if(typeof hudMeterOf==='function'){const hm=hudMeterOf;hudMeterOf=function(f){try{if(f&&f.C===C&&!f.form){const t=tie(f);if(t)return{l:'TETHERED',t:'bar',v:Math.max(0,1-(FR-t.t0)/Y3.life),col:TL,full:WH,lc:TL,marks:[]};return{l:'NO TETHER',t:'bar',v:0,col:'#6a8a80',full:WH,lc:null,marks:[]};}}catch(e){}return hm.apply(this,arguments);};}
+ /* drawing: the tether */
+ const ov=overlay2D;overlay2D=function(){ov.apply(this,arguments);try{for(const f of F){if(!f||f.C!==C||f.dead||f.gone)continue;const t=tie(f);if(!t)continue;const o=t.o,left=1-(FR-t.t0)/Y3.life,fl=left<.2&&FR%8<3;if(fl)continue;
+    const ip=typeof interpPos==='function'?interpPos(f):f,op=typeof interpPos==='function'?interpPos(o):o,x0=ip.x,y0=ip.y-36,x1=op.x,y1=op.y-34,n=10;let px=x0,py=y0;
+    for(let i=1;i<=n;i++){const q=i/n,sag=Math.sin(q*Math.PI)*(8+Math.sin(FR*.15+i)*2),x=x0+(x1-x0)*q,y=y0+(y1-y0)*q+sag;wl(INK,px,py,x,y,4);wl(i%2?TL:CR,px,py,x,y,2);px=x;py=y;}
+    const q=(FR%30)/30;wdisc(x0+(x1-x0)*q,y0+(y1-y0)*q+Math.sin(q*Math.PI)*8,2.6,WH);wring(x1,y1,9+Math.sin(FR*.2)*1.5,TL,1.6);}}catch(e){E(e);}};
+ /* CPU */
+ if(typeof aiInput==='function'){const ai=aiInput;aiInput=function(f){const I=ai.apply(this,arguments)||{};
+  try{if(Y3.cpu===false||!f||!mine(f)||f.ctrl!=='cpu'||f.dead||f.gone||GS!=='play')return I;const t=tie(f);
+   if(f.mv||(f.hitstun>0)||FR<(f._y3T||0)||!(f.st==='idle'||f.st==='walk'||f.st==='run'||f.st==='air'))return I;const k=.3+.7*lvl(f);let key=null;
+   if(t){const o=t.o,d=Math.hypot(o.x-f.x,o.y-f.y),left=Y3.life-(FR-t.t0);
+     if((left<110||d>Y3.range-40)&&rnd()<.5*k)key='dB';
+     else if((f.dmg>60||o.dmg>95)&&rnd()<.03*k)key='dB';
+     else if(f.ground&&d>70&&d<Y3.range&&FR>=(f._myRT||0)&&o.st!=='ledge'&&rnd()<.06*k)key='qa';}
+   if(!key||(Y3.only&&Y3.only.indexOf(key)<0))return I;
+   const m0=f.mv;startMove(f,key);if(f.mv&&f.mv!==m0){f._y3T=FR+30;use('cpu_'+key);return{x:0,y:0};}
   }catch(e){E(e);}return I;};}
 }catch(e){E(e);}
 })();
