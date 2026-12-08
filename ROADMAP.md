@@ -176,3 +176,4 @@ Saved list of everything we want to make the game feel more like Smash Ultimate.
 - Balance pass from the 49,500-match chart (bal10.js): Takayoshi and Shi trimmed; Hazmat, Moya, Sato, Kongu, Tiki lifted; Shukoji nudged up. One to three numbers each, no moves changed.
 - Graphics sweep part 3 (gfx3.js): 17 thin Finales now draw what they do, every transformation Finale gets a pillar and flame aura, full-screen white flash capped at 18%, Festival Arena crowd rebuilt, Ability Gym dressed as a gym, results stat rows no longer slide under the name plate.
 - Combo identity pass (combo1.js): 99 fighters get quirk-coded combo starters (link, trip, pop, high pop, carry, pull, behind, ladder) and quirk-coded jump heights; route shown in each fighter's guide entry. Ryuko unchanged.
+- Balance nudge after the combo pass (bal11): Pitto, Kurai, Kimiko, Emi, Yoko up from 37–41% to 47–53% over 990 games each; Shukoji 54% → 56%. Numbers only, no moves changed; Ryuko untouched.

@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1208-1619';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1208-1944';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23662,6 +23662,21 @@ try{const g=id=>CH.find(c=>c.id===id),kb=(d,m)=>{if(!d)return;for(const h of d.h
  c=g('kongu');if(c){dk(c,1.12);c.mv.ftilt.s-=2;c.mv.fsmash.s-=2;B.n++;}
  c=g('tiki');if(c){kb(c.mv.fsmash,1.13);kb(c.mv.usmash,1.13);const nx=c.mv.fsmash.nx;if(nx&&nx.base){nx.base.kbg*=1.13;B.n++;}const sp=c.mv.nB.spawn&&c.mv.nB.spawn[0]&&c.mv.nB.spawn[0][1];if(sp){sp.kbg=.085;B.n++;}c.mv.fsmash.s-=3;c.mv.usmash.s-=3;}
  c=g('shuko');if(c){dk(c,.93);c.mv.fsmash.r-=2;}
+}catch(e){B.err=String(e);}})();
+
+/* bal11.js — after the 49,500-match chart on the combo build: the five the combo pass left at the bottom, and Shukoji. One to four numbers each. No move added, removed or redesigned. Ryuko untouched.
+   Pitto is launched less, forward tilt and forward smash hit harder, forward tilt starts 1 frame sooner; Kurai is launched less, forward tilt hits harder, forward and up smash launch further, forward tilt and forward smash start 1 and 2 frames sooner;
+   Kimiko is launched less, forward tilt hits harder, forward and up smash launch further, forward tilt and forward smash start 1 and 2 frames sooner; Emi is launched less, forward/up smash, back air and down air launch further;
+   Yoko is launched less, forward tilt and forward smash hit harder; Shukoji is launched a little less. */
+(function(){if(typeof CH==='undefined')return;const B={err:null,n:0};window.BAL11=B;
+try{const g=id=>CH.find(c=>c.id===id),kb=(d,m)=>{if(!d)return;for(const h of d.hits)h.kbg*=m;const x=d.fin||d.finisher;if(x&&x.kbg)x.kbg*=m;B.n++;},dm=(d,m)=>{if(!d)return;for(const h of d.hits)h.dmg=Math.round(h.dmg*m*100)/100;B.n++;},dk=(c,m)=>{c.defKb=(c.defKb||1)*m;B.n++;};
+ const V=(typeof window!=='undefined'&&window.__b11)||{};
+ let c=g('pitto');if(c){dk(c,.92);dm(c.mv.ftilt,1.12);dm(c.mv.fsmash,1.1);c.mv.ftilt.s-=1;B.n++;}
+ c=g('kurai');if(c){dk(c,.93);dm(c.mv.ftilt,1.15);kb(c.mv.fsmash,1.08);kb(c.mv.usmash,1.08);c.mv.fsmash.s-=2;c.mv.ftilt.s-=1;B.n++;}
+ c=g('kimiko');if(c){dk(c,.93);dm(c.mv.ftilt,1.12);kb(c.mv.fsmash,1.1);kb(c.mv.usmash,1.1);c.mv.fsmash.s-=2;c.mv.ftilt.s-=1;B.n++;}
+ c=g('emi');if(c){dk(c,.93);kb(c.mv.fsmash,1.25);kb(c.mv.usmash,1.25);kb(c.mv.bair,1.1);kb(c.mv.dair,1.1);}
+ c=g('yoko');if(c){dk(c,.94);dm(c.mv.ftilt,1.12);dm(c.mv.fsmash,1.08);}
+ c=g('shuko');if(c){dk(c,.97);}
 }catch(e){B.err=String(e);}})();
 
 
