@@ -10646,7 +10646,7 @@ try{const ct=curTarget;curTarget=function(el){const t=el&&el.closest?el.closest(
 (function(){
 const LIB='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PREFIX='pu-quirk-clash-v1-',MAXG=3;
 const qs=new URLSearchParams(location.search),TEST=qs.has('nettest');
-const BUILD='1208-1944';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
+const BUILD='1208-2101';const NET={build:BUILD,role:null,room:'',guests:[],stream:null,status:'',on:false};window.NET=NET;
 const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
 const css=E('style');css.textContent=
  '#netgate,#netpanel,#netview{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(6,6,10,.94);font-family:var(--display,sans-serif);color:#fff;padding:16px;box-sizing:border-box}'+
@@ -23677,6 +23677,17 @@ try{const g=id=>CH.find(c=>c.id===id),kb=(d,m)=>{if(!d)return;for(const h of d.h
  c=g('emi');if(c){dk(c,.93);kb(c.mv.fsmash,1.25);kb(c.mv.usmash,1.25);kb(c.mv.bair,1.1);kb(c.mv.dair,1.1);}
  c=g('yoko');if(c){dk(c,.94);dm(c.mv.ftilt,1.12);dm(c.mv.fsmash,1.08);}
  c=g('shuko');if(c){dk(c,.97);}
+}catch(e){B.err=String(e);}})();
+
+/* bal12.js — Ryuko, at the user's request (she was the lowest on the roster at 38%). Numbers only; no move added, removed or redesigned.
+   Measured: 70% of her time is in the chair, where she dealt 149%/min (roster norm about 200) and scored 15% of her KOs; the mech dealt 203 but took 237.
+   Chair: the gadget normals, Kart Dash and cannon hit harder, forward and up smash launch further. Mech: launched less (its launch penalty is cut). */
+(function(){if(typeof CH==='undefined'||!window.RYUCHAIR)return;const B={err:null,n:0};window.BAL12=B;
+try{const R=RYUCHAIR.R,D=RYUCHAIR.DINO,V=window.__b12||{};const cd=V.cd||1.18,ck=V.ck||1.08,dk=V.dk||1.05;
+ const dm=(d,m)=>{if(!d||!d.hits)return;for(const h of d.hits)h.dmg=Math.round(h.dmg*m*100)/100;B.n++;},kb=(d,m)=>{if(!d)return;for(const h of d.hits)h.kbg*=m;B.n++;};
+ for(const k of['jab1','jab2','jab3','ftilt','utilt','dtilt','dash','nair','fair','bair','uair','dair','sB'])dm(R.mv[k],cd);
+ kb(R.mv.fsmash,ck);kb(R.mv.usmash,ck);
+ D.defKb=dk;B.n++;
 }catch(e){B.err=String(e);}})();
 
 
